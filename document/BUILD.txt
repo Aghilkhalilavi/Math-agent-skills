@@ -1,0 +1,30 @@
+Agent vs Skill in Mathematics — Noto edition, 1 January 2027
+
+The PDF and TEX are the exact accepted 27-page, 99-reference Noto-layout
+edition. A4 article, XeLaTeX, Babel explicit RTL Persian blocks, 11pt.
+Install or otherwise make available the included original Noto Naskh Arabic,
+Noto Sans and Noto Sans Mono font families (fonts/); OFL notice and source
+information are in the same directory. No cover image is required: the old
+cover PNG is a retained historical asset, not part of this layout.
+The original XB Niloofar fonts in the sibling educational template remain
+separate and are not needed for this particular document.
+
+From document/ run twice with shell escape disabled:
+    xelatex -no-shell-escape -halt-on-error agent-vs-skill-math.tex
+    xelatex -no-shell-escape -halt-on-error agent-vs-skill-math.tex
+
+Dependencies: TeX Live, Babel (Persian and English), fontspec, geometry,
+amsmath, amssymb, booktabs, enumitem, xcolor, fancyhdr, multicol, needspace,
+hyperref. The bibliography uses numbered LaTeX cite/bibitem entries;
+no BibTeX or Biber or graphics asset is required.
+A small Computer Modern math font-size substitution warning (<=0.5pt)
+is recorded in the accepted build; the final log has no unresolved citations,
+missing glyphs, or overfull boxes.
+
+From the archive root, export the self-contained document kit and included
+font faces, with its own SHA256SUMS:
+    python scripts/export_document.py document-kit.zip
+The output must not already exist. On systems with fontconfig, the bundled
+fonts can be exposed through a temporary fontconfig configuration instead of
+installing them. No network or provider API call is needed to build the PDF.
+The planned live evaluation is explicitly NOT RUN.

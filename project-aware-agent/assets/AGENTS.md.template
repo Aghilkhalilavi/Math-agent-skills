@@ -1,0 +1,57 @@
+# Project Instructions for LaTeX Agents
+
+## Project identity
+- Purpose:
+- Main TeX file and project root:
+- Required outputs:
+
+## Protected content
+- Preserve unless explicitly authorized: wording, equations, proofs, data, claims, references, author order, figures, tables, and original scans.
+- Never invent citations, DOI/ISBN metadata, results, page numbers, or unreadable OCR tokens.
+
+## Build environment
+- Engine and exact build command:
+- Document class/template:
+- TeX distribution/version:
+- Bibliography backend/style:
+- Fonts (Persian / Latin / mono / math):
+- External tools and versions:
+
+## Project structure and conventions
+- Root file and included files:
+- Bibliography and image paths:
+- Label/citation conventions:
+- Table/figure/diagram conventions:
+
+## Agent permissions and architecture
+- Stage 1: Supervisor/Researcher — inspect, research, define scope, and issue Job Ticket.
+- Stage 2: Builder/Typesetter — write only to an isolated candidate workspace.
+- Stage 3: Read-only Reviewer — inspect evidence and issue a verdict.
+- Reviewer independence: EXTERNAL_REVIEWER / SEPARATE_AGENT / SEQUENTIAL_SELF_REVIEW.
+- Allowed write paths:
+- Shell escape: OFF unless specifically approved.
+- Network during compilation: OFF unless specifically approved.
+- Do not install tools, publish, push, upload private files, or replace originals without permission.
+
+## Research and knowledge retrieval
+- Search user-provided conversation/project/library files first when relevant.
+- External research adapters actually available:
+- Allowed sources and search languages/date ranges:
+- Exact queries, platforms, filters, and access dates must be logged.
+- Distinguish metadata, abstract, preview, and full-text review.
+- Preserve user/instructor notes' terminology and framing; record conflicts instead of silently replacing.
+- No paywall/DRM/access-control bypass; record licence and access status.
+- Research log and evidence matrix paths:
+
+## Required checks
+- Build and bibliography:
+- Lint/static checks and known limitations:
+- Regression tests:
+- PDF metadata/font/text/render QA:
+- Visual review:
+- Scientific/source verification:
+
+## Recovery
+- Baseline commit/hash:
+- Snapshot/candidate location:
+- Rollback instructions:

@@ -1,0 +1,152 @@
+{
+  "lesson_id": "regular-level-conditions",
+  "rule": "Check membership and gradient; at a critical point report inconclusive rather than non-manifold.",
+  "failure_signature": "Inferring singular topology from vanishing gradient alone.",
+  "applicability": "Cubic real implicit zero level curves at specified integer points; graph geometry as regression.",
+  "training_jobs": [
+    {
+      "kind": "implicit_curve",
+      "coefficients": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "point": [
+        0,
+        0
+      ]
+    }
+  ],
+  "fresh_cases": [
+    {
+      "id": "cusp",
+      "job": {
+        "kind": "implicit_curve",
+        "coefficients": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        "point": [
+          0,
+          0
+        ]
+      },
+      "expected_status": "UNRESOLVED",
+      "expected_answer": {
+        "value": "0",
+        "gradient": [
+          "0",
+          "0"
+        ],
+        "tangent": null,
+        "classification": "CRITICAL_ON_LEVEL"
+      },
+      "expected_certificate": "CERTIFICATE_VALID"
+    },
+    {
+      "id": "regular-circle",
+      "job": {
+        "kind": "implicit_curve",
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          -1
+        ],
+        "point": [
+          0,
+          1
+        ]
+      },
+      "expected_status": "VERIFIED",
+      "expected_answer": {
+        "value": "0",
+        "gradient": [
+          "0",
+          "2"
+        ],
+        "tangent": [
+          "-2",
+          "0"
+        ],
+        "classification": "REGULAR_ON_LEVEL"
+      },
+      "expected_certificate": "CERTIFICATE_VALID"
+    }
+  ],
+  "regression_cases": [
+    {
+      "id": "nonzero-gradient-saddle",
+      "job": {
+        "kind": "graph_geometry",
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        "point": [
+          1,
+          1
+        ]
+      },
+      "expected_status": "VERIFIED",
+      "expected_answer": {
+        "height": "0",
+        "gradient": [
+          "2",
+          "-2"
+        ],
+        "hessian": [
+          [
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "-2"
+          ]
+        ],
+        "metric": [
+          [
+            "5",
+            "-4"
+          ],
+          [
+            "-4",
+            "5"
+          ]
+        ],
+        "gaussian_curvature": "-4/81"
+      },
+      "expected_certificate": "CERTIFICATE_VALID"
+    }
+  ]
+}

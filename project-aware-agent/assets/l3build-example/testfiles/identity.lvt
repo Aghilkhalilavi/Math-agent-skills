@@ -1,0 +1,8 @@
+\input regression-test.tex
+\documentclass{article}
+\newcommand\SkillIdentity[1]{#1}
+\begin{document}
+\START
+\TYPE{Identity: \SkillIdentity{42}}
+\END
+\end{document}

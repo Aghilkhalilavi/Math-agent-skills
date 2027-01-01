@@ -1,0 +1,90 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=24mm,outer=22mm,top=25mm,bottom=25mm,headheight=32pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor,tcolorbox,hyperref}
+\tcbuselibrary{breakable,skins}
+\usepackage{xepersian}
+\IfFileExists{fonts/XB Niloofar.ttf}{\settextfont[Path=fonts/]{XB Niloofar.ttf}}{\settextfont{Amiri}}
+\setlatintextfont{DejaVu Serif}
+\newcommand{\SubjectTitle}{آنالیز حقیقی}
+\newcommand{\EditionLabel}{نسخهٔ ۲٫۳٫۲}
+\newcommand{\SeriesTitle}{مجموعهٔ آمادگی ارشد و دکتری}
+\definecolor{navy}{HTML}{18374A}
+\definecolor{teal}{HTML}{176B68}
+\definecolor{rust}{HTML}{984C36}
+\definecolor{gold}{HTML}{947020}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.22}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.45}
+
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+\hypersetup{colorlinks=true,linkcolor=teal}
+\makeatletter
+\def\ps@exam{\def\@oddhead{\small\color{navy}\hbox to\textwidth{\SubjectTitle\hfil\EditionLabel}}\let\@evenhead\@oddhead\def\@oddfoot{\hfil\color{navy}\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{exam}
+\tcbset{enhanced,breakable,boxrule=0pt,arc=1.5mm,left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,before skip=8pt,after skip=8pt,fonttitle=\bfseries,coltitle=navy,attach title to upper={\par\smallskip}}
+\newtcolorbox{concept}[1]{colback=navy!4,colframe=navy,borderline east={1.2pt}{0pt}{navy},title={#1}}
+\newtcolorbox{examplebox}{colback=black!3,title=مثال حل‌شده}
+\newtcolorbox{trap}{colback=rust!5,borderline east={1.2pt}{0pt}{rust},title=دام آزمون,coltitle=rust}
+\newtcolorbox{answer}{colback=teal!4,title=حل تشریحی,coltitle=teal}
+\newtcolorbox{quick}{colback=teal!7,borderline east={1.2pt}{0pt}{teal},title=حل سریع تستی,coltitle=teal}
+\newtcolorbox{golden}{colback=gold!7,borderline east={1.2pt}{0pt}{gold},title=نکتهٔ طلایی,coltitle=gold}
+\newtcolorbox{counterexample}{colback=rust!3,borderline east={1pt}{0pt}{rust},title=مثال نقض,coltitle=rust}
+\newtcolorbox{questionbox}[1]{colback=navy!3,borderline east={1.5pt}{0pt}{navy},title={#1}}
+\newtcolorbox{transfer}{colback=teal!3,title=تعمیم و تشخیص سؤال مشابه,coltitle=teal}
+\newtcolorbox{sourcebox}{colback=black!3,title=منبع و وضعیت ممیزی}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\vspace*{25mm}{\large\color{teal} \SeriesTitle}\par\vspace{8mm}
+{\color{navy}\rule{\linewidth}{1.5pt}}\par\vspace{12mm}
+{\Huge\bfseries\color{navy} \SubjectTitle}\par\vspace{5mm}
+{\LARGE درس‌نامه و تکنیک‌های حل تست}\par\vspace{12mm}
+{\large تعریف دقیق، حل سریع، اثبات و مثال نقض}\par\vspace{20mm}
+\begin{concept}{راهنمای مطالعه}ابتدا سرنخ حل را بخوانید، سپس سؤال را مستقل حل کنید و در پایان دام‌ها و نکات طلایی را مرور کنید.\end{concept}
+\vfill{\color{teal} نمونهٔ قالب آموزشی | \EditionLabel}\par
+تمام سؤالات این پیش‌نمایش تألیفی‌اند.
+\end{titlepage}
+\section{همگرایی دنباله‌ها}
+{\small\color{teal} هدف فصل: تشخیص شرط‌های همگرایی و انتخاب روش مناسب حل.}\par
+\begin{concept}{تعریف و قضیهٔ بنیادی}دنبالهٔ حقیقی $(a_n)$ به $L$ همگراست هرگاه
+\[\forall\varepsilon>0\;\exists N\in\mathbb N\;\forall n\ge N:\quad |a_n-L|<\varepsilon.\]
+هر دنبالهٔ همگرا کراندار است. عکس این حکم برقرار نیست.\end{concept}
+\begin{golden}دنبالهٔ حقیقی یکنوا و کراندار همگراست. برای دنبالهٔ صعودی، کران بالا کافی است و برای دنبالهٔ نزولی، کران پایین.\end{golden}
+\begin{examplebox}دنبالهٔ $a_n=1-1/n$ صعودی و از بالا به یک کراندار است؛ پس همگراست و حد آن یک است.\end{examplebox}
+\begin{counterexample}کرانداری به‌تنهایی کافی نیست: دنبالهٔ $(-1)^n$ کراندار است ولی دو زیردنباله با حدهای متفاوت دارد.\end{counterexample}
+\subsection*{جدول مرور سریع}
+\noindent\begin{tabularx}{\dimexpr\linewidth-4pt\relax}{Xcc}\toprule
+ویژگی & لازم برای همگرایی & کافی برای همگرایی\\\midrule
+کرانداری & بله & خیر\\
+کوشی بودن در $\mathbb R$ & بله & بله\\
+یکنوایی و کرانداری & خیر & بله\\\bottomrule
+\end{tabularx}
+\newpage
+\section{نمونهٔ تحلیل سؤال}
+\begin{questionbox}{سؤال تألیفی ۱ | حد دنباله}
+حد دنبالهٔ زیر کدام است؟
+\[a_n=\frac{3n+1}{n+2}\]
+\noindent\begin{tabularx}{\dimexpr\linewidth-4pt\relax}{XXXX}۱) $0$ & ۲) $1$ & ۳) $3$ & ۴) $5$\end{tabularx}
+\end{questionbox}
+\textbf{پاسخ صحیح: گزینهٔ ۳}\par
+\textbf{سرنخ:} نسبت دو چندجمله‌ای هم‌درجه.
+\begin{quick}نسبت ضرایب جمله‌های پیشرو برابر $3/1=3$ است.\end{quick}
+\begin{answer}با کم کردن حد پیشنهادی داریم
+\[\left|\frac{3n+1}{n+2}-3\right|=\frac{5}{n+2}.\]
+برای هر $\varepsilon>0$، انتخاب عدد طبیعی $N>5/\varepsilon$ کافی است. پس طبق تعریف، حد برابر سه است.\end{answer}
+\subsection*{تحلیل گزینه‌ها}
+\noindent\begin{tabularx}{\dimexpr\linewidth-4pt\relax}{cX}
+\toprule گزینه & ارزیابی \\ \midrule
+۱ & نادرست؛ حد صفر نیست. \\
+۲ & نادرست؛ نسبت ضرایب پیشرو یک نیست. \\
+۳ & درست؛ حد برابر سه است. \\
+۴ & نادرست؛ عدد پنج در صورت خطا ظاهر می‌شود، نه در حد. \\ \bottomrule
+\end{tabularx}
+\begin{trap}نسبت ضرایب پیشرو فقط در حالت برابری درجهٔ صورت و مخرج، حد متناهی ناصفر را به این شکل تعیین می‌کند.\end{trap}
+\begin{golden}برای نسبت چندجمله‌ای‌ها ابتدا درجه‌ها را مقایسه کنید؛ سپس در صورت برابری، نسبت ضرایب پیشرو را بنویسید.\end{golden}
+\subsection*{مرور و تعمیم}\begin{transfer}برای نسبت چندجمله‌ای‌ها با درجهٔ برابر، ضرایب پیشرو را مقایسه کنید. اگر درجه‌ها متفاوت‌اند، ابتدا رفتار توان غالب را بررسی کنید.\end{transfer}
+\begin{sourcebox}سؤال تألیفی؛ حل بر پایهٔ تعریف حد. کلید رسمی و ارجاع بیرونی برای این نمونه وجود ندارد.\end{sourcebox}
+\end{document}

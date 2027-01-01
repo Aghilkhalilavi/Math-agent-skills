@@ -1,0 +1,24 @@
+# Advanced research and revision — 1.6.6
+
+Reviewed 2026-12-17. These are independently implemented adapters and workflows, not copied upstream code or installed dependencies.
+
+## Stage 1: retrieve, rank, verify
+Use exact `retrieve_content.py search` when the term or quotation is known. When terms occur across lines or multiple files, use `python3 scripts/ranked_retrieval.py --root /authorized/corpus "جبر خطی" --limit 10`. It uses local BM25 lexical ranking on non-overlapping line windows within a physical PDF page; it is not semantic/embedding search. Defaults: 8 lines, 100 candidate files, 10 results; limits: 200 files, 4 million extracted characters, 50,000 chunks. Empty/unreadable content and truncated coverage are recorded. Original extracted text is not normalized in the result. RTL reversal candidates are explicitly marked and require visual confirmation. Scores are not confidence probabilities. Search windows can miss concepts straddling a boundary; also use exact search, alternate terms, and visual inspection for RTL. Reopen using `retrieve_content.py --root ... read PATH --page N --start X --end Y` (omit page for text) and compare the file SHA-256 with the result before relying on evidence. PDF extraction is not original visual line order. No OCR is performed by this adapter.
+
+For public scholarly queries only, `python3 scripts/scholarly_metadata.py query "LaTeX typography" --provider crossref --rows 10` prepares a URL; choose `--provider openalex` for OpenAlex. This never makes a network request. Use the authorized host to open the URL or use the host's public scholarly search; obey API keys, rate limits, costs, and privacy boundaries. Do not send private text, confidential titles or user files to external search without consent. Crossref JSON can be imported with `python3 scripts/scholarly_metadata.py import response.json`: DOI syntax normalization and duplicate detection, not a proof of DOI registration. Imported records are `IMPORTED_UNVERIFIED_METADATA`; verify against the publisher or authoritative registry, then read the actual content. OpenAlex JSON import is not implemented. Use exact phrases, Boolean queries and relevant date filters as supported by each source. A title, citation count, relevance score or abstract never establishes a full-text review.
+
+## Stage 2: preview, test, build
+For trusted local sources, generate a read-only comparison with `python3 scripts/revision_preview.py diff OLD.tex NEW.tex`. Use `latexdiff` instead of `diff` to generate annotated TeX with an installed latexdiff executable, or `format FILE.tex` for a latexindent candidate. Stdout is the proposed output, not a patch to either source. If redirecting, use a fresh candidate path (shell redirection to the original truncates it before the script runs). Never use in-place formatting. External tools work on copies in a temporary directory, but this is not an OS security sandbox. No project configuration or included sources are copied; the format preview uses the installed defaults, and latexdiff does not flatten includes. For multi-file projects compare each changed file and preserve the declared configuration. Inspect diffs, compare equations/citations, compile with the declared engine, and render the candidate before accepting. A formatting preview does not prove semantic preservation. Never execute untrusted TeX or tools without suitable isolation.
+
+For package or macro development, the `assets/l3build-example` fixture demonstrates a committed expected log and `l3build check`. Copy into a disposable workspace. Run check first, investigate failures, and never regenerate expected logs to hide regressions. Use engine-specific expected results for actual XeTeX/LuaTeX packages; the sample uses pdfTeX only and does not change the XB Niloofar profile.
+
+## Stage 3: release gates
+Review evidence access states, exact source locators, input hashes, diff, test logs and actual rendered output separately. Record missing tools as NOT RUN. Preserve XB Niloofar for Persian educational text. No external full-text repository access or new font is included.
+
+## Public references actually opened
+- https://github.com/latex3/l3build — automated tests, expected log fixtures, package builds.
+- https://github.com/ftilmann/latexdiff — annotated TeX revision previews.
+- https://github.com/cmhughes/latexindent.pl — non-destructive formatting and review.
+- https://github.com/pymupdf/pymupdf4llm/blob/main/pdf4llm/README.md — page-aware retrieval pattern; no PyMuPDF4LLM code or dependency integrated.
+- https://www.crossref.org/documentation/retrieve-metadata/rest-api/ — works metadata API. Live API request attempted in host but unavailable; fixture tests only.
+- https://help.openalex.org/api/searching/ — search scope and query semantics; live API not tested.

@@ -1,0 +1,14 @@
+interface:
+  display_name: داور منطق ریاضی
+  short_description: داوری مستقل استنتاج و برهان ریاضی
+  default_prompt: با $math-logician این برهان را به‌صورت مستقل و مبتنی بر منطق ریاضی
+    بررسی کن.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

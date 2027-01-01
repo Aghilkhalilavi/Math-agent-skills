@@ -1,0 +1,61 @@
+{
+  "sympy": "1.14.0",
+  "symbolic_assertions": "PASS",
+  "examples": [
+    {
+      "id": 1,
+      "eigenvalue": 1,
+      "algebraic_multiplicity": 2,
+      "geometric_multiplicity": 1
+    },
+    {
+      "id": 2,
+      "residual": "epsilon",
+      "error": 1,
+      "condition_2": "1/epsilon for 0<epsilon<=1; singular values 1, epsilon"
+    },
+    {
+      "id": 3,
+      "det": 6,
+      "coordinates": [
+        "5/6",
+        "1/3"
+      ]
+    },
+    {
+      "id": 4,
+      "roots": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 5,
+      "zero_set": "R x {0}",
+      "gradient_on_level": [
+        0,
+        0
+      ],
+      "manifold_status": "line; regular-value converse fails"
+    },
+    {
+      "id": 6,
+      "parametric_identity": "(t^3)^2=(t^2)^3; velocity at 0 is zero",
+      "general_nonembedding_proof": "manually checked using x(t)>=0 -> x prime(0)=0 -> abs(y(t))=o(abs(t)) -> y prime(0)=0; no regular chart"
+    },
+    {
+      "id": 7,
+      "metric": "Matrix([[5, -2], [-2, 2]])",
+      "II": "Matrix([[sqrt(6), sqrt(6)/6], [sqrt(6)/6, sqrt(6)/3]])",
+      "K": "11/36",
+      "H": "13*sqrt(6)/36",
+      "principal_curvatures": [
+        "-sqrt(618)/36 + 13*sqrt(6)/36",
+        "sqrt(618)/36 + 13*sqrt(6)/36"
+      ],
+      "global_K": "(12*x - 1)/(9*x**4 + 6*x**2*y + x**2 + 4*x*y + 5*y**2 + 1)**2",
+      "K_wrong_point": -1
+    }
+  ],
+  "note": "Symbolic checks plus manual proof review, not a proof assistant or a live model benchmark."
+}

@@ -1,0 +1,42 @@
+\Needspace{7\baselineskip}\section{روابط میان قضایا}\label{sec:relations}
+\begin{definitionbox}{کوشی بودن}\label{def:cauchy}
+دنبالهٔ حقیقی $(a_n)$ کوشی است اگر
+\[
+\forall\varepsilon>0\;\exists N\in\mathbb N\;\forall m,n\ge N:\quad |a_m-a_n|<\varepsilon.
+\]
+\end{definitionbox}
+\begin{theorembox}{همگرایی دنبالهٔ یکنوا و کراندار}\label{thm:monotone}
+در $\mathbb R$، دنبالهٔ غیرنزولی و از بالا کراندار به $\sup\{a_n:n\ge1\}$ همگراست. به‌طور متناظر، دنبالهٔ غیرصعودی و از پایین کراندار به اینفیمم مجموعهٔ جمله‌های خود همگراست.
+\end{theorembox}
+\textbf{اثبات حالت غیرنزولی:} بگذارید $L=\sup\{a_n:n\ge1\}$. به ازای $\varepsilon>0$، از تعریف سوپریمم جمله‌ای مانند $a_N>L-\varepsilon$ وجود دارد. برای $n\ge N$، از یکنوایی $L-\varepsilon<a_N\le a_n\le L$؛ پس $|a_n-L|<\varepsilon$. حالت دیگر با اعمال نتیجه به $(-a_n)$ به دست می‌آید.
+\begin{theorembox}{معیار کوشی در اعداد حقیقی}\label{thm:cauchy}
+دنباله‌ای در $\mathbb R$ همگراست اگر و تنها اگر کوشی باشد. برای هر فضای متریک، جهت همگرایی به کوشی برقرار است؛ جهت عکس به کامل بودن فضا نیاز دارد.
+\end{theorembox}
+\textbf{دلیل کوتاه:} همگرایی به کمک نامساوی مثلثی، شرط کوشی را نتیجه می‌دهد. برای عکس، دنبالهٔ کوشی کراندار است (در شرط کوشی بگذارید $\varepsilon=1$ و $m=N$). به قضیهٔ بولتسانو-وایرشتراس، زیردنباله‌ای $a_{n_k}\to L$ دارد. برای $\varepsilon>0$ و $n$ به‌اندازهٔ کافی بزرگ، $k$ را چنان بزرگ بگیرید که $|a_n-a_{n_k}|<\varepsilon/2$ و $|a_{n_k}-L|<\varepsilon/2$؛ پس $|a_n-L|<\varepsilon$. این استدلال بر کامل بودن $\mathbb R$ تکیه دارد.
+\Needspace{10\baselineskip}\begin{MathFigure}
+\begin{tikzpicture}[node distance=8mm and 13mm]
+\node[mathnode] (m) {\fa{یکنوا و کراندار}};
+\node[mathnode,below=of m] (c) {\fa{همگرایی در} $\mathbb R$};
+\node[mathnode,below left=of c] (b) {\fa{کراندار}};
+\node[mathnode,below right=of c] (k) {\fa{کوشی}};
+\draw[matharrow] (m)--(c);
+\draw[matharrow] (c)--(b);
+\draw[<->,thick,Success] (c)--(k);
+\node[mathnote,below=1.5mm of b,text=Danger] {$(-1)^n$};
+\end{tikzpicture}
+\end{MathFigure}
+\FigureCaption{پیکان یک‌طرفه استلزام و پیکان دوطرفه هم‌ارزی است. عکس استلزام کرانداری برقرار نیست.}
+\begin{MathTable}{@{}R{.16\linewidth}R{.16\linewidth}R{.50\linewidth}@{}}
+\TableHead{کافی} & \TableHead{لازم} & \TableHead{شرط همگرایی در اعداد حقیقی}\\\midrule
+\TableCell{خیر} & \TableCell{بله} & \TableCell{کرانداری}\\
+\TableCell{بله} & \TableCell{بله} & \TableCell{کوشی بودن}\\
+\TableCell{بله} & \TableCell{خیر} & \TableCell{یکنوایی همراه با کرانداری}\\
+\end{MathTable}
+\Needspace{6\baselineskip}\subsection{حذف فرض و مثال نقض}
+\begin{counterexample}
+\textbf{حذف یکنوایی:} $(-1)^n$ کراندار است؛ زیردنباله‌های زوج و فرد آن به‌ترتیب حدهای $1$ و $-1$ دارند، پس همگرا نیست.\par
+\textbf{حذف کرانداری:} $a_n=n$ صعودی است، اما حد حقیقی ندارد.\par
+\textbf{ضروری نبودن یکنوایی:} $a_n=(-1)^n/n$ همگرا به صفر است، ولی یکنوا نیست.\par
+\textbf{نقش کامل بودن:} در فضای $\mathbb Q$ با فاصلهٔ معمول، تقریب‌های اعشاری گویای $\sqrt2$ کوشی‌اند، ولی حدی در $\mathbb Q$ ندارند.
+\end{counterexample}
+\SourceNote{منابع مرتبط: \MathExternal{https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec05.pdf}{درس ۵، همگرایی یکنوا}؛ \MathExternal{https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec06.pdf}{درس ۶، معیار کوشی}، دانشگاه \en{MIT}.}

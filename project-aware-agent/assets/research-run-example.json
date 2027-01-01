@@ -1,0 +1,6 @@
+{
+  "problem_id": "DEMONSTRATION_ONLY",
+  "statement": "Illustrative record only; not a benchmark, theorem or actual model call.",
+  "budget": {"max_attempts": 5, "max_total_tokens": 10000},
+  "attempts": []
+}

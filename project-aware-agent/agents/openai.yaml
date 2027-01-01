@@ -1,0 +1,14 @@
+interface:
+  display_name: Project-aware Agent
+  short_description: Research, repair, validate, and deliver project work
+  default_prompt: Use $project-aware-agent to review, fix, and validate my project
+    without modifying the accepted baseline.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

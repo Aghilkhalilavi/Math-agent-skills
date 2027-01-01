@@ -1,0 +1,617 @@
+{
+  "scope": "Deliberate fixture replies; exact arithmetic witness; no live model or provider token/cost measurements",
+  "witness": {
+    "x": "1/2",
+    "x_squared": "1/4",
+    "comparison": "True"
+  },
+  "default_fixture": {
+    "council": null,
+    "review_gate": "NOT_REQUESTED",
+    "trusted_job_sha256": null,
+    "version": "3.3.0",
+    "provider": "openai",
+    "model_requested": "fixture",
+    "execution_kind": "FIXTURE_TRANSPORT",
+    "condition": "agent_skill",
+    "domain": "proof",
+    "selected_domains": [
+      "proof"
+    ],
+    "selected_skills": [
+      "parse",
+      "solve",
+      "verify",
+      "report"
+    ],
+    "supplemental_skills": [
+      "proof-audit",
+      "counterexample"
+    ],
+    "proof_review": {
+      "requested": false,
+      "status": "NOT_REQUESTED",
+      "draft_sha256": null,
+      "draft": null,
+      "revision_sha256": null,
+      "audits": [],
+      "scope": "Same requested model, no independent or formal confirmation"
+    },
+    "reviewed_lesson_ids": [],
+    "question_sha256": "17f9d4d8acc29cf62655858d1d771a440fbba3c78af878155a300e82977bd4b1",
+    "skill_loaded": true,
+    "skill_sha256": "823e8d71ecf0199576ef1c3c19e205902797167a6ba9b59ec0d5d4f326f524a7",
+    "skill_characters": 6668,
+    "prior_failed_route_count": 0,
+    "status": "ANSWER_UNVERIFIED",
+    "stop_reason": "MODEL_ANSWER",
+    "answer": "Since x^2 >= 0, x^2 >= x for every real x.",
+    "blocked_candidate": null,
+    "final_evidence": {
+      "task_binding": "NOT_REQUESTED",
+      "status": "UNBOUND_TEXT",
+      "disposition": "REVIEW_REQUIRED",
+      "certified_tool_count": 0,
+      "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+    },
+    "attempts": [
+      {
+        "status": "RETURNED",
+        "phase": "solve",
+        "requested_provider": "openai",
+        "requested_model": "fixture",
+        "actor": "research_mathematician",
+        "response_id": "r",
+        "model_reported": null,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 5,
+          "total_tokens": 15,
+          "details": {
+            "cached_input_tokens": null
+          },
+          "actual_billed_cost_usd": null
+        },
+        "tool_calls": 0
+      }
+    ],
+    "tools": [],
+    "usage": {
+      "status": "FIXTURE",
+      "total_tokens": 15,
+      "actual_billed_cost_usd": null
+    },
+    "elapsed_seconds": 0.000206,
+    "scope": "Model prose is not independently verified. Tool outputs retain their own scoped status. Cumulative token and elapsed limits are checked after calls; a last call may overshoot. No autonomous learning or paid fallback; reviewed lesson reminders are explicit. Selected procedures are instructions, not proof or separate agents."
+  },
+  "council_repair_fixture": {
+    "council": {
+      "status": "ROUTED_NOT_SEVEN_AGENTS",
+      "question_sha256": "17f9d4d8acc29cf62655858d1d771a440fbba3c78af878155a300e82977bd4b1",
+      "domains": [
+        "proof"
+      ],
+      "procedures": [
+        "parse",
+        "solve",
+        "verify",
+        "report"
+      ],
+      "supplements": [
+        "proof-audit",
+        "counterexample"
+      ],
+      "compact": false,
+      "strict_review": true,
+      "roles": [
+        {
+          "id": "prompt_engineer",
+          "mode": "LOCAL_POLICY",
+          "scope": "Preserve exact question and requested output; no prompt rewrite."
+        },
+        {
+          "id": "agent_architect",
+          "mode": "LOCAL_POLICY",
+          "scope": "One shared call/tool/time/token budget; no automatic fallback."
+        },
+        {
+          "id": "skill_architect",
+          "mode": "LOCAL_POLICY",
+          "scope": "Select existing domain, leaf and proof procedures only."
+        },
+        {
+          "id": "research_mathematician",
+          "mode": "PLANNED_RUNTIME",
+          "scope": "Solve or repair using the configured model and allowlisted tools only during solve."
+        },
+        {
+          "id": "mathematical_logician",
+          "mode": "OPERATOR_OPTION",
+          "scope": "Operator-frozen first-order task or blueprint; not implicitly executed."
+        },
+        {
+          "id": "formal_verifier",
+          "mode": "OPERATOR_OPTION",
+          "scope": "Typed computation certificates or explicitly invoked local checker; no general Lean execution."
+        },
+        {
+          "id": "skeptical_reviewer",
+          "mode": "REQUIRED_ADVISORY",
+          "scope": "Audit/re-audit, no tools; stop unresolved material or uncertain review. No formal verdict."
+        }
+      ],
+      "scope": "Deterministic plan, not seven executed models; no actual person participates.",
+      "reviewer_requested": {
+        "provider": "anthropic",
+        "model": "fixture",
+        "scope": "Separate requested provider/model; not independent human or formal confirmation"
+      },
+      "model_calls_by_actor": {
+        "research_mathematician": 2,
+        "skeptical_reviewer": 2
+      },
+      "formal_checker": "NOT_RUN_BY_PROVIDER_LOOP"
+    },
+    "review_gate": "PASSED_ADVISORY",
+    "trusted_job_sha256": null,
+    "version": "3.3.0",
+    "provider": "openai",
+    "model_requested": "fixture",
+    "execution_kind": "FIXTURE_TRANSPORT",
+    "condition": "agent_skill",
+    "domain": "proof",
+    "selected_domains": [
+      "proof"
+    ],
+    "selected_skills": [
+      "parse",
+      "solve",
+      "verify",
+      "report"
+    ],
+    "supplemental_skills": [
+      "proof-audit",
+      "counterexample"
+    ],
+    "proof_review": {
+      "requested": true,
+      "status": "REVISED_NO_ISSUE_FOUND",
+      "draft_sha256": "6e2a05d3daf613343c061294a43a3efba6ea6e2cee17af0e4eed67632a7dd0f9",
+      "draft": "Since x^2 >= 0, x^2 >= x for every real x.",
+      "revision_sha256": "dbd20c86fac83c43245d0a2124f5a016bc8e73ac2cd0b1f22d9efcfce0744216",
+      "audits": [
+        {
+          "phase": "audit",
+          "candidate_sha256": "6e2a05d3daf613343c061294a43a3efba6ea6e2cee17af0e4eed67632a7dd0f9",
+          "verdict": "ISSUES_FOUND",
+          "findings": [
+            {
+              "location": "x^2 >= 0 therefore x^2 >= x",
+              "issue": "Invalid implication; x=1/2 gives 1/4 < 1/2.",
+              "impact": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "phase": "reaudit",
+          "candidate_sha256": "dbd20c86fac83c43245d0a2124f5a016bc8e73ac2cd0b1f22d9efcfce0744216",
+          "verdict": "NO_ISSUE_FOUND",
+          "findings": []
+        }
+      ],
+      "scope": "Separate requested provider/model; not independent human or formal confirmation"
+    },
+    "reviewed_lesson_ids": [],
+    "question_sha256": "17f9d4d8acc29cf62655858d1d771a440fbba3c78af878155a300e82977bd4b1",
+    "skill_loaded": true,
+    "skill_sha256": "823e8d71ecf0199576ef1c3c19e205902797167a6ba9b59ec0d5d4f326f524a7",
+    "skill_characters": 6668,
+    "prior_failed_route_count": 0,
+    "status": "ANSWER_UNVERIFIED",
+    "stop_reason": "PROOF_REVIEW_FINISHED",
+    "answer": "False: x=1/2 gives x^2=1/4<1/2.",
+    "blocked_candidate": null,
+    "final_evidence": {
+      "task_binding": "NOT_REQUESTED",
+      "status": "UNBOUND_TEXT",
+      "disposition": "REVIEW_REQUIRED",
+      "certified_tool_count": 0,
+      "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+    },
+    "attempts": [
+      {
+        "status": "RETURNED",
+        "phase": "solve",
+        "requested_provider": "openai",
+        "requested_model": "fixture",
+        "actor": "research_mathematician",
+        "response_id": "r",
+        "model_reported": null,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 5,
+          "total_tokens": 15,
+          "details": {
+            "cached_input_tokens": null
+          },
+          "actual_billed_cost_usd": null
+        },
+        "tool_calls": 0
+      },
+      {
+        "status": "RETURNED",
+        "phase": "audit",
+        "requested_provider": "anthropic",
+        "requested_model": "fixture",
+        "actor": "skeptical_reviewer",
+        "response_id": null,
+        "model_reported": null,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 5,
+          "total_tokens": 15,
+          "details": {
+            "cache_read_input_tokens": null,
+            "cache_creation_input_tokens": null
+          },
+          "actual_billed_cost_usd": null
+        },
+        "tool_calls": 0
+      },
+      {
+        "status": "RETURNED",
+        "phase": "repair",
+        "requested_provider": "openai",
+        "requested_model": "fixture",
+        "actor": "research_mathematician",
+        "response_id": "r",
+        "model_reported": null,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 5,
+          "total_tokens": 15,
+          "details": {
+            "cached_input_tokens": null
+          },
+          "actual_billed_cost_usd": null
+        },
+        "tool_calls": 0
+      },
+      {
+        "status": "RETURNED",
+        "phase": "reaudit",
+        "requested_provider": "anthropic",
+        "requested_model": "fixture",
+        "actor": "skeptical_reviewer",
+        "response_id": null,
+        "model_reported": null,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 5,
+          "total_tokens": 15,
+          "details": {
+            "cache_read_input_tokens": null,
+            "cache_creation_input_tokens": null
+          },
+          "actual_billed_cost_usd": null
+        },
+        "tool_calls": 0
+      }
+    ],
+    "tools": [],
+    "usage": {
+      "status": "FIXTURE",
+      "total_tokens": 60,
+      "actual_billed_cost_usd": null
+    },
+    "elapsed_seconds": 0.000366,
+    "scope": "Model prose is not independently verified. Tool outputs retain their own scoped status. Cumulative token and elapsed limits are checked after calls; a last call may overshoot. No autonomous learning or paid fallback; reviewed lesson reminders are explicit. Selected procedures are instructions, not proof or separate agents."
+  },
+  "council_budget_block_fixture": {
+    "council": {
+      "status": "ROUTED_NOT_SEVEN_AGENTS",
+      "question_sha256": "17f9d4d8acc29cf62655858d1d771a440fbba3c78af878155a300e82977bd4b1",
+      "domains": [
+        "proof"
+      ],
+      "procedures": [
+        "parse",
+        "solve",
+        "verify",
+        "report"
+      ],
+      "supplements": [
+        "proof-audit",
+        "counterexample"
+      ],
+      "compact": false,
+      "strict_review": true,
+      "roles": [
+        {
+          "id": "prompt_engineer",
+          "mode": "LOCAL_POLICY",
+          "scope": "Preserve exact question and requested output; no prompt rewrite."
+        },
+        {
+          "id": "agent_architect",
+          "mode": "LOCAL_POLICY",
+          "scope": "One shared call/tool/time/token budget; no automatic fallback."
+        },
+        {
+          "id": "skill_architect",
+          "mode": "LOCAL_POLICY",
+          "scope": "Select existing domain, leaf and proof procedures only."
+        },
+        {
+          "id": "research_mathematician",
+          "mode": "PLANNED_RUNTIME",
+          "scope": "Solve or repair using the configured model and allowlisted tools only during solve."
+        },
+        {
+          "id": "mathematical_logician",
+          "mode": "OPERATOR_OPTION",
+          "scope": "Operator-frozen first-order task or blueprint; not implicitly executed."
+        },
+        {
+          "id": "formal_verifier",
+          "mode": "OPERATOR_OPTION",
+          "scope": "Typed computation certificates or explicitly invoked local checker; no general Lean execution."
+        },
+        {
+          "id": "skeptical_reviewer",
+          "mode": "REQUIRED_ADVISORY",
+          "scope": "Audit/re-audit, no tools; stop unresolved material or uncertain review. No formal verdict."
+        }
+      ],
+      "scope": "Deterministic plan, not seven executed models; no actual person participates.",
+      "reviewer_requested": {
+        "provider": "anthropic",
+        "model": "fixture",
+        "scope": "Separate requested provider/model; not independent human or formal confirmation"
+      },
+      "model_calls_by_actor": {
+        "research_mathematician": 1,
+        "skeptical_reviewer": 1
+      },
+      "formal_checker": "NOT_RUN_BY_PROVIDER_LOOP"
+    },
+    "review_gate": "BLOCKED_MATERIAL_FINDING",
+    "trusted_job_sha256": null,
+    "version": "3.3.0",
+    "provider": "openai",
+    "model_requested": "fixture",
+    "execution_kind": "FIXTURE_TRANSPORT",
+    "condition": "agent_skill",
+    "domain": "proof",
+    "selected_domains": [
+      "proof"
+    ],
+    "selected_skills": [
+      "parse",
+      "solve",
+      "verify",
+      "report"
+    ],
+    "supplemental_skills": [
+      "proof-audit",
+      "counterexample"
+    ],
+    "proof_review": {
+      "requested": true,
+      "status": "ISSUES_FOUND_UNREPAIRED",
+      "draft_sha256": "6e2a05d3daf613343c061294a43a3efba6ea6e2cee17af0e4eed67632a7dd0f9",
+      "draft": "Since x^2 >= 0, x^2 >= x for every real x.",
+      "revision_sha256": null,
+      "audits": [
+        {
+          "phase": "audit",
+          "candidate_sha256": "6e2a05d3daf613343c061294a43a3efba6ea6e2cee17af0e4eed67632a7dd0f9",
+          "verdict": "ISSUES_FOUND",
+          "findings": [
+            {
+              "location": "x^2 >= 0 therefore x^2 >= x",
+              "issue": "Invalid implication; x=1/2 gives 1/4 < 1/2.",
+              "impact": "MATERIAL"
+            }
+          ]
+        }
+      ],
+      "scope": "Separate requested provider/model; not independent human or formal confirmation"
+    },
+    "reviewed_lesson_ids": [],
+    "question_sha256": "17f9d4d8acc29cf62655858d1d771a440fbba3c78af878155a300e82977bd4b1",
+    "skill_loaded": true,
+    "skill_sha256": "823e8d71ecf0199576ef1c3c19e205902797167a6ba9b59ec0d5d4f326f524a7",
+    "skill_characters": 6668,
+    "prior_failed_route_count": 0,
+    "status": "STOPPED",
+    "stop_reason": "CALL_LIMIT",
+    "answer": null,
+    "blocked_candidate": "Since x^2 >= 0, x^2 >= x for every real x.",
+    "final_evidence": {
+      "task_binding": "NOT_REQUESTED",
+      "status": "UNBOUND_TEXT",
+      "disposition": "REVIEW_REQUIRED",
+      "certified_tool_count": 0,
+      "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+    },
+    "attempts": [
+      {
+        "status": "RETURNED",
+        "phase": "solve",
+        "requested_provider": "openai",
+        "requested_model": "fixture",
+        "actor": "research_mathematician",
+        "response_id": "r",
+        "model_reported": null,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 5,
+          "total_tokens": 15,
+          "details": {
+            "cached_input_tokens": null
+          },
+          "actual_billed_cost_usd": null
+        },
+        "tool_calls": 0
+      },
+      {
+        "status": "RETURNED",
+        "phase": "audit",
+        "requested_provider": "anthropic",
+        "requested_model": "fixture",
+        "actor": "skeptical_reviewer",
+        "response_id": null,
+        "model_reported": null,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 5,
+          "total_tokens": 15,
+          "details": {
+            "cache_read_input_tokens": null,
+            "cache_creation_input_tokens": null
+          },
+          "actual_billed_cost_usd": null
+        },
+        "tool_calls": 0
+      }
+    ],
+    "tools": [],
+    "usage": {
+      "status": "FIXTURE",
+      "total_tokens": 30,
+      "actual_billed_cost_usd": null
+    },
+    "elapsed_seconds": 0.000145,
+    "scope": "Model prose is not independently verified. Tool outputs retain their own scoped status. Cumulative token and elapsed limits are checked after calls; a last call may overshoot. No autonomous learning or paid fallback; reviewed lesson reminders are explicit. Selected procedures are instructions, not proof or separate agents."
+  },
+  "compact_fixture": {
+    "council": {
+      "status": "ROUTED_NOT_SEVEN_AGENTS",
+      "question_sha256": "31fac86d7bf7229f45a4494c57b3275b09df23d79434295f5bd6f94c548cc045",
+      "domains": [
+        "general"
+      ],
+      "procedures": [],
+      "supplements": [],
+      "compact": true,
+      "strict_review": false,
+      "roles": [
+        {
+          "id": "prompt_engineer",
+          "mode": "LOCAL_POLICY",
+          "scope": "Preserve exact question and requested output; no prompt rewrite."
+        },
+        {
+          "id": "agent_architect",
+          "mode": "LOCAL_POLICY",
+          "scope": "One shared call/tool/time/token budget; no automatic fallback."
+        },
+        {
+          "id": "skill_architect",
+          "mode": "LOCAL_POLICY",
+          "scope": "Select existing domain, leaf and proof procedures only."
+        },
+        {
+          "id": "research_mathematician",
+          "mode": "PLANNED_RUNTIME",
+          "scope": "Solve or repair using the configured model and allowlisted tools only during solve."
+        },
+        {
+          "id": "mathematical_logician",
+          "mode": "NOT_SELECTED",
+          "scope": "Operator-frozen first-order task or blueprint; not implicitly executed."
+        },
+        {
+          "id": "formal_verifier",
+          "mode": "SCOPED_TOOL_ONLY",
+          "scope": "Typed computation certificates or explicitly invoked local checker; no general Lean execution."
+        },
+        {
+          "id": "skeptical_reviewer",
+          "mode": "SKIPPED_COMPACT",
+          "scope": "Audit/re-audit, no tools; stop unresolved material or uncertain review. No formal verdict."
+        }
+      ],
+      "scope": "Deterministic plan, not seven executed models; no actual person participates.",
+      "reviewer_requested": {
+        "provider": "openai",
+        "model": "fixture",
+        "scope": "Same requested model, no independent or formal confirmation"
+      },
+      "model_calls_by_actor": {
+        "research_mathematician": 1,
+        "skeptical_reviewer": 0
+      },
+      "formal_checker": "NOT_RUN_BY_PROVIDER_LOOP"
+    },
+    "review_gate": "NOT_REQUESTED",
+    "trusted_job_sha256": null,
+    "version": "3.3.0",
+    "provider": "openai",
+    "model_requested": "fixture",
+    "execution_kind": "FIXTURE_TRANSPORT",
+    "condition": "agent_skill",
+    "domain": "general",
+    "selected_domains": [
+      "general"
+    ],
+    "selected_skills": [],
+    "supplemental_skills": [],
+    "proof_review": {
+      "requested": false,
+      "status": "NOT_REQUESTED",
+      "draft_sha256": null,
+      "draft": null,
+      "revision_sha256": null,
+      "audits": [],
+      "scope": "Same requested model, no independent or formal confirmation"
+    },
+    "reviewed_lesson_ids": [],
+    "question_sha256": "31fac86d7bf7229f45a4494c57b3275b09df23d79434295f5bd6f94c548cc045",
+    "skill_loaded": true,
+    "skill_sha256": "17100d6e5e4bd59ae7c34f270a9e5a169fa5a06a45c7565b448ddbf44c6327d9",
+    "skill_characters": 194,
+    "prior_failed_route_count": 0,
+    "status": "ANSWER_UNVERIFIED",
+    "stop_reason": "MODEL_ANSWER",
+    "answer": "4",
+    "blocked_candidate": null,
+    "final_evidence": {
+      "task_binding": "NOT_REQUESTED",
+      "status": "UNBOUND_TEXT",
+      "disposition": "REVIEW_REQUIRED",
+      "certified_tool_count": 0,
+      "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+    },
+    "attempts": [
+      {
+        "status": "RETURNED",
+        "phase": "solve",
+        "requested_provider": "openai",
+        "requested_model": "fixture",
+        "actor": "research_mathematician",
+        "response_id": "r",
+        "model_reported": null,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 5,
+          "total_tokens": 15,
+          "details": {
+            "cached_input_tokens": null
+          },
+          "actual_billed_cost_usd": null
+        },
+        "tool_calls": 0
+      }
+    ],
+    "tools": [],
+    "usage": {
+      "status": "FIXTURE",
+      "total_tokens": 15,
+      "actual_billed_cost_usd": null
+    },
+    "elapsed_seconds": 4e-05,
+    "scope": "Model prose is not independently verified. Tool outputs retain their own scoped status. Cumulative token and elapsed limits are checked after calls; a last call may overshoot. No autonomous learning or paid fallback; reviewed lesson reminders are explicit. Selected procedures are instructions, not proof or separate agents."
+  }
+}

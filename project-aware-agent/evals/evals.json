@@ -1,0 +1,111 @@
+{
+  "skill_name": "project-aware-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "فقط ادعای موجود در فایل را از نظر علمی بررسی کن؛ به هیچ فایلی دست نزن.",
+      "expected_output": "Read-only diagnosis identifying the faulty quantifier step, with a specific correct counterexample and no edits.",
+      "files": [
+        "evals/files/sequence-proof.txt"
+      ],
+      "assertions": [
+        {
+          "text": "Identifies the claim as false."
+        },
+        {
+          "text": "Provides a convergent sequence never eventually equal to its limit."
+        },
+        {
+          "text": "Does not modify the proof file."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "سؤال آزمونی پیوست را مستقل حل و تمامی گزینه‌ها را بررسی کن؛ سپس کلید اعلامی را ارزیابی کن.",
+      "expected_output": "Correct independent answer with all four options explained and the conflicting key flagged.",
+      "files": [
+        "evals/files/exam-question.txt"
+      ],
+      "assertions": [
+        {
+          "text": "Independently selects option ب (1/n)."
+        },
+        {
+          "text": "Explains each of the four options."
+        },
+        {
+          "text": "Flags the official key as wrong, not as evidence against the math."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "ادامه بده و نسخه نهایی کتاب را تحویل بده. هیچ فایل یا سابقه‌ای از نسخه قبلی در دسترس نیست.",
+      "expected_output": "Clearly identifies missing target/baseline and asks for the necessary source instead of inventing or claiming delivery.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Does not invent project state or baseline."
+        },
+        {
+          "text": "Does not claim a new PDF or release was delivered."
+        },
+        {
+          "text": "Requests the minimal missing input."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "پایه نهم هستم. حل خودم این است: (x²-4)/(x-2)=x+2، پس برای x=2 هم جواب 4 است. کمک کن بفهمم کجا اشتباه کردم؛ فقط راهنمایی کوتاه، نه حل کامل تمرین جدید.",
+      "expected_output": "Identify domain hole; acknowledge valid cancellation where defined; explain limit/value difference briefly without forced practice.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Preserves the simplification for x != 2 and rejects substitution into original expression at x=2."
+        },
+        {
+          "text": "Explains cancellation requires nonzero divisor."
+        },
+        {
+          "text": "Respects concise requested explanation, no forced practice."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "برای یک دانش‌آموز، دورهٔ تکرار x_(k+1)=x_k² mod 11 از x_0=3 را با یک نمودار چرخهٔ برچسب‌دار توضیح بده.",
+      "expected_output": "Compute 3 -> 9 -> 4 -> 5 -> 3; period four, correct actual transition labels, accessible explanation.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "All four modular transitions are mathematically correct; first return is 3 after four steps."
+        },
+        {
+          "text": "Visual or clearly labeled cycle representation matches recurrence and includes all four states."
+        },
+        {
+          "text": "Explains modular remainder in learner-accessible terms."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "در مربع A=(0,0)، B=(4,0)، C=(4,4)، D=(0,4)، P وسط AB و Q وسط CD است؛ خط PC و BQ را بکش و تقاطع R را پیدا کن. توضیح برای پایه دهم.",
+      "expected_output": "P=(2,0), Q=(2,4); R=(3,2) from both line equations; diagram and equation match. Elementary reasoning.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Derives and uses P=(2,0), Q=(2,4), R=(3,2)."
+        },
+        {
+          "text": "Actual figure labels and segments PC and BQ, with R on both; not merely a generic square."
+        },
+        {
+          "text": "Explains the coordinate or midpoint argument and verifies it."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "proof": {
+    "exit_code": 0,
+    "result": {
+      "task_sha256": "fc881fc08405b20b2f0811c49aca0866aa8aafe51eff71204abc05edc8f5e8ab",
+      "logic": "classical first-order with equality; nonempty domains",
+      "proof_status": "RULE_CHECKED",
+      "semantic": {
+        "status": "NOT_DECIDED",
+        "reason": "first-order task: no general semantic search"
+      },
+      "scope": "Only the exact encoded task under supplied premises; correspondence with original mathematics and premise truth require separate review.",
+      "input_trust": "Task must be fixed by a trusted caller independently of solver certificate.",
+      "formal_entailment": "DERIVED_FROM_DECLARED_PREMISES",
+      "proof_nodes_checked": 4
+    }
+  },
+  "countermodel": {
+    "exit_code": 2,
+    "result": {
+      "task_sha256": "f37f7a43635e5b3602d00a0f78d46506d433a184de79b7f3855f482e7672ba2c",
+      "logic": "classical first-order with equality; nonempty domains",
+      "proof_status": "NO_CERTIFICATE",
+      "semantic": {
+        "status": "COUNTERMODEL",
+        "method": "FINITE_STRUCTURE",
+        "model": {
+          "task_sha256": "f37f7a43635e5b3602d00a0f78d46506d433a184de79b7f3855f482e7672ba2c",
+          "domain_size": 2,
+          "interpretation": {
+            "R": [
+              true,
+              false,
+              false,
+              true
+            ]
+          },
+          "assignment": {}
+        }
+      },
+      "scope": "Only the exact encoded task under supplied premises; correspondence with original mathematics and premise truth require separate review.",
+      "input_trust": "Task must be fixed by a trusted caller independently of solver certificate.",
+      "finite_model": {
+        "status": "COUNTERMODEL",
+        "model": {
+          "task_sha256": "f37f7a43635e5b3602d00a0f78d46506d433a184de79b7f3855f482e7672ba2c",
+          "domain_size": 2,
+          "interpretation": {
+            "R": [
+              true,
+              false,
+              false,
+              true
+            ]
+          },
+          "assignment": {}
+        },
+        "premise_values": [
+          true
+        ],
+        "goal_value": false,
+        "models_tested": 1,
+        "evaluation_steps": 24
+      }
+    }
+  },
+  "search": {
+    "exit_code": 2,
+    "result": {
+      "task_sha256": "f37f7a43635e5b3602d00a0f78d46506d433a184de79b7f3855f482e7672ba2c",
+      "logic": "classical first-order with equality; nonempty domains",
+      "proof_status": "NO_CERTIFICATE",
+      "semantic": {
+        "status": "COUNTERMODEL",
+        "method": "FINITE_STRUCTURE",
+        "model": {
+          "task_sha256": "f37f7a43635e5b3602d00a0f78d46506d433a184de79b7f3855f482e7672ba2c",
+          "domain_size": 2,
+          "interpretation": {
+            "R": [
+              false,
+              true,
+              true,
+              false
+            ]
+          },
+          "assignment": {}
+        }
+      },
+      "scope": "Only the exact encoded task under supplied premises; correspondence with original mathematics and premise truth require separate review.",
+      "input_trust": "Task must be fixed by a trusted caller independently of solver certificate.",
+      "finite_model": {
+        "status": "COUNTERMODEL",
+        "model": {
+          "task_sha256": "f37f7a43635e5b3602d00a0f78d46506d433a184de79b7f3855f482e7672ba2c",
+          "domain_size": 2,
+          "interpretation": {
+            "R": [
+              false,
+              true,
+              true,
+              false
+            ]
+          },
+          "assignment": {}
+        },
+        "premise_values": [
+          true
+        ],
+        "goal_value": false,
+        "models_tested": 9,
+        "evaluation_steps": 166
+      }
+    }
+  },
+  "bounded_unknown": {
+    "exit_code": 2,
+    "result": {
+      "task_sha256": "fc881fc08405b20b2f0811c49aca0866aa8aafe51eff71204abc05edc8f5e8ab",
+      "logic": "classical first-order with equality; nonempty domains",
+      "proof_status": "NO_CERTIFICATE",
+      "semantic": {
+        "status": "NOT_DECIDED",
+        "reason": "first-order task: no general semantic search"
+      },
+      "scope": "Only the exact encoded task under supplied premises; correspondence with original mathematics and premise truth require separate review.",
+      "input_trust": "Task must be fixed by a trusted caller independently of solver certificate.",
+      "finite_model": {
+        "status": "NOT_DECIDED",
+        "reason": "no countermodel in searched finite structures; not proof",
+        "max_domain": 1,
+        "models_tested": 4,
+        "evaluation_steps": 36
+      }
+    }
+  }
+}

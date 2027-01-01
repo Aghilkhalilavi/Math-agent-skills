@@ -1,0 +1,44 @@
+{
+  "premises": [
+    [
+      "forall",
+      "x",
+      [
+        "exists",
+        "y",
+        [
+          "pred",
+          "R",
+          [
+            "var",
+            "x"
+          ],
+          [
+            "var",
+            "y"
+          ]
+        ]
+      ]
+    ]
+  ],
+  "goal": [
+    "exists",
+    "y",
+    [
+      "forall",
+      "x",
+      [
+        "pred",
+        "R",
+        [
+          "var",
+          "x"
+        ],
+        [
+          "var",
+          "y"
+        ]
+      ]
+    ]
+  ]
+}

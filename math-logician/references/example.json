@@ -1,0 +1,43 @@
+{
+  "premises": [
+    [
+      "forall",
+      "x",
+      [
+        "imp",
+        [
+          "pred",
+          "Cyclic",
+          [
+            "var",
+            "x"
+          ]
+        ],
+        [
+          "pred",
+          "Abelian",
+          [
+            "var",
+            "x"
+          ]
+        ]
+      ]
+    ],
+    [
+      "pred",
+      "Cyclic",
+      [
+        "const",
+        "G"
+      ]
+    ]
+  ],
+  "goal": [
+    "pred",
+    "Abelian",
+    [
+      "const",
+      "G"
+    ]
+  ]
+}

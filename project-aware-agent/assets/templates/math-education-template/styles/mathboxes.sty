@@ -1,0 +1,43 @@
+% Graphics in LTR; inner content RTL. Keeps XeTeX graphics state isolated.
+\newenvironment{MathBox}[2]{%
+  \par\begin{MathLTR}\begin{tcolorbox}[
+  enhanced,breakable,boxrule=0pt,colframe=white,colback=#1!\BoxTint,coltext=Ink,
+  arc=0mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,
+  borderline east={1.4pt}{0pt}{#1},before skip=4pt,after skip=4pt]
+  \begin{MathRTL}\noindent{\large\bfseries\color{#1}#2}\par\smallskip\color{Ink}
+}{\par\end{MathRTL}\end{tcolorbox}\par\end{MathLTR}\par}
+\newcounter{mathstatement}[section]
+\renewcommand{\themathstatement}{\thesection.\arabic{mathstatement}}
+\newcommand{\DefineMathBox}[3]{\newenvironment{#1}{\begin{MathBox}{#2}{#3}}{\end{MathBox}}}
+\newcommand{\DefineNumberedBox}[3]{\newenvironment{#1}[1]{\refstepcounter{mathstatement}\begin{MathBox}{#2}{#3 \themathstatement\quad ##1}}{\end{MathBox}}}
+\DefineNumberedBox{definitionbox}{Concept}{تعریف}
+\DefineNumberedBox{theorembox}{Theorem}{قضیه}
+\DefineNumberedBox{lemmabox}{Theorem}{لم}
+\DefineNumberedBox{corollarybox}{Theorem}{نتیجه}
+\DefineNumberedBox{propositionbox}{Theorem}{گزاره}
+\newenvironment{concept}[1]{\begin{MathBox}{Concept}{#1}}{\end{MathBox}}
+\DefineMathBox{proofbox}{Theorem}{اثبات}
+\DefineMathBox{goldformula}{Gold}{فرمول طلایی}
+\DefineMathBox{golden}{Gold}{نکتهٔ طلایی}
+\DefineMathBox{examtip}{Quick}{نکتهٔ تستی}
+\DefineMathBox{advancedtip}{Example}{نکتهٔ پیشرفته}
+\DefineMathBox{necessarysufficient}{Concept}{شرط لازم و کافی}
+\DefineMathBox{equivalencebox}{Theorem}{روابط هم‌ارزی}
+\DefineMathBox{shortcut}{Quick}{روش میان‌بر}
+\DefineMathBox{examplebox}{Example}{مثال حل‌شده}
+\DefineMathBox{intuitiveexample}{Example}{مثال شهودی}
+\DefineMathBox{counterexample}{Counter}{مثال نقض}
+\DefineMathBox{trap}{Trap}{دام کنکوری}
+\DefineMathBox{commonmistake}{Trap}{اشتباه رایج}
+\DefineMathBox{warningbox}{Trap}{هشدار علمی}
+\DefineMathBox{exercisebox}{Exercise}{تمرین}
+\DefineMathBox{challengebox}{Exercise}{تمرین چالشی}
+\DefineMathBox{quick}{Quick}{حل سریع تستی}
+\DefineMathBox{answer}{Quick}{حل تشریحی}
+\DefineMathBox{optionanalysis}{Exercise}{تحلیل گزینه‌ها}
+\DefineMathBox{transfer}{Concept}{تعمیم و تشخیص سؤال مشابه}
+\DefineMathBox{summarybox}{Theorem}{جمع‌بندی}
+\DefineMathBox{reviewbox}{Gold}{مرور سریع}
+\DefineMathBox{sourcebox}{Exercise}{منبع و وضعیت ممیزی}
+\DefineMathBox{auditbox}{Exercise}{وضعیت ممیزی}
+\newenvironment{questionbox}[1]{\begin{MathBox}{Navy}{#1}}{\end{MathBox}}

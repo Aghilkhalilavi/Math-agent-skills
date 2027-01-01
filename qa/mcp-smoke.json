@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "transport": "local stdio",
+  "tools": [
+    "math_routes",
+    "solve_math"
+  ],
+  "valid": {
+    "kind": "linear_system",
+    "input": {
+      "kind": "linear_system",
+      "matrix": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        7,
+        2
+      ]
+    },
+    "status": "VERIFIED",
+    "answer": {
+      "solution": [
+        "3",
+        "1"
+      ]
+    },
+    "skills": [
+      "math-parse",
+      "math-solve",
+      "math-verify",
+      "math-report"
+    ],
+    "trace": [
+      "Solve the square system exactly; independent rational certificate checks uniqueness and reconstruction."
+    ],
+    "independent_certificate": {
+      "status": "CERTIFICATE_VALID",
+      "method": "Fraction elimination proves invertibility; exact row products verify unique solution",
+      "scope": "Only the exact typed assertion supplied; no correspondence to an informal proof or source is established."
+    },
+    "route_policy": {
+      "route": "linear_system",
+      "stop": "RETURN_RESULT",
+      "certificate_scope": "TYPED_ASSERTION_ONLY"
+    },
+    "source_status": "NOT_SEARCHED",
+    "engine": "local deterministic adapter",
+    "sympy_version": "1.14.0",
+    "skill_runtime": "NOT_LOADED_LOCAL_PROCEDURES",
+    "llm_usage": {
+      "status": "NOT_APPLICABLE",
+      "calls": 0,
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  },
+  "invalid": {
+    "status": "ERROR",
+    "answer": null,
+    "error": "JSONDecodeError: invalid or failed typed job"
+  },
+  "unsupported": {
+    "kind": "unsupported_example",
+    "status": "UNSUPPORTED",
+    "answer": null,
+    "skills": [
+      "math-parse"
+    ],
+    "trace": [
+      "No supported exact route; stop and request a specialist."
+    ],
+    "source_status": "NOT_SEARCHED",
+    "engine": "local deterministic adapter",
+    "sympy_version": "1.14.0",
+    "skill_runtime": "NOT_LOADED_LOCAL_PROCEDURES",
+    "llm_usage": {
+      "status": "NOT_APPLICABLE",
+      "calls": 0,
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  },
+  "live_provider_calls": 0,
+  "scope": "Local typed computation and transport smoke; not Lean or general proof or model performance."
+}

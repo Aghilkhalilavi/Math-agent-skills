@@ -1,0 +1,38 @@
+\Needspace{10\baselineskip}\section{مرور سریع و تعمیم}\label{sec:review}
+\begin{goldformula}
+فرض کنید $P,Q\in\mathbb R[x]$ ناصفر باشند، درجه‌های آن‌ها $p,q$ و ضرایب پیشرو به‌ترتیب $a,b\ne0$ باشد. برای $n\to+\infty$،
+\[
+\lim_{n\to+\infty}\frac{P(n)}{Q(n)}=
+\begin{cases}
+0 & p<q,\\
+a/b & p=q,\\
++\infty & p>q,\ a/b>0,\\
+-\infty & p>q,\ a/b<0.
+\end{cases}
+\]
+مخرج برای $n$های به‌اندازهٔ کافی بزرگ ناصفر است. در هر دو حالت $p>q$ حد متناهی حقیقی وجود ندارد؛ علامت $a/b$ جهت حد نامتناهی را مشخص می‌کند.
+\end{goldformula}
+\textbf{دلیل:} حاصل تقسیم صورت و مخرج بر توان‌های پیشروی خود به $a$ و $b$ میل می‌کند؛ ازاین‌رو نسبت $P(n)/Q(n)$ بر $(a/b)n^{p-q}$ به $1$ میل می‌کند. اگر $P$ صفر باشد و $Q$ ناصفر، خارج‌قسمت برای $n$های بزرگ صفر است. اگر $Q$ صفر باشد، نسبت تعریف نشده است.
+\begin{MathFigure}
+\begin{tikzpicture}[node distance=5mm and 9mm]
+\node[decision] (s) {\fa{درجه‌ها را مقایسه کنید}\\$p\;?\;q$};
+\node[result,below left=of s,xshift=-7mm] (a) {$p<q$\\$L=0$};
+\node[result,below=of s] (b) {$p=q$\\$L=a/b$};
+\node[risk,below right=of s,xshift=7mm] (c) {$p>q$\\$\mathrm{sign}(a/b)$};
+\draw[matharrow] (s)--(a);\draw[matharrow] (s)--(b);\draw[matharrow] (s)--(c);
+\node[mathnote,below=2mm of c] {$+\infty\ \text{or}\ -\infty$};
+\end{tikzpicture}
+\end{MathFigure}
+\FigureCaption{درخت تصمیم برای چندجمله‌ای‌های ناصفر. مسیر سوم نیازمند بررسی علامت نسبت ضرایب پیشرو است.}
+\MathIf{review,tips}{%
+\subsection{چک‌لیست تسلط}
+\begin{MathTable}{@{}R{.18\linewidth}R{.62\linewidth}@{}}
+\TableHead{پاسخ} & \TableHead{پرسش مرور}\\\midrule
+\TableCell{خیر} & \TableCell{آیا کرانداری برای همگرایی کافی است؟}\\
+\TableCell{بله} & \TableCell{آیا کوشی بودن در اعداد حقیقی کافی است؟}\\
+\TableCell{خیر} & \TableCell{آیا همگرایی مستلزم یکنوایی است؟}\\
+\TableCell{علامت نسبت} & \TableCell{در نسبت چندجمله‌ای‌ها با درجهٔ صورت بزرگ‌تر چه باید بررسی کرد؟}\\
+\end{MathTable}
+}
+
+\MathIf{full}{\par\textbf{خودآزمایی:} برای حذف هر فرض همگرایی یکنوا مثال نقض بسازید و سه حالت درجه‌ها را بدون نگاه کردن به فرمول بازگو کنید.}

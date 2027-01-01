@@ -1,0 +1,19 @@
+% Six functional families; names preserve compatibility with the earlier API.
+\definecolor{Navy}{HTML}{183551}
+\definecolor{Success}{HTML}{17694B}
+\definecolor{Amber}{HTML}{9A580B}
+\definecolor{Danger}{HTML}{A63D3D}
+\definecolor{Intuition}{HTML}{087A82}
+\definecolor{Muted}{HTML}{566270}
+\definecolor{Ink}{HTML}{253041}
+\definecolor{Paper}{HTML}{F4F7FA}
+\ifdefstring{\MathPrint}{mono}{%
+  \colorlet{Navy}{black!92}\colorlet{Success}{black!83}\colorlet{Amber}{black!73}
+  \colorlet{Danger}{black!87}\colorlet{Intuition}{black!75}\colorlet{Muted}{black!65}
+  \colorlet{Ink}{black}\colorlet{Paper}{white}}{}
+\colorlet{Concept}{Navy}\colorlet{Theorem}{Navy}\colorlet{Gold}{Amber}
+\colorlet{Example}{Intuition}\colorlet{Quick}{Success}\colorlet{Trap}{Danger}
+\colorlet{Counter}{Danger}\colorlet{Exercise}{Muted}
+\newcommand{\BoxTint}{5}
+\ifdefstring{\MathPrint}{ink}{\renewcommand{\BoxTint}{0}}{}
+\ifdefstring{\MathPrint}{mono}{\renewcommand{\BoxTint}{0}}{}

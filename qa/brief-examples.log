@@ -1,0 +1,16 @@
+{
+  "scope": "Two fixed examples; exact symbolic checks only.",
+  "sympy": "1.14.0",
+  "jordan": {
+    "status": "VERIFIED",
+    "characteristic_polynomial": "(lambda - 1)**2",
+    "eigenspace_dimension": 1,
+    "diagonalizable": false
+  },
+  "ill_conditioned": {
+    "status": "VERIFIED",
+    "residual_2": "1/1000000",
+    "forward_error_2": "1",
+    "condition_2": "1000000"
+  }
+}

@@ -1,0 +1,7 @@
+Unmodified Noto TrueType faces from the local Debian fonts-noto-core and
+fonts-noto-mono packages, sourced from Noto Fonts (https://github.com/googlei18n/noto-fonts).
+License: SIL Open Font License 1.1; full notice: NOTO-LICENSE.txt.
+The exact regular and bold Noto Naskh Arabic / Noto Sans and Noto Sans Mono
+faces used by the accepted PDF are included, along with Noto Sans italic
+and bold italic and Noto Sans Mono bold for source editing.
+No installation is performed by distributing this archive.

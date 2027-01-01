@@ -1,0 +1,166 @@
+{
+  "scope": "real offline certificate checking; fixture theorem; no live model API",
+  "plan": {
+    "status": "PLAN_ONLY",
+    "blueprint_sha256": "8df5ea058d59066ced498d3ea5a869bc47ea1ec6c0ae74217facb82e30aae601",
+    "target": "L3",
+    "nodes": [
+      {
+        "id": "L1",
+        "depends_on": [],
+        "task_sha256": "48950b7e2ac62c2d056b643ce54be54217947b21c5a3cc4360dc418c29988ce9"
+      },
+      {
+        "id": "L2",
+        "depends_on": [
+          "L1"
+        ],
+        "task_sha256": "0b9d605605f68f1f4b1e62afeb13bf4839b493b6bb33417d063ce04194203a87"
+      },
+      {
+        "id": "L3",
+        "depends_on": [
+          "L1",
+          "L2"
+        ],
+        "task_sha256": "acac28f7bb738803e2a62ecc7cf17099f6c40ac7a83c1345aac664f60a208167"
+      }
+    ],
+    "scope": "Restricted closed first-order sequents. Every dependency must have a rule-checked certificate; all results are conditional on the operator-declared premises and the checker implementation. No automatic formalization, retrieval, Lean or premise-truth checking."
+  },
+  "complete": {
+    "status": "BLUEPRINT_RULE_CHECKED",
+    "blueprint_sha256": "8df5ea058d59066ced498d3ea5a869bc47ea1ec6c0ae74217facb82e30aae601",
+    "target": "L3",
+    "checked_claims": 3,
+    "total_claims": 3,
+    "nodes": [
+      {
+        "id": "L1",
+        "depends_on": [],
+        "task_sha256": "48950b7e2ac62c2d056b643ce54be54217947b21c5a3cc4360dc418c29988ce9",
+        "status": "RULE_CHECKED",
+        "semantic": {
+          "status": "NOT_DECIDED",
+          "reason": "first-order task: no general semantic search"
+        },
+        "proof_nodes_checked": 4
+      },
+      {
+        "id": "L2",
+        "depends_on": [
+          "L1"
+        ],
+        "task_sha256": "0b9d605605f68f1f4b1e62afeb13bf4839b493b6bb33417d063ce04194203a87",
+        "status": "RULE_CHECKED",
+        "semantic": {
+          "status": "NOT_DECIDED",
+          "reason": "first-order task: no general semantic search"
+        },
+        "proof_nodes_checked": 4
+      },
+      {
+        "id": "L3",
+        "depends_on": [
+          "L1",
+          "L2"
+        ],
+        "task_sha256": "acac28f7bb738803e2a62ecc7cf17099f6c40ac7a83c1345aac664f60a208167",
+        "status": "RULE_CHECKED",
+        "semantic": {
+          "status": "NOT_DECIDED",
+          "reason": "first-order task: no general semantic search"
+        },
+        "proof_nodes_checked": 3
+      }
+    ],
+    "scope": "Restricted closed first-order sequents. Every dependency must have a rule-checked certificate; all results are conditional on the operator-declared premises and the checker implementation. No automatic formalization, retrieval, Lean or premise-truth checking."
+  },
+  "missing": {
+    "status": "BLUEPRINT_INCOMPLETE",
+    "blueprint_sha256": "8df5ea058d59066ced498d3ea5a869bc47ea1ec6c0ae74217facb82e30aae601",
+    "target": "L3",
+    "checked_claims": 0,
+    "total_claims": 3,
+    "nodes": [
+      {
+        "id": "L1",
+        "depends_on": [],
+        "task_sha256": "48950b7e2ac62c2d056b643ce54be54217947b21c5a3cc4360dc418c29988ce9",
+        "status": "MISSING_CERTIFICATE"
+      },
+      {
+        "id": "L2",
+        "depends_on": [
+          "L1"
+        ],
+        "task_sha256": "0b9d605605f68f1f4b1e62afeb13bf4839b493b6bb33417d063ce04194203a87",
+        "status": "BLOCKED_DEPENDENCY",
+        "blocked_by": [
+          "L1"
+        ]
+      },
+      {
+        "id": "L3",
+        "depends_on": [
+          "L1",
+          "L2"
+        ],
+        "task_sha256": "acac28f7bb738803e2a62ecc7cf17099f6c40ac7a83c1345aac664f60a208167",
+        "status": "BLOCKED_DEPENDENCY",
+        "blocked_by": [
+          "L1",
+          "L2"
+        ]
+      }
+    ],
+    "scope": "Restricted closed first-order sequents. Every dependency must have a rule-checked certificate; all results are conditional on the operator-declared premises and the checker implementation. No automatic formalization, retrieval, Lean or premise-truth checking."
+  },
+  "wrong": {
+    "status": "BLUEPRINT_INCOMPLETE",
+    "blueprint_sha256": "8df5ea058d59066ced498d3ea5a869bc47ea1ec6c0ae74217facb82e30aae601",
+    "target": "L3",
+    "checked_claims": 0,
+    "total_claims": 3,
+    "nodes": [
+      {
+        "id": "L1",
+        "depends_on": [],
+        "task_sha256": "48950b7e2ac62c2d056b643ce54be54217947b21c5a3cc4360dc418c29988ce9",
+        "status": "PROOF_REJECTED",
+        "semantic": {
+          "status": "NOT_DECIDED",
+          "reason": "first-order task: no general semantic search"
+        },
+        "proof_nodes_checked": 0,
+        "finding": "certificate bound to a different task"
+      },
+      {
+        "id": "L2",
+        "depends_on": [
+          "L1"
+        ],
+        "task_sha256": "0b9d605605f68f1f4b1e62afeb13bf4839b493b6bb33417d063ce04194203a87",
+        "status": "BLOCKED_DEPENDENCY",
+        "blocked_by": [
+          "L1"
+        ]
+      },
+      {
+        "id": "L3",
+        "depends_on": [
+          "L1",
+          "L2"
+        ],
+        "task_sha256": "acac28f7bb738803e2a62ecc7cf17099f6c40ac7a83c1345aac664f60a208167",
+        "status": "BLOCKED_DEPENDENCY",
+        "blocked_by": [
+          "L1",
+          "L2"
+        ]
+      }
+    ],
+    "scope": "Restricted closed first-order sequents. Every dependency must have a rule-checked certificate; all results are conditional on the operator-declared premises and the checker implementation. No automatic formalization, retrieval, Lean or premise-truth checking."
+  },
+  "changed_plan_rejected": "blueprint differs from operator-frozen hash"
+}

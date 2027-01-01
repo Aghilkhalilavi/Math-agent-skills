@@ -1,0 +1,27 @@
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\linespread{1.18}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=Navy,urlcolor=Navy,bookmarksopen=true,bookmarksnumbered=true,bookmarksdepth=2,linktoc=page}
+\ifdefstring{\MathPrint}{mono}{\hypersetup{hidelinks}}{}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.8ex plus -.5ex minus -.2ex}{1.0ex}{\normalfont\Large\bfseries\color{Navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2ex plus -.3ex}{.6ex}{\normalfont\large\bfseries\color{Navy}}}
+\makeatother
+\newcommand{\PageLead}[2]{\par{\color{Muted}\small\bfseries #1}\par\vspace{1mm}{\LARGE\bfseries\color{Navy}#2}\par\smallskip}
+\newcommand{\LabelText}[2]{\textbf{\color{Navy}#1: }#2\par}
+\newcommand{\FigureCaption}[1]{\par{\small #1\par}}
+\newcommand{\SourceNote}[1]{\par{\small #1\par}}
+\newcommand{\InlineTip}[2]{\par\noindent\textbf{#2}\enspace}
+% Isolate every link in an LTR box; Persian labels inside use the RTL font.
+% This prevents XeTeX direction reordering from extending the clickable span.
+\newcommand{\MathLink}[2]{\mbox{\en{\hyperlink{#1}{\fa{#2}}}}}
+\newcommand{\MathExternal}[2]{\mbox{\en{\href{#1}{\fa{#2}}}}}
+\newcommand{\RefStatement}[2]{\mbox{\en{\hyperref[#1]{\fa{#2}~\ref*{#1}}}}}
+
+\newcommand{\ContentsEntry}[2]{\par\noindent\mbox{\en{\hyperref[#1]{\fa{#2}}}}\hfill\mbox{\en{\hyperref[#1]{\pageref*{#1}}}}\par}

@@ -1,0 +1,8 @@
+% Load AFTER xepersian; use XeLaTeX. Requires user-provided XB Niloofar installed.
+\IfFontExistsTF{XB Niloofar}{}{\PackageError{persian-font-profile}{XB Niloofar missing}{Install the user-provided font; no silent substitution.}}
+\settextfont[Scale=1.15,AutoFakeBold=2,AutoFakeSlant=0.2]{XB Niloofar}
+\setdigitfont[AutoFakeBold=2,AutoFakeSlant=0.2]{XB Niloofar}
+\setlatintextfont{DejaVu Serif}
+\setlatinmonofont{DejaVu Sans Mono}
+% Improve Unicode extraction from shaped Persian text; verify PDF read-back.
+\XeTeXgenerateactualtext=1

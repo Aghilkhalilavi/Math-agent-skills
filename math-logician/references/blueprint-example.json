@@ -1,0 +1,113 @@
+{
+  "premises": [
+    [
+      "forall",
+      "x",
+      [
+        "imp",
+        [
+          "pred",
+          "P",
+          [
+            "var",
+            "x"
+          ]
+        ],
+        [
+          "pred",
+          "Q",
+          [
+            "var",
+            "x"
+          ]
+        ]
+      ]
+    ],
+    [
+      "forall",
+      "x",
+      [
+        "imp",
+        [
+          "pred",
+          "Q",
+          [
+            "var",
+            "x"
+          ]
+        ],
+        [
+          "pred",
+          "R",
+          [
+            "var",
+            "x"
+          ]
+        ]
+      ]
+    ],
+    [
+      "pred",
+      "P",
+      [
+        "const",
+        "a"
+      ]
+    ]
+  ],
+  "claims": [
+    {
+      "id": "L1",
+      "goal": [
+        "pred",
+        "Q",
+        [
+          "const",
+          "a"
+        ]
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "L2",
+      "goal": [
+        "pred",
+        "R",
+        [
+          "const",
+          "a"
+        ]
+      ],
+      "depends_on": [
+        "L1"
+      ]
+    },
+    {
+      "id": "L3",
+      "goal": [
+        "and",
+        [
+          "pred",
+          "Q",
+          [
+            "const",
+            "a"
+          ]
+        ],
+        [
+          "pred",
+          "R",
+          [
+            "const",
+            "a"
+          ]
+        ]
+      ],
+      "depends_on": [
+        "L1",
+        "L2"
+      ]
+    }
+  ],
+  "target": "L3"
+}

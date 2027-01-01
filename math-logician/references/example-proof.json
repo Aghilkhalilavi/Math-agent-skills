@@ -1,0 +1,83 @@
+{
+  "task_sha256": "fc881fc08405b20b2f0811c49aca0866aa8aafe51eff71204abc05edc8f5e8ab",
+  "proof": {
+    "rule": "imp_e",
+    "formula": [
+      "pred",
+      "Abelian",
+      [
+        "const",
+        "G"
+      ]
+    ],
+    "children": [
+      {
+        "rule": "forall_e",
+        "formula": [
+          "imp",
+          [
+            "pred",
+            "Cyclic",
+            [
+              "const",
+              "G"
+            ]
+          ],
+          [
+            "pred",
+            "Abelian",
+            [
+              "const",
+              "G"
+            ]
+          ]
+        ],
+        "children": [
+          {
+            "rule": "premise",
+            "formula": [
+              "forall",
+              "x",
+              [
+                "imp",
+                [
+                  "pred",
+                  "Cyclic",
+                  [
+                    "var",
+                    "x"
+                  ]
+                ],
+                [
+                  "pred",
+                  "Abelian",
+                  [
+                    "var",
+                    "x"
+                  ]
+                ]
+              ]
+            ],
+            "children": []
+          }
+        ],
+        "term": [
+          "const",
+          "G"
+        ]
+      },
+      {
+        "rule": "premise",
+        "formula": [
+          "pred",
+          "Cyclic",
+          [
+            "const",
+            "G"
+          ]
+        ],
+        "children": []
+      }
+    ]
+  }
+}

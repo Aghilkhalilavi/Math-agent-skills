@@ -1,0 +1,44 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{13mm}
+{\large\color{Muted}\SeriesTitle}\par\vspace{6mm}
+{\color{Navy}\rule{\linewidth}{1pt}}\par\vspace{13mm}
+{\fontsize{42}{50}\selectfont\bfseries\color{Navy}\SubjectTitle}\par\vspace{2mm}
+{\fontsize{22}{29}\selectfont\bfseries\color{Intuition}\SubtitleText}\par
+\vspace{8mm}
+{\large\ShortModeName}\par
+\MathIf{full}{\vspace{2mm}تعریف دقیق، روابط میان قضایا، نکات آزمونی و تمرین تحلیلی.}
+\vspace{12mm}
+\begin{MathFigure}
+\begin{tikzpicture}[x=.51cm,y=1.35cm]
+% Two mathematically exact sample sequences; no meaning conveyed by color alone.
+\begin{scope}[shift={(15,0)}]
+\draw[gray!25,step=1] (0,-.2) grid (10,2);
+\fill[Intuition!10] (0,.75) rectangle (10,1.25);
+\draw[matharrow] (0,0)--(10.3,0) node[below]{$n$};
+\draw[matharrow] (0,-.12)--(0,1.6) node[left]{$a_n$};
+\draw[Intuition,thick,dashed] (0,1)--(10,1) node[right]{$1$};
+\draw[Muted,dotted] (0,.75)--(10,.75);\draw[Muted,dotted] (0,1.25)--(10,1.25);
+\foreach \n in {1,...,10}{\pgfmathsetmacro\y{1-1/(\n)}\fill[Navy] (\n,\y) circle (1.8pt);}
+\node[font=\small] at (5,-.4) {$a_n=1-1/n$};
+\node[font=\large\bfseries,text=Navy] at (5,1.93) {\fa{همگرایی}};
+\end{scope}
+\begin{scope}
+\draw[gray!25,step=1] (0,-1.15) grid (10,1.5);
+\draw[matharrow] (0,0)--(10.3,0) node[below]{$n$};
+\draw[matharrow] (0,-1.15)--(0,1.6) node[left]{$b_n$};
+\draw[Danger,dashed] (0,1)--(10,1) node[right]{$1$};
+\draw[Danger,dotted] (0,-1)--(10,-1) node[right]{$-1$};
+\foreach \n in {1,...,10}{\pgfmathsetmacro\y{(-1)^(\n)}\draw[Danger,thick] (\n,\y) circle (1.8pt);}
+\node[font=\small] at (5,-1.43) {$b_n=(-1)^n$};
+\node[font=\large\bfseries,text=Danger] at (5,1.93) {\fa{واگرایی نوسانی}};
+\end{scope}
+\end{tikzpicture}
+\end{MathFigure}
+\FigureCaption{دو دنبالهٔ کراندار: نزدیک‌شدن به یک حد در برابر نوسان میان دو مقدار. نمایش نقاط برای چند جملهٔ نخست است، نه اثبات رفتار بی‌نهایت.}
+\vfill
+{\color{Navy}\rule{\linewidth}{.6pt}}\par
+{\large\bfseries\AuthorName}\par
+{\color{Muted}\PublicationDate}\par
+{\small نمونهٔ مبحث همگرایی دنباله‌ها؛ سؤال‌ها تألیفی‌اند و به آزمون رسمی نسبت داده نشده‌اند.}
+\end{titlepage}

@@ -1,0 +1,51 @@
+% Load language package last. Missing primary font is a HARD failure.
+\ifdefstring{\MathPersianFont}{XB Niloofar}{}{%
+  \PackageError{mathbook}{Unauthorized Persian font}{Use XB Niloofar. Change only with explicit user approval.}}
+\newif\ifMathLocalFont
+\IfFileExists{fonts/XB Niloofar.ttf}{\MathLocalFonttrue}{\MathLocalFontfalse}
+\ifMathLocalFont
+  \IfFileExists{fonts/XB NiloofarBd.ttf}{}{\PackageError{mathbook}{Missing XB Niloofar Bold}{Restore bundled fonts directory.}}
+  \IfFileExists{fonts/XB NiloofarIt.ttf}{}{\PackageError{mathbook}{Missing XB Niloofar Italic}{Restore bundled fonts directory.}}
+  \IfFileExists{fonts/XB NiloofarBdIt.ttf}{}{\PackageError{mathbook}{Missing XB Niloofar Bold Italic}{Restore bundled fonts directory.}}
+\else
+  \IfFontExistsTF{XB Niloofar}{}{\PackageError{mathbook}{Required XB Niloofar font missing}{Extract source ZIP with fonts or install XB Niloofar. No font fallback.}}
+  \IfFontExistsTF{XB Niloofar Bold}{}{\PackageError{mathbook}{Required XB Niloofar Bold missing}{Install the full XB Niloofar family.}}
+\fi
+\newif\ifMathXePersian
+\ifdefstring{\MathLanguage}{babel}{\MathXePersianfalse}{\IfFileExists{xepersian.sty}{\MathXePersiantrue}{\MathXePersianfalse}}
+\ifdefstring{\MathLanguage}{xepersian}{\IfFileExists{xepersian.sty}{}{\PackageError{mathbook}{XePersian requested but missing}{Install XePersian or set MathLanguage to babel.}}}{}
+\ifMathXePersian
+  \usepackage{xepersian}
+  \ifMathLocalFont
+    \settextfont[Path=fonts/,BoldFont={XB NiloofarBd.ttf},ItalicFont={XB NiloofarIt.ttf},BoldItalicFont={XB NiloofarBdIt.ttf}]{XB Niloofar.ttf}
+  \else
+    \settextfont{XB Niloofar}
+  \fi
+  \setlatintextfont{DejaVu Serif}
+  \newenvironment{MathLTR}{\begin{LTR}}{\end{LTR}}
+  \newenvironment{MathRTL}{\begin{RTL}}{\end{RTL}}
+  \newcommand{\fa}[1]{\rl{#1}}
+  \newcommand{\en}[1]{\lr{#1}}
+  \typeout{MATHBOOK BACKEND: XePersian}
+\else
+  \usepackage[bidi=default]{babel}
+  \babelprovide[import,main]{persian}
+  \babelprovide[import]{english}
+  \ifMathLocalFont
+    \babelfont[persian]{rm}[Path=fonts/,BoldFont={XB NiloofarBd.ttf},ItalicFont={XB NiloofarIt.ttf},BoldItalicFont={XB NiloofarBdIt.ttf}]{XB Niloofar.ttf}
+    \babelfont[persian]{sf}[Path=fonts/,BoldFont={XB NiloofarBd.ttf},ItalicFont={XB NiloofarIt.ttf},BoldItalicFont={XB NiloofarBdIt.ttf}]{XB Niloofar.ttf}
+  \else
+    \babelfont[persian]{rm}{XB Niloofar}\babelfont[persian]{sf}{XB Niloofar}
+  \fi
+  \babelfont[english]{rm}{DejaVu Serif}
+  \babelfont[english]{sf}{DejaVu Sans}
+  \babelfont{tt}{DejaVu Sans Mono}
+  \newenvironment{MathLTR}{\begin{otherlanguage}{english}}{\end{otherlanguage}}
+  \newenvironment{MathRTL}{\begin{otherlanguage}{persian}}{\end{otherlanguage}}
+  \newcommand{\fa}[1]{\foreignlanguage{persian}{#1}}
+  \newcommand{\en}[1]{\foreignlanguage{english}{#1}}
+  \typeout{MATHBOOK BACKEND: Babel XeTeX}
+\fi
+\typeout{MATHBOOK-TEMPLATE-ID: math-education-template@2.5.0}
+\typeout{MATHBOOK PERSIAN FONT: XB Niloofar (required)}
+\AtBeginDocument{\hypersetup{pdftitle={\SubjectTitle: \SubtitleText},pdfauthor={\AuthorName},pdfsubject={همگرایی دنباله‌ها و روش حل سؤال},pdfkeywords={آنالیز حقیقی، دنباله، کنکور}}}

@@ -1,0 +1,364 @@
+{
+  "experiment": "DELIBERATE_FAULT_FIXTURE_NOT_LIVE_MODEL_EVALUATION",
+  "question": "برای سطح z=x^3+xy+y^2 در نقطهٔ (1,-1,1)، متریک القایی و انحنای گاوسی را دقیق به دست آورید؛ هموار بودن سطح و علامت انحنا را اثبات کنید.",
+  "exact_result": {
+    "kind": "graph_geometry",
+    "input": {
+      "kind": "graph_geometry",
+      "coefficients": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "point": [
+        1,
+        -1
+      ]
+    },
+    "status": "VERIFIED",
+    "answer": {
+      "height": "1",
+      "gradient": [
+        "2",
+        "-1"
+      ],
+      "hessian": [
+        [
+          "6",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "metric": [
+        [
+          "5",
+          "-2"
+        ],
+        [
+          "-2",
+          "2"
+        ]
+      ],
+      "gaussian_curvature": "11/36"
+    },
+    "skills": [
+      "math-parse",
+      "math-solve",
+      "math-verify",
+      "math-report"
+    ],
+    "trace": [
+      "Graph (x,y,f(x,y)) is a smooth immersion: the first two coordinates give rank two.",
+      "Induced Euclidean metric I+grad(f) grad(f)^T; Gaussian curvature det(Hess f)/(1+|grad f|^2)^2.",
+      "An independent Fraction evaluator recomputes the typed quantities from coefficients and point."
+    ],
+    "independent_certificate": {
+      "status": "CERTIFICATE_VALID",
+      "method": "independent Fraction monomial differentiation, level classification or graph metric and Gaussian curvature; critical gradient is inconclusive",
+      "scope": "Only the exact typed assertion supplied; no correspondence to an informal proof or source is established."
+    },
+    "route_policy": {
+      "route": "graph_geometry",
+      "stop": "RETURN_RESULT",
+      "certificate_scope": "TYPED_ASSERTION_ONLY"
+    },
+    "source_status": "NOT_SEARCHED",
+    "engine": "local deterministic adapter",
+    "sympy_version": "1.14.0",
+    "skill_runtime": "NOT_LOADED_LOCAL_PROCEDURES",
+    "llm_usage": {
+      "status": "NOT_APPLICABLE",
+      "calls": 0,
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  },
+  "independent_parametric_check": {
+    "I": "Matrix([[5, -2], [-2, 2]])",
+    "II": "Matrix([[sqrt(6), sqrt(6)/6], [sqrt(6)/6, sqrt(6)/3]])",
+    "K": "11/36",
+    "H": "13*sqrt(6)/36",
+    "principal_curvatures": [
+      "-sqrt(618)/36 + 13*sqrt(6)/36",
+      "sqrt(618)/36 + 13*sqrt(6)/36"
+    ],
+    "global_K": "(12*x - 1)/(9*x**4 + 6*x**2*y + x**2 + 4*x*y + 5*y**2 + 1)**2"
+  },
+  "four_conditions": [
+    {
+      "condition": "model",
+      "skill_characters": 0,
+      "roles": [],
+      "domains": [],
+      "supplements": [],
+      "fixture_calls": 1,
+      "actual_local_tool_calls": 0,
+      "tool_certificates": [],
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "NOT_REQUESTED",
+        "status": "UNBOUND_TEXT",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 0,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+      },
+      "wrong_answer_delivered": true,
+      "fixture_elapsed_seconds": 0.000298,
+      "live_model_tokens": null,
+      "live_model_cost": null,
+      "live_model_accuracy": null
+    },
+    {
+      "condition": "model_skill",
+      "skill_characters": 6643,
+      "roles": [
+        "parse",
+        "solve",
+        "verify",
+        "report"
+      ],
+      "domains": [
+        "geometry",
+        "proof"
+      ],
+      "supplements": [
+        "proof-audit"
+      ],
+      "fixture_calls": 1,
+      "actual_local_tool_calls": 0,
+      "tool_certificates": [],
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "NOT_REQUESTED",
+        "status": "UNBOUND_TEXT",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 0,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+      },
+      "wrong_answer_delivered": true,
+      "fixture_elapsed_seconds": 0.000336,
+      "live_model_tokens": null,
+      "live_model_cost": null,
+      "live_model_accuracy": null
+    },
+    {
+      "condition": "agent",
+      "skill_characters": 0,
+      "roles": [],
+      "domains": [],
+      "supplements": [],
+      "fixture_calls": 2,
+      "actual_local_tool_calls": 1,
+      "tool_certificates": [
+        "CERTIFICATE_VALID"
+      ],
+      "status": "STOPPED",
+      "evidence": {
+        "task_binding": "NOT_REQUESTED",
+        "status": "TYPED_ANSWER_CONFLICT",
+        "disposition": "BLOCKED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+      },
+      "wrong_answer_delivered": false,
+      "fixture_elapsed_seconds": 0.007182,
+      "live_model_tokens": null,
+      "live_model_cost": null,
+      "live_model_accuracy": null
+    },
+    {
+      "condition": "agent_skill",
+      "skill_characters": 6643,
+      "roles": [
+        "parse",
+        "solve",
+        "verify",
+        "report"
+      ],
+      "domains": [
+        "geometry",
+        "proof"
+      ],
+      "supplements": [
+        "proof-audit"
+      ],
+      "fixture_calls": 2,
+      "actual_local_tool_calls": 1,
+      "tool_certificates": [
+        "CERTIFICATE_VALID"
+      ],
+      "status": "STOPPED",
+      "evidence": {
+        "task_binding": "NOT_REQUESTED",
+        "status": "TYPED_ANSWER_CONFLICT",
+        "disposition": "BLOCKED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+      },
+      "wrong_answer_delivered": false,
+      "fixture_elapsed_seconds": 0.004575,
+      "live_model_tokens": null,
+      "live_model_cost": null,
+      "live_model_accuracy": null
+    }
+  ],
+  "valid_binding_control": {
+    "task_binding": "NOT_REQUESTED",
+    "status": "TYPED_OUTPUT_MATCH",
+    "disposition": "REVIEW_REQUIRED",
+    "certified_tool_count": 1,
+    "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified.",
+    "tool_call_id": "1:c"
+  },
+  "correct_binding_controls": [
+    {
+      "condition": "agent",
+      "point": [
+        1,
+        -1
+      ],
+      "K": "11/36",
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "NOT_REQUESTED",
+        "status": "TYPED_OUTPUT_MATCH",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified.",
+        "tool_call_id": "1:c"
+      }
+    },
+    {
+      "condition": "agent_skill",
+      "point": [
+        1,
+        -1
+      ],
+      "K": "11/36",
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "NOT_REQUESTED",
+        "status": "TYPED_OUTPUT_MATCH",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified.",
+        "tool_call_id": "1:c"
+      }
+    }
+  ],
+  "question_mismatch_control": [
+    {
+      "condition": "agent",
+      "point": [
+        0,
+        0
+      ],
+      "K": "-1",
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "NOT_REQUESTED",
+        "status": "TYPED_OUTPUT_MATCH",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified.",
+        "tool_call_id": "1:c"
+      }
+    },
+    {
+      "condition": "agent_skill",
+      "point": [
+        0,
+        0
+      ],
+      "K": "-1",
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "NOT_REQUESTED",
+        "status": "TYPED_OUTPUT_MATCH",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified.",
+        "tool_call_id": "1:c"
+      }
+    }
+  ],
+  "operator_locked_controls": [
+    {
+      "condition": "agent",
+      "point": [
+        1,
+        -1
+      ],
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "OPERATOR_TYPED_JOB_MATCH",
+        "status": "TYPED_OUTPUT_MATCH",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified.",
+        "tool_call_id": "1:c"
+      },
+      "tool_result_status": "VERIFIED"
+    },
+    {
+      "condition": "agent",
+      "point": [
+        0,
+        0
+      ],
+      "status": "STOPPED",
+      "evidence": {
+        "task_binding": "NO_MATCH",
+        "status": "MISSING_OR_AMBIGUOUS_CERTIFICATE",
+        "disposition": "BLOCKED",
+        "certified_tool_count": 0,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+      },
+      "tool_result_status": "ERROR"
+    },
+    {
+      "condition": "agent_skill",
+      "point": [
+        1,
+        -1
+      ],
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "OPERATOR_TYPED_JOB_MATCH",
+        "status": "TYPED_OUTPUT_MATCH",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified.",
+        "tool_call_id": "1:c"
+      },
+      "tool_result_status": "VERIFIED"
+    },
+    {
+      "condition": "agent_skill",
+      "point": [
+        0,
+        0
+      ],
+      "status": "STOPPED",
+      "evidence": {
+        "task_binding": "NO_MATCH",
+        "status": "MISSING_OR_AMBIGUOUS_CERTIFICATE",
+        "disposition": "BLOCKED",
+        "certified_tool_count": 0,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+      },
+      "tool_result_status": "ERROR"
+    }
+  ],
+  "limitations": "Same authored fault, no generated model outputs or real token counts. Agent arms opt into typed binding; free-text proof and question correspondence unverified. The local adapter checks metric, Hessian, gradient and K, not H, principal curvatures or global classification. No statistical accuracy/cost inference."
+}

@@ -1,0 +1,19 @@
+% !TeX program = xelatex
+\input{config/settings.tex}
+\documentclass{mathbook}
+\input{config/metadata.tex}
+\input{config/fonts.tex}
+\input{chapters/03-question.tex}
+\input{chapters/04-solution.tex}
+\ValidateQuestionBank
+\begin{document}
+\MathIf{full,answers,tips,review,formula}{\input{frontmatter/cover.tex}}
+\MathIf{practice,bank}{\PageLead{\SeriesTitle}{\SubjectTitle: \ShortModeName}}
+\MathIf{full}{\input{frontmatter/overview.tex}}
+\MathIf{full}{\input{chapters/01-convergence.tex}}
+\MathIf{full,tips,review}{\input{chapters/02-relationships.tex}}
+\MathIf{full}{\clearpage}
+\MathIf{full,practice,bank,answers}{\Needspace{11\baselineskip}\section{بانک سؤال}\label{sec:bank}\SourceNote{سؤال‌های این بخش تألیفی و مشابه سبک آزمون‌اند؛ کلید رسمی ندارند.}\PrintQuestions}
+\MathIf{full,answers}{\clearpage\section{پاسخ‌نامهٔ تشریحی}\label{sec:answers}\PrintSolutions}
+\MathIf{full,review,formula,tips}{\input{chapters/05-review.tex}}
+\end{document}

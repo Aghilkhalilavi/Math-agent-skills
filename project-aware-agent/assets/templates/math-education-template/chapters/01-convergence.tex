@@ -1,0 +1,30 @@
+\section{همگرایی دنباله‌ها}\label{sec:convergence}
+\begin{definitionbox}{همگرایی}\label{def:limit}
+برای دنبالهٔ حقیقی $(a_n)_{n\ge1}$ و $L\in\mathbb R$، می‌نویسیم $a_n\to L$ هرگاه
+\[
+\forall\varepsilon>0\;\exists N\in\mathbb N\;\forall n\ge N:\quad |a_n-L|<\varepsilon.
+\]
+\end{definitionbox}
+\begin{MathFigure}
+\begin{tikzpicture}
+\begin{axis}[mathplot,xlabel={$n$},ylabel={$a_n$},xmin=0,xmax=12.8,ymin=0,ymax=1.39,xtick={1,3,4,5,7,9,12},ytick={0,.75,1,1.25},yticklabels={$0$,$.75$,$1$,$1.25$},height=4.8cm]
+\addplot[draw=none,fill=Intuition!12] coordinates {(0,.75)(12.5,.75)(12.5,1.25)(0,1.25)}\closedcycle;
+\addplot[Muted,densely dotted,domain=0:12.5]{.75};
+\addplot[Muted,densely dotted,domain=0:12.5]{1.25};
+\addplot[Navy,thick,dashed,domain=0:12.5]{1};
+\addplot[Danger,only marks,mark=o,mark size=2.2pt,samples at={1,2,3,4}]{1-1/x};
+\addplot[Success,only marks,mark=*,mark size=2.2pt,samples at={5,...,12}]{1-1/x};
+\draw[Intuition,thick,dashed] (axis cs:5,0)--(axis cs:5,1.30);
+\node[above,font=\small] at (axis cs:5,1.30) {$N=5$};
+\end{axis}
+\end{tikzpicture}
+\end{MathFigure}
+\FigureCaption{برای $a_n=1-1/n$، حد $L=1$ و $\varepsilon=1/4$ است. نقطهٔ توخالی خارج نوار باز یا روی مرز آن و نقطهٔ توپر داخل نوار است. جملهٔ چهارم روی مرز پایین است؛ همهٔ جمله‌های $n\ge5$ داخل نوارند، چون $1/n<1/4$.}
+\InlineTip{Amber}{نکتهٔ آزمونی} $N$ به $\varepsilon$ وابسته است، اما برای یک $\varepsilon$ پس از انتخاب $N$، شرط باید برای همهٔ $n\ge N$ برقرار بماند. آزمودن چند جمله کافی نیست.
+\clearpage\subsection{خواص پایه}
+\begin{theorembox}{یکتایی حد و کرانداری}\label{thm:bounded}
+هر دنبالهٔ همگرای حقیقی دقیقاً یک حد دارد و کراندار است.
+\end{theorembox}
+\textbf{دلیل یکتایی:} اگر $L\ne M$ دو حد باشند، با $\varepsilon=|L-M|/3$ و انتخاب یک $n$ به‌اندازهٔ کافی بزرگ، نامساوی مثلثی نتیجه می‌دهد $|L-M|<2|L-M|/3$؛ تناقض.
+\textbf{دلیل کرانداری:} دنبالهٔ همگرا از یک $N$ به بعد در بازهٔ $(L-1,L+1)$ است. با افزودن تعداد متناهی جملهٔ پیش از $N$، کرانی برای همهٔ جمله‌ها به دست می‌آید.
+\SourceNote{مطالعهٔ تکمیلی: \MathExternal{https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec04.pdf}{درس ۴، بخش حد و زیردنباله‌ها}، دانشگاه \en{MIT}.}

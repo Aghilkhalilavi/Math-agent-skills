@@ -1,0 +1,13 @@
+{
+  "task_sha256": "f37f7a43635e5b3602d00a0f78d46506d433a184de79b7f3855f482e7672ba2c",
+  "domain_size": 2,
+  "interpretation": {
+    "R": [
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "assignment": {}
+}

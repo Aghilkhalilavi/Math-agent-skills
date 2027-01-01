@@ -1,0 +1,153 @@
+[
+  {
+    "id": "eigen",
+    "base": "ماتریس A=[[1,1],[0,1]] روی R قطری شدنی است؟",
+    "extra": "مقدار ویژه و بعد فضای ویژه را حساب کن و اثبات کن.",
+    "base_domains": [
+      "linear"
+    ],
+    "with_domains": [
+      "linear",
+      "proof"
+    ],
+    "base_supplements": [],
+    "with_supplements": [
+      "proof-audit"
+    ],
+    "roles": [
+      "parse",
+      "solve",
+      "verify",
+      "report"
+    ],
+    "base_chars": 5410,
+    "with_chars": 6559,
+    "scope": "deterministic router and skill loading only; no model calls"
+  },
+  {
+    "id": "residual",
+    "base": "دستگاه A=diag(1,10^-6), b=(1,10^-6)؛ آیا مانده کوچک، خطای کوچک را تضمین می‌کند؟",
+    "extra": "مانده، خطا و عدد شرط را جدا محاسبه کن؛ مثال نقض بده.",
+    "base_domains": [
+      "linear"
+    ],
+    "with_domains": [
+      "linear",
+      "proof"
+    ],
+    "base_supplements": [],
+    "with_supplements": [
+      "proof-audit",
+      "counterexample"
+    ],
+    "roles": [
+      "parse",
+      "solve",
+      "verify",
+      "report"
+    ],
+    "base_chars": 5410,
+    "with_chars": 7057,
+    "scope": "deterministic router and skill loading only; no model calls"
+  },
+  {
+    "id": "basis",
+    "base": "تغییر پایه P=[[2,1],[0,3]], v=(2,1) را حساب کن.",
+    "extra": "برای دانشجو توضیح بده؛ جهت تبدیل و بازسازی بردار را کنترل کن.",
+    "base_domains": [
+      "linear"
+    ],
+    "with_domains": [
+      "linear",
+      "teaching"
+    ],
+    "base_supplements": [],
+    "with_supplements": [],
+    "roles": [
+      "parse",
+      "solve",
+      "verify",
+      "report"
+    ],
+    "base_chars": 5410,
+    "with_chars": 5976,
+    "scope": "deterministic router and skill loading only; no model calls"
+  },
+  {
+    "id": "repair",
+    "base": "معادله x^2=x را حل کن.",
+    "extra": "ممیزی اثبات: تقسیم بر x را بررسی و ترمیم اثبات را ارائه کن.",
+    "base_domains": [
+      "analysis"
+    ],
+    "with_domains": [
+      "analysis",
+      "proof"
+    ],
+    "base_supplements": [],
+    "with_supplements": [
+      "proof-audit",
+      "proof-repair"
+    ],
+    "roles": [
+      "parse",
+      "solve",
+      "verify",
+      "report"
+    ],
+    "base_chars": 5404,
+    "with_chars": 7073,
+    "scope": "deterministic router and skill loading only; no model calls"
+  },
+  {
+    "id": "regular",
+    "base": "اگر F(x,y)=y^2، آیا صفر بودن گرادیان یعنی مجموعه تراز صفر منیفلد نیست؟",
+    "extra": "مثال نقض بده و فرض قضیه مقدار منظم را بررسی کن.",
+    "base_domains": [
+      "geometry"
+    ],
+    "with_domains": [
+      "geometry",
+      "proof"
+    ],
+    "base_supplements": [],
+    "with_supplements": [
+      "proof-audit",
+      "counterexample"
+    ],
+    "roles": [
+      "parse",
+      "solve",
+      "verify",
+      "report"
+    ],
+    "base_chars": 5494,
+    "with_chars": 7141,
+    "scope": "deterministic router and skill loading only; no model calls"
+  },
+  {
+    "id": "cusp",
+    "base": "آیا منحنی y^2=x^3 در مبدأ منیفلد هموار یک بعدی بدون مرز است؟",
+    "extra": "اثبات کن؛ بازه باز پارامتر و ناصفر بودن سرعت را بررسی کن.",
+    "base_domains": [
+      "geometry"
+    ],
+    "with_domains": [
+      "geometry",
+      "proof"
+    ],
+    "base_supplements": [],
+    "with_supplements": [
+      "proof-audit"
+    ],
+    "roles": [
+      "parse",
+      "solve",
+      "verify",
+      "report"
+    ],
+    "base_chars": 5494,
+    "with_chars": 6643,
+    "scope": "deterministic router and skill loading only; no model calls"
+  }
+]

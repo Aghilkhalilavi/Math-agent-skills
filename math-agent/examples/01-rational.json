@@ -1,0 +1,13 @@
+{
+  "kind": "rational_equation",
+  "numerator": [
+    1,
+    0,
+    -1
+  ],
+  "denominator": [
+    1,
+    -1
+  ],
+  "rhs": 2
+}

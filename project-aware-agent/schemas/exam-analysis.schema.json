@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exam analysis registry 1.0",
+  "type": "object",
+  "required": ["schema_version", "project", "sources", "questions", "tips", "topic_statistics", "review"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exam", "subject", "audience", "syllabus_scope", "version"],
+      "properties": {
+        "exam": {"type": "string"}, "subject": {"type": "string"}, "audience": {"type": "string"},
+        "syllabus_scope": {"type": "string"}, "version": {"type": "string", "minLength": 1}
+      }
+    },
+    "sources": {"type": "array"},
+    "questions": {"type": "array"},
+    "tips": {"type": "array"},
+    "topic_statistics": {"type": "array"},
+    "review": {"type": "object"}
+  },
+  "additionalProperties": false
+}

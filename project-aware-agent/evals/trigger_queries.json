@@ -1,0 +1,82 @@
+[
+  {
+    "query": "در پروژه عقیل فایل algebra-study-v25-source.zip را بررسی و باگ‌گیری کن؛ خروجی PDF و سورس بده.",
+    "should_trigger": true
+  },
+  {
+    "query": "همان اصلاحیهٔ آخر را اعمال کن؛ نسخهٔ پذیرفته‌شده را نگه دار.",
+    "should_trigger": true
+  },
+  {
+    "query": "ادامه بده؛ وضعیت و کارهای باقی‌مانده در PROJECT_STATE.json است.",
+    "should_trigger": true
+  },
+  {
+    "query": "فقط بررسی کن، اثبات فصل ۳ در جزوه ریاضی درست است؟ فایل را تغییر نده.",
+    "should_trigger": true
+  },
+  {
+    "query": "نسخه نهایی کتاب را بده، XeLaTeX و PDF و گزارش QA.",
+    "should_trigger": true
+  },
+  {
+    "query": "برای بانک ۲۰ سؤال جبر، حل مستقل و تحلیل تک‌تک گزینه‌ها را با کلید مقایسه کن.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit the data pipeline against the accepted baseline, fix reproducibly, and show regression evidence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the attached research manuscript for unsupported claims and revise a candidate with citations.",
+    "should_trigger": true
+  },
+  {
+    "query": "The PDF build failed after the last edit; diagnose and deliver a verified new version only if it builds.",
+    "should_trigger": true
+  },
+  {
+    "query": "We need to assess project release completeness and preserve all evidence if any gate fails.",
+    "should_trigger": true
+  },
+  {
+    "query": "۲ به توان ۱۰ چند می‌شود؟",
+    "should_trigger": false
+  },
+  {
+    "query": "یک جملهٔ فارسی را به انگلیسی ترجمه کن.",
+    "should_trigger": false
+  },
+  {
+    "query": "تعریف همگرایی دنباله را در یک جمله بگو.",
+    "should_trigger": false
+  },
+  {
+    "query": "What is the LaTeX command for a fraction? Just the syntax.",
+    "should_trigger": false
+  },
+  {
+    "query": "یک پیام کوتاه برای دوست من بنویس.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert this one-line Markdown heading to plain text.",
+    "should_trigger": false
+  },
+  {
+    "query": "معنی کلمهٔ validation چیست؟",
+    "should_trigger": false
+  },
+  {
+    "query": "What is a PDF file?",
+    "should_trigger": false
+  },
+  {
+    "query": "2x+3=7 را فقط حل کن.",
+    "should_trigger": false
+  },
+  {
+    "query": "In one sentence, what is a regression test?",
+    "should_trigger": false
+  }
+]

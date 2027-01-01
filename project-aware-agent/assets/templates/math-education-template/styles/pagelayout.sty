@@ -1,0 +1,8 @@
+\makeatletter
+\def\ps@mathbook{%
+  \def\@oddhead{\small\color{Muted}\hbox to\textwidth{\fa{\SubjectTitle}\hfil\fa{\ShortModeName}}}%
+  \def\@evenhead{\small\color{Muted}\hbox to\textwidth{\fa{\ShortModeName}\hfil\fa{\SubjectTitle}}}%
+  \def\@oddfoot{\small\color{Muted}\hbox to\textwidth{\hfil\thepage\hfil}}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\AtBeginDocument{\pagestyle{mathbook}\color{Ink}}

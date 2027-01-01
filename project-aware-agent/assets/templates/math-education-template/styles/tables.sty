@@ -1,0 +1,6 @@
+% Tables are drawn in LTR to avoid graphics-state direction bugs.
+% List columns in visual left-to-right order; Persian cell text uses \fa.
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newenvironment{MathTable}[1]{\par\begin{MathLTR}\centering\small\renewcommand{\arraystretch}{1.4}\begin{tabular}{#1}\toprule}{\bottomrule\end{tabular}\par\end{MathLTR}\par}
+\newcommand{\TableHead}[1]{\textbf{\color{Navy}\fa{#1}}}
+\newcommand{\TableCell}[1]{\fa{#1}}

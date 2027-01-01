@@ -1,0 +1,21 @@
+flowchart TD
+  U[User request and immutable source files] --> S1[Stage 1: Supervisor and Researcher]
+  S1 --> B[Baseline: Git status, commit or SHA-256]
+  B --> L[Local corpus adapter: uploads, Project, Library, authorized connectors]
+  L --> Q[Research brief and multilingual query plan]
+  Q --> X[External adapters: books, scholarly APIs, publishers, official sites, lecture notes]
+  X --> N[Normalize, deduplicate and verify source metadata]
+  N --> E[Evidence store: search log, source register, claim-to-source map]
+  E --> J[Risk class and approved Job Ticket]
+  J --> W[Stage 2: Builder in isolated candidate workspace]
+  W --> P[Minimal patch and reviewed diff]
+  P --> C[Clean build, regression and PDF QA]
+  C --> S3[Stage 3: Read-only Reviewer]
+  S3 --> I[Declare independence level: external, separate agent, or sequential self-review]
+  I --> G{Critical gates pass?}
+  G -->|Yes| A[Human approval and version checkpoint]
+  A --> D[Deliver source, PDF and evidence]
+  G -->|Warnings only| QW[Disclose non-critical warnings and NOT RUN checks]
+  QW --> D
+  G -->|No| R[Repair ticket and rollback candidate]
+  R --> W

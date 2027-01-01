@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "exam": "REPLACE",
+    "subject": "REPLACE",
+    "audience": "REPLACE",
+    "syllabus_scope": "REPLACE",
+    "version": "0.1"
+  },
+  "sources": [],
+  "questions": [],
+  "tips": [],
+  "topic_statistics": [],
+  "review": {
+    "mode": "SEQUENTIAL_SELF_REVIEW",
+    "author_pass": "NOT_RUN",
+    "skeptical_review": "NOT_RUN",
+    "repair_retest": "NOT_RUN",
+    "final_handout_review": "NOT_RUN",
+    "limitations": [
+      "Empty template; no review performed."
+    ]
+  }
+}

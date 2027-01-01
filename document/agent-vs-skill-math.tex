@@ -1,0 +1,810 @@
+% !TeX program = xelatex
+% Agent vs Skill in Mathematics — Noto layout, 1 January 2027
+% Build twice: xelatex -no-shell-escape -halt-on-error agent-vs-skill-math.tex
+% Requires installed Noto Sans, Noto Naskh Arabic and Noto Sans Mono.
+% The document is self-contained: no external cover image or local font files.
+% Base layout follows the user-supplied 11pt A4 article template.
+% English is the layout base for pre-existing explicit RTL blocks and charts.
+% bidi=default is the compatible Babel option for XeTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=18mm,right=18mm,headheight=14pt,footskip=12mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,enumitem,fancyhdr,multicol,needspace,hyperref}
+\usepackage[bidi=default]{babel}
+\babelprovide[import,main]{english}
+\babelprovide[import]{persian}
+\babelfont{rm}{Noto Sans}
+\babelfont[persian]{rm}{Noto Naskh Arabic}
+\babelfont[english]{rm}{Noto Sans}
+\babelfont[english]{sf}{Noto Sans}
+\babelfont[english]{tt}{Noto Sans Mono}
+\setlist[itemize]{label=-,itemsep=2pt,topsep=3pt}
+\XeTeXgenerateactualtext=1
+\newcommand{\en}[1]{\foreignlanguage{english}{#1}}
+% Noto Naskh lacks ASCII punctuation. Use Noto Sans only for these glyphs,
+% retaining the current paragraph direction and current weight.
+\newfontfamily\NotoLatinInline{Noto Sans}
+\DeclareRobustCommand{\nchars}[1]{{\NotoLatinInline\ifx#1()\else\ifx#1)(\else#1\fi\fi}}
+\pdfstringdefDisableCommands{\def\nchars#1{#1}\def\en#1{#1}\def\fa#1{#1}}
+\newcommand{\fa}[1]{\foreignlanguage{persian}{#1}}
+\newenvironment{Rtl}{\begin{otherlanguage}{persian}\raggedleft}{\end{otherlanguage}}
+\newcommand{\F}[1]{\par\begin{Rtl}#1\end{Rtl}\par}
+\definecolor{Navy}{HTML}{183551}
+\definecolor{Success}{HTML}{17694B}
+\definecolor{Amber}{HTML}{9A580B}
+\definecolor{Danger}{HTML}{A63D3D}
+\definecolor{Intuition}{HTML}{087A82}
+\definecolor{Muted}{HTML}{566270}
+\definecolor{Ink}{HTML}{253041}
+\definecolor{Paper}{HTML}{F4F7FA}
+\definecolor{Line}{HTML}{DEE6EB}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=Intuition,urlcolor=Intuition,citecolor=Navy,pdflang={fa-IR},pdftitle={ایجنت یا اسکیل در ریاضیات؟},pdfauthor={عقیل خلیلاوی},pdfsubject={Math Agent, Project-Aware-Agent and Math Logician; Persian research brief}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\fboxsep}{7pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[R]{\color{Muted}\small\bfseries\fa{ایجنت یا اسکیل در ریاضیات؟}}
+\fancyhead[L]{\color{Muted}\small\fa{گزارش پژوهشی و راهنمای معماری}}
+\fancyfoot[R]{\color{Muted}\small\fa{تهیه‌کننده: عقیل خلیلاوی}}
+\fancyfoot[C]{\color{Navy}\bfseries\thepage}
+\fancyfoot[L]{\color{Muted}\small\en{Agent vs. Skill in Mathematics}}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\newcommand{\faTitle}[1]{{\color{Navy}\Large\bfseries \fa{#1}}\par\vspace{1mm}{\color{Intuition}\hrule height 1.2pt}\vspace{3mm}}
+\newcommand{\subtitle}[1]{{\color{Muted}\large \fa{#1}}\par}
+\newcommand{\sectiontitle}[1]{\par\vspace{3mm}{\color{Navy}\fontsize{18}{23}\selectfont\bfseries \fa{#1}}\par\vspace{1mm}}
+\newcommand{\kicker}[1]{{\color{Intuition}\bfseries\small \fa{#1}}\par\vspace{1mm}}
+\newcommand{\BriefRef}[1]{\mbox{\en{\cite{ref#1}}}}
+\newcommand{\BriefSource}[3]{\bibitem[#1]{ref#1}\fa{#2}\enspace\en{\href{#3}{\textcolor{Intuition}{link}}}}
+% Color fills are deliberately emitted in LTR layout before Persian blocks.
+% This avoids bidi color specials being reordered across panel boundaries.
+\newcommand{\Panel}[3]{\colorbox{#1}{\begin{minipage}[t]{\dimexpr#2-2\fboxsep\relax}\raggedleft\color{Ink}\begin{Rtl}#3\end{Rtl}\end{minipage}}}
+\newcommand{\Role}[4]{\colorbox{#1!7}{\begin{minipage}[t]{\dimexpr.483\linewidth-2\fboxsep\relax}\raggedleft
+  {\color{#1}\en{\sffamily\bfseries\small #2}}\par
+  {\color{#1}\LARGE\bfseries \fa{#3}}\par
+  \vspace{1mm}\color{Ink}\begin{Rtl}#4\end{Rtl}\end{minipage}}}
+\newcommand{\Pair}[2]{\par\noindent#2\hfill#1\par}
+\newcommand{\Note}[3]{\par\colorbox{#1!7}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\raggedleft\textcolor{#1}{\bfseries\fa{#2}}\par\color{Ink}\begin{Rtl}#3\end{Rtl}\end{minipage}}\par}
+\newcommand{\Tag}[1]{{\bfseries #1}}
+\newcommand{\StepBox}[3]{\colorbox{#1!8}{\begin{minipage}[t]{\dimexpr.195\linewidth-2\fboxsep\relax}\centering
+\textcolor{#1}{\sffamily\small\bfseries #2}\par\color{Ink}\bfseries\fa{#3}\par\end{minipage}}}
+\newcommand{\Arrow}{\hfill{\color{Muted}$\longleftarrow$}\hfill}
+\newcommand{\YearRow}[2]{\par\noindent\fa{#2}\hspace{2mm}\makebox[19mm][r]{\en{\sffamily\bfseries\color{Intuition}#1}}\par}
+% The bar labels and geometry share one value; delta is computed, not hand-entered.
+\newdimen\barunit \barunit=1mm
+\ExplSyntaxOn
+\NewDocumentCommand{\CheckRate}{m}{
+  \fp_compare:nT {#1 < 0 || #1 > 100}
+    {\PackageError{brief}{Pass~rate~outside~0--100:~#1}{Check~the~metric~data.}}
+}
+\NewDocumentCommand{\MetricDelta}{mm}{
+  \fp_compare:nTF {#2-#1 >= 0}
+    {\textcolor{Success}{\sffamily\bfseries +\fp_eval:n {round(#2-#1,1)}\,pp}}
+    {\textcolor{Danger}{\sffamily\bfseries \fp_eval:n {round(#2-#1,1)}\,pp}}
+}
+\NewDocumentCommand{\TokenDelta}{mm}{
+  \fp_compare:nTF {#2-#1 >= 0}
+    {\textcolor{Danger}{\sffamily\bfseries +\fp_eval:n {round(100*(#2/#1-1),1)}\%}}
+    {\textcolor{Success}{\sffamily\bfseries \fp_eval:n {round(100*(#2/#1-1),1)}\%}}
+}
+\ExplSyntaxOff
+\newcommand{\RefHead}{\par\vspace{1mm}{\color{Navy}\fontsize{15}{19}\selectfont\bfseries\fa{منابع و مآخذ}}\par}
+\newcommand{\CompactSection}[1]{\par\Needspace{5\baselineskip}\vspace{2mm}{\color{Navy}\large\bfseries\fa{#1}}\par\nobreak\vspace{.5mm}}
+\newcommand{\TokenRow}[5]{\en{#1}&\en{#2\(\to\)#3}&\en{\TokenDelta{#2}{#3}}&\en{#4\(\to\)#5}\\[2pt]}
+\newcommand{\MeasureBar}[3]{\CheckRate{#2}\par\noindent\makebox[31mm][l]{\small\fa{#1}}\rlap{\color{Line}\rule{100\barunit}{3.8mm}}{\color{#3}\rule{#2\barunit}{3.8mm}}\hspace{\dimexpr100\barunit-#2\barunit\relax}\hspace{2mm}\en{\sffamily\small #2\%}\par}
+\newcommand{\Metric}[4]{\colorbox{Paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\raggedleft
+\en{\MetricDelta{#3}{#4}}\hfill\textcolor{Navy}{\bfseries\fa{#1}}\par
+\textcolor{Muted}{\small\fa{#2}}\par\vspace{.5mm}\MeasureBar{بدون اسکیل ویژه}{#3}{Muted}\MeasureBar{با اسکیل ویژه}{#4}{Intuition}\end{minipage}}}
+% All chapter styles and intentional page boundaries are centralized here.
+\newcommand{\ChapterStyle}{\setlength{\fboxsep}{7pt}\setlength{\parskip}{5pt}\fontsize{11}{16.5}\selectfont\raggedleft}
+\newcommand{\ExhibitStyle}{\ChapterStyle}
+\newcommand{\GuideChapter}[4][\ChapterStyle]{\par\Needspace{12\baselineskip}\vspace{4mm}#1\refstepcounter{section}\label{chap:#3}\pdfbookmark[0]{#4}{#3}\kicker{بخش \en{\thesection}\enspace \nchars{|}\enspace #2}\faTitle{#4}}
+\newcommand{\BackMatter}[2]{\clearpage\ChapterStyle\pdfbookmark[0]{#2}{#1}\kicker{پیوست و منابع}\faTitle{#2}}
+\newcommand{\MapEntry}[2]{\par\noindent\en{\pageref{chap:#1}}\hfill\hyperref[chap:#1]{\fa{#2}}\enspace\en{\ref{chap:#1}}\par}
+
+\begin{document}
+
+% Text title block follows the supplied layout; no image dependency.
+\color{Ink}
+\thispagestyle{fancy}
+\begin{center}
+  {\color{Intuition}\small\bfseries\fa{گزارش پژوهشی و راهنمای اینفوگرافیک}}\\[4mm]
+  {\color{Navy}\Huge\bfseries\fa{ایجنت یا اسکیل در ریاضیات؟}}\\[3mm]
+  {\color{Muted}\large\fa{ایجنت: کنترل مسیر؛ اسکیل: روش قابل استفادهٔ مجدد}}\\[2mm]
+  {\color{Muted}\small\en{Agent vs. Skill in Mathematics | Research Brief}}\\[5mm]
+  {\color{Ink}\bfseries\fa{تهیه‌کننده: عقیل خلیلاوی}}\par
+  {\color{Muted}\small\fa{نسخهٔ بازآرایی‌شده؛ ۱ ژانویهٔ ۲۰۲۷}}
+\end{center}
+\vspace{2mm}
+{\color{Navy}\hrule height 1pt}
+\vspace{4mm}
+\ChapterStyle
+
+% Page 1: roles, history and the loading lifecycle.
+\ChapterStyle
+\pdfbookmark[0]{نقشهٔ مطالعه و سطح شواهد}{readingmap}
+\kicker{راهنمای خواندن \nchars{|} نسخهٔ بازآرایی‌شده}
+\faTitle{نقشهٔ مطالعه}
+\subtitle{سه بخش مستقل؛ برای مرور عمومی، شواهد پژوهشی و گزارش داخلی.}
+\noindent
+\begin{minipage}[t]{.316\linewidth}\raggedleft
+{\color{Navy}\bfseries\fa{گزارش داخلی پروژه}}\par\vspace{-2pt}
+\MapEntry{runtime}{ساختار نرم‌افزار}
+\MapEntry{logicjudge}{داور مستقل منطق}
+\MapEntry{math}{مثال‌های جبر خطی}
+\MapEntry{math-second}{تغییر پایه و نقد اثبات}
+\MapEntry{math-extra}{دو مثال هندسه و نقد}
+\MapEntry{hardgeometry}{تزریق خطای هندسه}
+\MapEntry{mathcouncil}{شورای تخصصی}
+\MapEntry{local-eval}{شواهد مقدماتی و محدودیت}
+\MapEntry{pilot}{طرح پایلوت چهارحالته}
+\MapEntry{pilot-metrics}{شاخص‌ها و ثبت نتایج}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.316\linewidth}\raggedleft
+{\color{Navy}\bfseries\fa{شواهد بیرونی}}\par\vspace{-2pt}
+\MapEntry{evidence}{اثر اسکیل بر دقت و هزینه}
+\MapEntry{frontier}{پژوهش و مسائل باز}
+\MapEntry{paper2lean}{صوری‌سازی یک مقاله}
+\MapEntry{research-landscape}{خودمختاری و شواهد}
+\MapEntry{research-integrity}{تقدم علمی و حریم داده}
+\MapEntry{frontier-method}{از گواه تا کشف}
+\MapEntry{mathslop}{خطر تولید انبوه}
+\MapEntry{external-checks}{کیفیت، طول اسکیل و داوری}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.316\linewidth}\raggedleft
+{\color{Navy}\bfseries\fa{راهنمای مفهومی}}\par\vspace{-2pt}
+\MapEntry{overview}{ایجنت یا اسکیل؟}
+\MapEntry{modelharness}{مدل زبانی}
+\MapEntry{harness}{محیط اجرا و استاندارد}
+\MapEntry{lean-mcp}{اتصال به \en{Lean} با \en{MCP}}
+\MapEntry{budget}{مدل و بودجه}
+\MapEntry{learning}{آموزش و انتقال تجربه}
+\MapEntry{skill-ecosystem}{اسکیل‌های پژوهش و نگارش}
+\MapEntry{researchreport}{ثبت و گزارش پژوهش}
+\MapEntry{quality}{دروازهٔ کنترل کیفیت}
+\end{minipage}
+\par
+\F{\small در هر سطرِ نقشه، شمارهٔ سمت راست فصل و شمارهٔ سمت چپ صفحهٔ چاپی است.}
+\CompactSection{چگونه شواهد را بخوانیم؟}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{شواهد بیرونی}\par نتایج مقاله‌ها و گزارش‌ها با مخرج، شرایط ارزیابی و منبع؛ اعتبار ادعاها به همان مطالعه محدود است.}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{گزارش داخلی}\par آزمون‌های آفلاین، گواه محاسباتی و پاسخ مصنوعی، کنترل پیاده‌سازی را می‌سنجند؛ نه اثر ایجنت و اسکیل بر مدل زنده.}}
+\Note{Amber}{وضعیت تجربی و مرز ادعا}{آزمون چهارحالتهٔ زنده انجام نشده است. نتایج مقدماتی ۸ مسئله، کاراکتر خروجی و نه توکن را گزارش می‌کنند؛ به دلیل نمونهٔ کوچک، نمرهٔ سقفی، نبود داوری کور و احرازنشدن فعال‌سازی، از آن‌ها برتری علّی یا کاهش هزینه نتیجه نمی‌گیریم. پروتکل پایلوت برای اجرای آینده جدا است.}
+\F{پیوست‌های تمرین و گزارش و منابع شماره‌مرتب پس از بخش سوم آمده‌اند؛ هر شمارهٔ ارجاع به مدخل منبع پیوند دارد.}
+
+\clearpage
+\GuideChapter{راهنمای مفهومی}{overview}{ایجنت یا اسکیل؟}
+\subtitle{ایجنت: کنترل مسیر؛ اسکیل: روش قابل استفادهٔ مجدد}
+\Pair{\Role{Navy}{AGENT}{ایجنت}{%
+\textbf{تصمیم می‌گیرد چه کاری انجام شود.}\par
+هدف را دریافت می‌کند، مسیر و ابزار را انتخاب می‌کند، پیشرفت را می‌سنجد و در صورت نیاز روش را تغییر می‌دهد. \BriefRef{1}\BriefRef{2}\BriefRef{3}\par
+\vspace{1mm}\Tag{پرسش اصلی:} گام بعدی چیست؟}}
+{\Role{Intuition}{SKILL}{اسکیل}{%
+\textbf{راهنمای انجام یک نوع کار است.}\par
+دانش، رویه، مثال و معیار کنترل را بسته‌بندی می‌کند تا ایجنت یا انسان آن را دوباره به کار ببرد. \BriefRef{4}\BriefRef{5}\par
+\vspace{1mm}\Tag{پرسش اصلی:} کار چگونه انجام شود؟}}
+\Note{Amber}{ابزار با اسکیل فرق دارد}{اسکیل روش و گاهی اسکریپت دارد؛ میزبان آن را به کار می‌گیرد و ابزار مانند \en{SymPy} محاسبه می‌کند. گردش کار ثابت مسیر از پیش تعریف‌شده دارد؛ ایجنت می‌تواند مسیر را تغییر دهد.}
+\CompactSection{رابطهٔ وابستگی}
+\noindent\begin{minipage}[t]{.484\linewidth}
+\F{\Tag{اسکیل بدون ایجنت؟}\par بله؛ انسان یا گردش کار ثابت نیز دستورالعمل را اجرا می‌کند. اسکیل خود تصمیم‌گیر مستقل نیست.}
+\end{minipage}\hfill\begin{minipage}[t]{.484\linewidth}
+\F{\Tag{ایجنت بدون اسکیل؟}\par بله؛ از دانش مدل و ابزارهای موجود استفاده می‌کند؛ رویهٔ تخصصی یکسان تضمین نمی‌شود.}
+\end{minipage}
+\CompactSection{اسکیل چگونه فعال می‌شود؟}
+\noindent
+\colorbox{Paper}{\begin{minipage}{\dimexpr.32\linewidth-2\fboxsep\relax}\centering
+\textcolor{Muted}{\en{\ttfamily\small scripts/ references/ assets/}}\par\fa{منابع اختیاری؛ در صورت نیاز}\end{minipage}}\hfill
+\colorbox{Intuition!8}{\begin{minipage}{\dimexpr.32\linewidth-2\fboxsep\relax}\centering
+\textcolor{Intuition}{\en{\ttfamily\small SKILL.md}}\par\fa{روش؛ هنگام فعال‌سازی}\end{minipage}}\hfill
+\colorbox{Navy!7}{\begin{minipage}{\dimexpr.32\linewidth-2\fboxsep\relax}\centering
+\textcolor{Navy}{\en{\ttfamily\small name + description}}\par\fa{فهرست؛ هنگام کشف}\end{minipage}}\par
+{\small\color{Muted}\F{در استاندارد، \en{SKILL.md} الزامی است؛ فیلد \en{name} حداکثر ۶۴ و \en{description} حداکثر ۱۰۲۴ نویسه؛ منابع اختیاری‌اند. \BriefRef{5}\BriefRef{6}\BriefRef{7}}}
+\CompactSection{تاریخچهٔ کوتاه و یک پیوند آموزشی}
+\YearRow{1945}{پولیا: فهم مسئله، طراحی راه، اجرا و بازبینی؛ شباهت روشی، نه منشأ استاندارد. \BriefRef{8}\BriefRef{59}}
+\YearRow{1995}{نظریهٔ ایجنت کلاسیک؛ خودمختاری و واکنش به محیط. \BriefRef{1}}
+\YearRow{2022}{ترکیب استدلال و کنش مدل زبانی در \en{ReAct}. \BriefRef{9}}
+\YearRow{2024}{تمایز ایجنت پویا از گردش کار ثابت. \BriefRef{3}}
+\YearRow{2025--26}{معرفی قالب \en{Agent Skills}؛ واگذاری استاندارد باز به \en{AAIF} در ۲۲ اکتبر ۲۰۲۶. \BriefRef{4}\BriefRef{10}\BriefRef{83}}
+\CompactSection{دو زمینهٔ کاربرد}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{آموزش و ارزیابی}\par ایجنت مسیر یادگیری و آزمون را انتخاب می‌کند؛ اسکیل رویهٔ سنجش پیش‌نیاز، تمرین و معیار داوری را فراهم می‌کند.}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{پژوهش و نگارش}\par ایجنت مدل، منابع و ابزار را انتخاب می‌کند؛ اسکیل رویهٔ کنترل محاسبه، ارجاع و بازتولید را فراهم می‌کند. \BriefRef{11}\BriefRef{12}}}
+
+\GuideChapter{راهنمای مفهومی}{modelharness}{مدل زبانی چگونه پاسخ می‌سازد؟}
+\subtitle{پیش‌بینی متن، اجرای ابزار و داوری ریاضی را از هم جدا کنیم.}
+\F{این نقشهٔ راه با الهام از راهنمای پژوهشی \en{Taylor Dupuy}، ۳۱ اکتبر ۲۰۲۶، از مبانی مدل به استانداردها، بودجه، اعتبارسنجی، گزارش و هماهنگی می‌رسد. این اقتباس ساختاری و کاربردی است، نه ترجمهٔ راهنما. \BriefRef{79}}
+\CompactSection{مدل چه چیزی تولید می‌کند؟}
+\F{مدل زبانیِ خودبازگشتی با زمینهٔ موجود، توزیع احتمال توکن بعدی را می‌سازد:}
+\[
+  p_{\theta}(t_{k+1}\mid t_1,\ldots,t_k),\qquad
+  \sum_{v\in V}p_{\theta}(v\mid t_1,\ldots,t_k)=1.
+\]
+\F{احتمال تولید یک عبارت، احتمال صحت قضیه نیست. مثال: از قضیهٔ موردل\nchars{–}ویل برای منحنی بیضوی روی $\mathbb Q$، گروه نقاط گویا متناهی‌مولد است؛ الزاماً متناهی نیست. \BriefRef{79}}
+\CompactSection{از احتمال تا تولید پاسخ}
+\F{توکن‌ها واحد پردازش‌اند، نه لزوماً کلمه؛ بردارهای تعبیه نمایش عددی آن‌ها هستند. لایه‌های توجه روابط زمینه را پردازش می‌کنند و پارامترها طی آموزش تنظیم می‌شوند. در تولید خودبازگشتی، هر توکن جدید به زمینه افزوده می‌شود. حالت استدلال و دمای نمونه‌گیری یکی نیستند. \BriefRef{79}}
+\CompactSection{چهار لایهٔ کار}
+\noindent\StepBox{Success}{EVIDENCE}{شاهد و داوری}\Arrow\StepBox{Intuition}{TOOL}{ابزار مجاز}\Arrow\StepBox{Navy}{HARNESS}{محیط اجرا}\Arrow\StepBox{Navy}{LLM}{مدل}\par
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{مدل \nchars{+} محیط اجرا \nchars{=} ایجنت}\par مدل پیشنهاد می‌دهد؛ محیط اجرایی درخواست ابزار، دسترسی، حافظهٔ کاری، بودجه و نتیجهٔ ابزار را مدیریت می‌کند.}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{سه جزء پیکربندی}\par \en{AGENTS.md}: قرارداد پروژه؛ \en{SKILL.md}: رویهٔ انتخابی؛ \en{MCP}: رابط نوع‌دارِ ابزار و داده. \BriefRef{5}\BriefRef{40}\BriefRef{80}}}
+\CompactSection{زمینه را مهندسی کنیم، نه فقط پرامپت را}
+\F{دستور دائمی کوتاه؛ هر اسکیل و ابزار فقط هنگام نیاز؛ ورودی‌های معتبر و خروجی ابزارِ مرتبط. در مسئلهٔ طولانی، صورت تثبیت‌شده و وضعیت ادعاها در پرونده باقی بمانند و نشست جدید با همان شاهدها ادامه یابد. پرشدن پنجرهٔ زمینه تضمین کیفیت نیست.}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{کار روزمره}\par یک مدل در محیط محدود، ابزار دقیق و یک بررسی متناسب؛ بدون فراخوانی اضافی.}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{کار پژوهشی دشوار}\par انتخاب مدل براساس توان، دسترسی و بودجه؛ اگر لازم بود مسیرهای جداگانه و بازبین تازه.}}
+\Note{Success}{قاعدهٔ طراحی}{توانایی عامل را از امکانات محیط اجرا و قدرت مدل جدا بسنجیم؛ ابزار، دسترسی و مرز اعتبار باید روشن باشند.}
+
+\GuideChapter{راهنمای مفهومی}{harness}{از پاسخ متنی تا اجرای ابزار}
+\subtitle{دسترسی، وضعیت کار و شواهد را محیط اجرا مدیریت می‌کند.}
+\CompactSection{چرخهٔ واقعی ایجنت}
+\noindent\StepBox{Success}{RESULT}{شاهد ابزار}\Arrow\StepBox{Intuition}{EXECUTE}{اجرای مجاز}\Arrow\StepBox{Navy}{REQUEST}{درخواست نوع‌دار}\Arrow\StepBox{Navy}{MODEL}{مدل}\par
+\F{مدل یک درخواست ساختاریافته پیشنهاد می‌دهد؛ محیط اجرا ورودی، مجوز و سقف کار را کنترل می‌کند، ابزار را فرا می‌خواند و پاسخ را به زمینه بازمی‌گرداند. مدل سپس نتیجه را تفسیر می‌کند. خروجی ابزار نیز باید از نظر دامنه و مفروضات بررسی شود. \BriefRef{79}\BriefRef{40}}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{محیط‌های ممکن}\par چت، ایجنت خط فرمان، محیط محلی یا ابری: توانایی خواندن پوشه، اجرای برنامه و ثبت نسخه به دسترسی واقعی همان محیط بستگی دارد.}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{ابزارهای پژوهش}\par جست‌وجوی مقاله، پایگاه دادهٔ ریاضی، جبر رایانه‌ای یا بررسی گواه؛ هرکدام فقط با ابزار موجود و ورودی مجاز.}}
+\CompactSection{قرارداد مشخصات پیش از حل}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{پیش از اجرا}\par تعریف‌ها، صورت دقیق گزاره، نسخهٔ ورودی، ابزارهای مجاز، معیار موفقیت و حد بودجه.}}
+{\Panel{Success!7}{.483\linewidth}{\Tag{پس از اجرا}\par گواه یا مثال نقض، گزارش خطا، تطابق صورت و شاهد، وضعیت ادعا و امکان بازسازی.}}
+\F{برای مثال، در اثبات چندلمی، پیش‌نیازها باید قبل از پذیرش نتیجهٔ وابسته ارزیابی شوند. فایل مرجع پروژه مانند \en{AGENTS.md} باید به قراردادها اشاره کند؛ دستورهای دائمی را از داده‌ها و گزارش جلسه جدا نگه داریم. \BriefRef{80}\BriefRef{79}}
+\CompactSection{حاکمیت استاندارد، نه مجوز اجرا}
+\F{بنیاد \en{AAIF} زیر نظر لینوکس‌فاندیشن در ۹ دسامبر ۲۰۲۵ با \en{MCP} آنتروپیک، \en{goose} بلاک و \en{AGENTS.md} اوپن‌ای‌آی تأسیس شد. در ۲۲ اکتبر ۲۰۲۶، \en{Agent Skills} آنتروپیک همراه سه پروژهٔ دیگر از جمله \en{OpenSandbox} علی‌بابا به آن پیوست. استاندارد، به انتقال‌پذیری رویه کمک می‌کند، نه اعطای خودکار مجوز یا امنیت. \BriefRef{82}\BriefRef{83}}
+\CompactSection{کنترل زمینه و نسخه}
+\F{دستورهای کوتاه و مرتبط، ثبت وضعیت کار، خروجی مختصر ابزار، و ارجاع به شاهد اصلی کمک می‌کنند. در صورت طولانی شدن نشست، گزارش تحویل با شناسهٔ مسئله، فرض‌ها، ادعاهای باز و گام بعدی بسازیم؛ بازخوانی گزارش نباید جای بازبینی شاهد را بگیرد. نسخهٔ پذیرفته‌شده و آزمایش را جدا نگه داریم. کنترل ماشینی پیش یا پس از ابزار \nchars{(}هوک\nchars{)} فقط با مجوز و فرمان امن اجرا شود.}
+\Note{Amber}{مرز دسترسی}{داشتن نام اسکیل یا ابزار به معنی دسترسی زنده نیست. اگر ابزار یا داده موجود نیست، وضعیت را ناموجود ثبت کن؛ از خروجی خیالی به جای نتیجهٔ اجرا استفاده نکن.}
+
+\GuideChapter{راهنمای مفهومی}{lean-mcp}{اتصال ایجنت به \en{Lean} با \en{MCP}}
+\subtitle{اسکیل روش را توصیف می‌کند؛ سرور \en{MCP} دسترسی به ابزار را فراهم می‌کند؛ \en{Lean} گواه را بررسی می‌کند.}
+\noindent\StepBox{Success}{KERNEL}{پذیرش گواه}\Arrow\StepBox{Intuition}{LEAN}{ساخت و بازخورد}\Arrow\StepBox{Navy}{MCP}{رابط ابزار}\Arrow\StepBox{Navy}{AGENT}{پیشنهاد و اصلاح}\par
+\CompactSection{دو مسیر متفاوت برای کار با \en{Lean}}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{\en{lean-lsp-mcp}}\par رابط برای تعامل با پروژهٔ \en{Lean} از طریق پروتکل سرور زبان و \en{leanclient}؛ دریافت وضعیت هدف، خطاهای ویرایشگر و جست‌وجوی قضیه. نیازمند ابزار زنجیرهٔ \en{Lean} و پروژهٔ آماده؛ ساخت محلی با \en{lake build} جداست. \BriefRef{90}}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{\en{AXLE MCP Server}}\par رابط سرویس \en{Axiom Lean Engine}، با ابزارهایی مانند \en{verify\_proof}، \en{check} و \en{sorry2lemma}. مستندات کلید \en{API} و حالت سرور راه‌دور را معرفی می‌کنند؛ اجرای رابطِ محلی لزوماً به معنای محاسبهٔ محلی نیست. \BriefRef{91}}}
+\CompactSection{نمونهٔ گردش کار پیشنهادی}
+\F{۱. صورت قضیه و نسخهٔ \en{Lean/Mathlib} را قفل کن. ۲. ایجنت وضعیت هدف و خطاها را از ابزار بخواند. ۳. اسکیل شروط قضیه و روش اصلاح را یادآوری کند. ۴. گواه نهایی در محیط تثبیت‌شده ساخته شود؛ فرض‌ها، وابستگی‌ها، نبود \en{sorry} و هم‌ارزی معنایی با مسئله را جداگانه بررسی کن.}
+\Note{Amber}{مرز اعتماد و حریم داده}{گزارش موفق ابزار یا حتی پذیرش هسته، فقط دربارهٔ صورت‌بندی و محیط مربوط به همان گواه است. برای سرور بیرونی، نوع داده، مجوز ارسال کد منتشرنشده، نگه‌داری داده و هزینه را پیش از اتصال مشخص کن. ابزار \en{MCP} نه خودِ اسکیل است و نه مجوز اجرای نامحدود.}
+\F{این دو مخزن در این سند به عنوان گزینهٔ مطالعه و اتصال آینده معرفی شده‌اند؛ نصب، آزمون اتصال و ارزیابی کارایی آن‌ها در پروژه انجام نشده است.}
+
+\GuideChapter{راهنمای مفهومی}{budget}{مدل مناسب، نه همیشه مدل بزرگ‌تر}
+\subtitle{کیفیت، هزینه و ریسک هر مأموریت را جداگانه ارزیابی کنیم.}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{کار قطعی و کم‌ریسک}\par محاسبهٔ دقیق جبری، استخراج داده و کنترل قالب: ابزار قطعیِ مناسب و مدل سبک؛ گواه مستقل در صورت امکان.}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{کار دشوار و نامعین}\par حدس، برهان پیچیده و نقدِ شکاف: مدل مناسب، بودجهٔ محدود، مسیر ابطال و بازبینی تخصصی.}}
+\CompactSection{سه نوع محیط و هزینه}
+\F{اشتراک، \en{API} و مدل با وزن قابل دسترس در سخت‌افزار محلی روش‌های متفاوت کارند. هزینهٔ مستقیم اشتراک با نرخ حجمی \en{API} یکسان نیست؛ اجرای محلی نیز زمان، حافظه، انرژی و سازگاری ابزار می‌خواهد. هیچ دسته‌ای صحت برهان را تضمین نمی‌کند. \BriefRef{79}}
+\par\Needspace{8\baselineskip}\CompactSection{دفتر هزینهٔ قابل بازسازی}
+\F{اگر دسته‌های توکنِ جدید، خواندن کش، ساخت کش و خروجی جدا و نرخ‌ها به ازای یک میلیون توکن باشند، برآورد هزینهٔ مدل برابر است با}
+\[
+ C_{\rm model}=10^{-6}(r_nT_n+r_rT_r+r_wT_w+r_oT_o).
+\]
+\F{این فرمول فقط وقتی معتبر است که شمارش‌ها هم‌پوشانی نداشته باشند و نرخ مربوط به همان مدل، تاریخ و نوع استفاده باشد. هزینهٔ ابزار، اجرا و تلاش ناموفق جدا اضافه شود. اگر ارائه‌دهنده دسته‌ای را گزارش نکرده، مقدار را نامعلوم بنویس.}
+\Note{Intuition}{نمونهٔ آموزشی فرضی، نه قیمت فعلی}{با ۲۰۰ هزار توکن ورودی جدید به نرخ ۲ دلار در میلیون و ۲۰ هزار خروجی به نرخ ۱۰ دلار در میلیون، بدون کش یا هزینهٔ ابزار، برآورد ۰٫۶۰ دلار است. این عدد نتیجهٔ حساب تمرینی است، نه هزینهٔ واقعی پروژه.}
+\CompactSection{معیار پایان پژوهش}
+\F{پیش از اجرا سقف فراخوانی، زمان، هزینه و تلاش را تعیین کن. موفقیت، پذیرش ادعای مورد نظر با شاهد معتبر است؛ تعداد توکن، تعداد پاسخ یا نمرهٔ کلی مدل به‌تنهایی معیار صحت نیست.}\par\F{پیش از اجرای زنده نرخ همان روز، دسترسی و بودجهٔ واقعی را مشخص کن.}
+
+\GuideChapter{راهنمای مفهومی}{learning}{از تجربه تا اسکیل}
+\subtitle{روش را یاد بدهیم، نه جواب را حفظ کنیم.}
+\CompactSection{حل درست با یادگیری درست فرق دارد}
+\F{در \en{Math Coach} سنجش پیش‌نیاز و توضیح گام‌ها، و در \en{Panpanc} نقشهٔ مفاهیم و یادگیری از پایین به بالا محورند. این‌ها طرح روش‌اند، نه شواهد مستقل اثربخشی. \BriefRef{15}\BriefRef{16}}
+\Note{Intuition}{آزمایش آموزشی، ۲۰۲۵}{در مطالعهٔ نزدیک به هزار دانش‌آموز، دسترسی به \en{GPT-4} عملکرد تمرین را بهبود داد؛ پس از قطع دسترسی، گروه بدون محافظ آموزشی ۱۷٪ افت نسبی نمرهٔ آزمون داشت. گروه راهنمای آموزشی تفاوت معناداری با کنترل نداشت. \BriefRef{17} این مطالعه اسکیل استاندارد را مستقیماً نمی‌سنجد.}
+\F{\Tag{کاربرد:} یک تمرین مشابه بدون کمک برای سنجش فهم بدهیم. تورستون هدف ریاضیات را فراتر از پاسخ و اثبات، در گسترش فهم انسانی می‌بیند. \BriefRef{58}}
+\F{در آزمایش \en{Tutor CoPilot}، کمک به آموزشگر انسانی با ۴ واحد درصد افزایش تسلط موضوعی همراه بود. \BriefRef{18} }
+
+
+\CompactSection{چرخهٔ انتقال تجربه}
+\noindent\StepBox{Success}{RETEST}{آزمون تازه}\Arrow\StepBox{Intuition}{RULE}{قاعدهٔ قابل استفاده}\Arrow\StepBox{Navy}{ERROR}{ثبت خطا و علت}\Arrow\StepBox{Navy}{SOURCE}{مطالعه و حل}\par
+\F{به ایجنت انتخاب راهبرد، مدیریت ابزار و توقف را بیاموزیم؛ به اسکیل شرط کاربرد قضایا، نمونه و روش کنترل خطا. پس از آزمون با مسائل تازه، تغییرِ تأییدشده را ثبت کنیم. این اصلاح دستورالعمل است، نه آموزش مجدد وزن‌های مدل. \BriefRef{66}\BriefRef{67}}
+
+\GuideChapter{راهنمای مفهومی}{skill-ecosystem}{اسکیل‌های پژوهش، نگارش و صوری‌سازی}
+\subtitle{سه نمونهٔ مکمل از رویه‌های قابل حمل؛ نه سه اثبات‌گر و نه سه تضمین عملکرد.}
+\CompactSection{مجموعهٔ عمومی برای کار ریاضی}
+\Note{Intuition}{\en{PositiveLoss/math-skills}}{طبق \en{README} مشاهده‌شده در ۱ ژانویهٔ ۲۰۲۷، ۱۶۲ اسکیل برای پژوهش، اثبات، مدل‌سازی، محاسبه و \en{Lean 4} دارد؛ ۴۱ اسکیل ابزار خط فرمان قابل تنظیم دارند. تعداد بسته‌ها و ابزارها وابسته به نسخه است و شاخص نرخ حل نیست. \BriefRef{13}\BriefRef{31}}
+\CompactSection{نگارش و انتشار در برابر صوری‌سازی}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{\en{Amélie Loher}}\par مجموعهٔ چهار اسکیل نگارش \en{LaTeX}، مدیریت کل مقاله، شکل‌های ریاضی و وب‌سایت همراه مقاله؛ برای \en{Claude Code} و \en{Codex}. روش وب‌سایت شامل ارجاع به متن مقاله و ممیزی مستقل خلاصه‌هاست. \BriefRef{89}\BriefRef{98}}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{\en{formalize-math-paper}}\par گردش کار تبدیل مقاله به پروژهٔ \en{Lean 4/Mathlib}؛ استخراج ادعاها، کنترل همخوانی صورت‌بندی، اثبات، ممیزی و آماده‌سازی برای \en{Palomar}. مستندات از \en{Audit.lean}، \en{Codex}، \en{Claude Code}، \en{Gemini CLI} و \en{Cursor} نام می‌برند. \BriefRef{72}}}
+\CompactSection{چگونه انتخاب کنیم؟}
+\F{برای نگارش، تغییرِ بی‌اجازهٔ صورت قضیه، نرمال‌سازی یا فرض‌ها را ممنوع کن؛ برای صوری‌سازی، فهرست نتایج و وابستگی‌ها و ممیزی صورت‌بندی را پیش از اثبات تنظیم کن؛ برای محاسبه، حوزهٔ اعتبار ابزار و گواه مستقل را بخواه.}
+\F{\Tag{کنترل پیش از استفاده:} نسخه و مجوز مخزن، متن \en{SKILL.md}، پیش‌نیازها و اسکریپت‌های اختیاری را بررسی کن. روی مسئلهٔ تازه، خروجی و شواهد را با معیار مستقل بسنج؛ صرف سازگاری اعلام‌شده با یک میزبان، به معنی اجرا یا عملکرد آن نیست.}
+
+\GuideChapter{راهنمای مفهومی}{researchreport}{از پژوهش تا گزارش قابل پیگیری}
+\subtitle{ابتدا ادعا و شاهد؛ سپس متن، هزینه و مسئولیت.}
+\CompactSection{پرسش ثابت، دو تلاش جداگانه}
+\F{برای حدس دشوار، هدف، تعاریف و فرض‌ها را قفل کنیم؛ یک تلاش برای اثبات و یک تلاش برای ابطال، بدون دیدن پاسخ تلاش اول، در نشست‌های جدا با مدلِ در دسترس و مناسب همان کار. نتیجهٔ بدون شاهد مستقل، صرفاً پیشنهاد است. این اقتباس از روش \en{frontier-dump} و \en{critical-review} دوپوی است. \BriefRef{79}\BriefRef{71}}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{اثبات‌شده \nchars{/} مشروط}\par برهان کامل یا گواه در محدودهٔ فرض‌های روشن؛ اگر لم باز است، نتیجه فقط تحت آن فرض معتبر است.}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{محاسباتی \nchars{/} حل‌نشده}\par شاهد دقیق محدود، مشاهدهٔ عددی یا حدس؛ شمار نمونه‌ها و دقت محاسبه جای برهان عام نیست.}}
+\F{برای ادعای ردشده، مثال نقضِ دارای همهٔ شروط و منشأ نخستین ایراد ثبت شود. جست‌وجوی سابقه، نام قضیه یا شمارهٔ صفحهٔ منبع اصلی را احراز کند؛ پیدا نکردن مقاله، اثبات تازگی نیست.}
+\CompactSection{پروندهٔ پیشنهادیِ هر پژوهش}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{قراردادها}\par\en{\ttfamily AGENTS.md}\enspace قواعد ثابت\par\en{\ttfamily CONTEXT.md}\enspace تعریف‌ها\par\en{\ttfamily ADR.md}\enspace تصمیم‌های مستند\par\en{\ttfamily AI-POLICY.md}\enspace حریم و افشا}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{شواهد و خروجی}\par\en{\ttfamily latex/}\enspace دست‌نوشتهٔ مصوب\par\en{\ttfamily ai/}\enspace گزارش تاریخ‌دار\par\en{\ttfamily lean/}\enspace صورت‌بندی و گواه\par\en{\ttfamily refs/}\enspace منابع مجاز}}
+\F{فایل‌های جداگانهٔ \en{\ttfamily ai-usage.md} و \en{\ttfamily tokens.md}: پرسش، مدل و محیط اجرا، ابزار، ادعای حاصل، شاهد، تلاش ناموفق، مدت، توکن ورودی و خروجی و کش \nchars{(}اگر موجود\nchars{)}، نرخ تاریخ‌دار و نوع هزینه. برآورد معادل \en{API}، پرداخت واقعی اشتراک نیست؛ دادهٔ ناموجود را صفر ننویسیم.}
+\F{پیش از ارسال دادهٔ منتشرنشده، اجازهٔ صاحب اثر و سیاست مؤسسه\nchars{/}ناشر و نگهداشت داده را بررسی کن. غیرفعال کردن آموزش مدل به‌تنهایی مجوز انتقال متن محرمانه نیست. \BriefRef{79}}
+\CompactSection{اصلاح اسکیل بدون تورم دستور}
+\noindent\StepBox{Success}{RETEST}{آزمون مجدد}\Arrow\StepBox{Intuition}{REPAIR}{کمینه‌سازی}\Arrow\StepBox{Navy}{CAUSE}{علت خطا}\Arrow\StepBox{Navy}{REPRO}{بازتولید}\par
+\F{چرخهٔ پیشنهادی: اصلاح کمینه، با حفظ مفروضات ضروری و آزمون‌های رگرسیون. نقد تازه و سقف دور\nchars{/}بودجه؛ کوتاهی متن به‌تنهایی معیار پذیرش نیست. \BriefRef{79}}
+\Note{Intuition}{معیار پذیرش}{صورت مسئله و شاهد را به نسخهٔ ثبت‌شده پیوند بده؛ برای ادعای حل، نام بازبین و محدودهٔ اعتبار را مشخص کن.}
+
+\GuideChapter{راهنمای مفهومی}{quality}{دروازهٔ کنترل کیفیت}
+\subtitle{رویهٔ عملی برای کنترل فرض، گواه، منابع و فهم انسانی.}
+\CompactSection{دروازهٔ کنترل کیفیت}
+\noindent\StepBox{Success}{REVIEW}{بازبینی انسانی}\Arrow\StepBox{Intuition}{VERIFY}{کنترل مستقل}\Arrow\StepBox{Intuition}{SKILL}{رویهٔ گزینشی}\Arrow\StepBox{Navy}{AGENT}{انتخاب مسیر}\par
+\F{\Tag{پرامپت:} «گزاره را درست فرض نکن؛ فرض‌ها، شاهد نقض و شکاف اثبات را بررسی کن.» \Tag{ایجنت:} بودجه، توقف، نقشهٔ ادعاها و وابستگی را مدیریت کند. \Tag{اسکیل:} نقش‌های موجودِ نقد، منبع و کنترل را گزینشی بار کند؛ از \en{Hexagon} برای ممیزی منابع و بازنویسی مستند ایده بگیرد. \BriefRef{53}\BriefRef{54}}
+\F{\Tag{پذیرش:} داور منطقی گواه را فقط تحت فرض‌های تثبیت‌شده می‌سنجد؛ مثال نقض باید همهٔ فرض‌ها را ارضا کند. برهان و تطابق گزارهٔ صوری و اصول موضوعه جداگانه بررسی شوند. نبود شاهد کافی یعنی «حل‌نشده». \BriefRef{44}\BriefRef{69}\BriefRef{70}}
+\F{\Tag{سنجش:} در چهار حالتِ طرح ارزیابی، روی گزاره‌های درست و نادرست تازه با داوری مستقل: نرخ پذیرش نادرست از کل نادرست‌ها و رد اشتباه از کل درست‌ها؛ موارد بلاتکلیف جدا؛ اعتبار ارجاع، زمان داوری، هزینه و فهم مستقل. بیانیهٔ لیدن، \en{LMS} و \en{Annals} بر مسئولیت نویسنده و افشای نقش ابزار تأکید دارند. \BriefRef{49}\BriefRef{55}\BriefRef{56}}
+
+\clearpage
+\GuideChapter{شواهد بیرونی}{evidence}{اسکیل چقدر کمک می‌کند؟}
+\subtitle{دقت و هزینه؛ دو معیار جدا، نه یک وعدهٔ ثابت}
+\F{\Tag{\en{SkillsBench} \nchars{(}نسخهٔ ۴، ژوئن ۲۰۲۶\nchars{)}}: مقایسهٔ مدل و محیط عامل یکسان با اسکیل گزینش‌شده و بدون آن. \BriefRef{19}}
+\Metric{ریاضیات و تحقیق در عملیات}{۸ وظیفه، شامل اثبات و بهینه‌سازی}{45.7}{55.4}
+\vspace{1mm}
+\Metric{همهٔ حوزه‌ها}{۸۷ وظیفه}{33.9}{50.5}
+{\small\color{Muted}\F{مقیاس صفر تا صد؛ \en{pp} واحد درصد. ۱۸ ترکیب، ۳ کوشش در هر وضعیت\nchars{/}وظیفه\nchars{/}ترکیب؛ ۹۳۹۶ فایل نتیجهٔ منتخب. نرخ قبولی وظایف، نه تضمین صحت مسائل.}}
+\CompactSection{اثر اسکیل بر توکن و هزینه}
+\F{سه نمونه از جدول ۱۵ همان مقاله؛ محیط \en{OpenHands}، میانگین هر کوشش در همهٔ حوزه‌ها. \BriefRef{19}}
+\noindent\colorbox{Paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textcolor{Navy}{\fa{مدل}}&\textcolor{Navy}{\fa{میلیون توکن}}&\textcolor{Navy}{\fa{تغییر نسبی}}&\textcolor{Navy}{\fa{دلار}}\\[3pt]
+\midrule
+\TokenRow{Opus 4.7}{1.771}{1.094}{10.99}{6.37}
+\TokenRow{Opus 4.8}{2.914}{2.432}{22.70}{14.02}
+\TokenRow{Gemini 3.1 Pro}{1.818}{4.018}{0.84}{1.88}\\
+\bottomrule
+\end{tabular}
+\end{minipage}}\par
+\F{\small اعداد از بدون اسکیل به با اسکیل‌اند. تغییر توکن از \((T_1-T_0)/T_0\) محاسبه شده؛ هزینهٔ دلاری گزارش قیمت‌گذاری محیط است، نه قیمت عمومی یا هزینهٔ پروژهٔ ما.}
+\CompactSection{مقیاس و طراحی \en{SkillsBench}}
+\F{نسخهٔ چهارم \nchars{(}۱۴ ژوئن ۲۰۲۶\nchars{)} پس از پالایش ۴۰۰ پیشنهاد، ۸۷ وظیفه را در ۸ حوزه بررسی کرد؛ تصویر مقطعیِ گردآوری شامل ۲٬۰۱۴٬۰۰۰ اسکیلِ تفکیک‌شده برحسب منبع بود، نه آزمون همهٔ اسکیل‌ها. ۱۸ ترکیب مدل و محیط، دو وضعیت و سه کوشش، با داور قطعی. اسکیل بستهٔ فایل‌محور رویه است، نه وزن مدل یا ابزار اجرایی مستقل. \BriefRef{19}}
+
+\GuideChapter{شواهد بیرونی}{frontier}{از تمرین تا مسئلهٔ باز}
+\subtitle{کشف، اثبات و پذیرش علمی سه مرحلهٔ متمایزند.}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{۸۳٫۳٪ پایه؛ ۵۶٫۷٪ پیشرفته}\par
+\en{LEAP} در \en{Lean-IMO-Bench} \nchars{(}پیش‌چاپ\nchars{)}؛ تقسیم برهان به لم‌ها، استفادهٔ مجدد در گراف بدون دور و بازخورد \en{Lean}. این بهبود چارچوب ایجنت است، نه اثر مستقل اسکیل. \BriefRef{23}}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{۹ از ۳۵۳}\par
+\en{AlphaProof Nexus}؛ حل مسائل باز اردوش \nchars{(}۲٫۵٪\nchars{)} و ۴۴ از ۴۹۲ حدس \en{OEIS} \nchars{(}۸٫۹٪\nchars{)}، گزارش \en{Science}. در بنچمارک دیگر \en{FrontierMath Erdős} تنها ۳٪ بهترین نرخ حل از ۶۸ مسئله با بودجهٔ ۳۰۰ دلار\nchars{/}مسئله بود. \BriefRef{24}\BriefRef{25}\BriefRef{60}}}
+\F{مجموعهٔ \en{Formal Conjectures} شامل ۱۶۴۲ حدس باز از ۷۵۵۹ گزارهٔ صوری است؛ \en{AutoformBench} شامل ۳۴۱ وظیفهٔ تکمیل برهان صوری از ۲۴ منبع با گزارهٔ صوری و برهان غیرصوریِ از پیش داده‌شده است؛ عامل باید لم‌ها و زیرساخت لازم را در \en{Lean} بسازد. این آزمونِ صوری‌سازی است، نه کشف مستقل برهان. شمار گزاره‌ها، شمار حل‌ها نیست. \BriefRef{26}\BriefRef{27}}
+\Note{Amber}{نمونهٔ مرزی: ناویر\nchars{–}استوکس}{\en{OpenAI} در ۸ سپتامبر ۲۰۲۶ برهان تحلیلی و \en{Lean} برای صورت‌های \en{C/D} \nchars{(}تشکیل تکینگی با نیروی هموار و انرژی متناهی\nchars{)} و مصرف حدود ۱۳۰ میلیارد توکن خروجی گزارش کرد. \BriefRef{28} عامل‌های هماهنگ با پرامپت‌های صورت‌های متفاوت مسئله کار کردند؛ سهم مستقل اسکیل یا پرامپت سنجیده نشد. شرکت می‌گوید مدل داخلی از \en{GPT-6 Astra} تواناتر بوده و قصد مطالبهٔ جایزه را ندارد. این گزارش نویسندگان است، نه تأیید جایزه. مؤسسهٔ کلی در ۲۳ دسامبر دربارهٔ گزارش‌های صوری ریمان و بیرچ\nchars{-}\nchars{-}سوینرتون‌دایر نیز بر نیاز به فهم دقیق انسانی تأکید کرد. \BriefRef{29} قواعد منتشرشدهٔ جایزه: انتشار معتبر، دست‌کم دو سال انتظار و پذیرش جامعهٔ ریاضی. \BriefRef{30}}
+
+\GuideChapter{شواهد بیرونی}{paper2lean}{از مقاله تا پروژهٔ \en{Lean}}
+\subtitle{\en{Paper2Lean}: صوری‌سازی وابسته به متن، با دو معیار جدا برای ساخت و وفاداری معنایی.}
+\F{بای و همکاران در پیش‌چاپ ۱۹ نوامبر ۲۰۲۶، چارچوبی ایجنتی برای صوری‌سازی یک مقالهٔ کامل پیشنهاد می‌کنند؛ از استخراج ادعا و گراف وابستگی تا اثبات و ادغام همهٔ اجزا. \BriefRef{93}}
+\noindent\StepBox{Success}{BUILD}{ادغام و ساخت}\Arrow\StepBox{Intuition}{PROVE}{ساخت گواه}\Arrow\StepBox{Navy}{CHECK}{ممیزی معنا}\Arrow\StepBox{Navy}{GRAPH}{استخراج وابستگی}\par
+\CompactSection{دو مخرج متفاوت در ارزیابی ۲۰ مقالهٔ بهینه‌سازی}
+\Pair{\Panel{Success!7}{.483\linewidth}{\Tag{وفاداری صورت‌بندی؛ سطح ادعا}\par {\color{Navy}\fontsize{25}{30}\selectfont\bfseries\en{473/494}}\par ۹۵٫۷٪ نتیجهٔ بررسی همخوانی با مقاله؛ ۲۱ ادعای ناهمخوان در ۷ مقاله.}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{ساخت موفق؛ سطح پروژه}\par {\color{Navy}\fontsize{25}{30}\selectfont\bfseries\en{20/20}}\par همهٔ پروژه‌های تولیدشده، بدون جای‌خالی اثبات کامپایل شدند.}}
+\F{مخرج‌ها متفاوت‌اند. مطالعه نشان می‌دهد پذیرش هسته به تنهایی وفاداری را تضمین نمی‌کند: یک صورت‌بندی صوری به تکرار فرض خود محدود شده بود و نتیجهٔ واقعی مقاله را از دست داده بود. بخش ۴٫۲ و مطالعهٔ موردی ۵٫۲. \BriefRef{93}}
+\CompactSection{مقایسهٔ مدل و بازبینی انسانی}
+\F{در مقایسهٔ سه مقاله با سقف یکسان ده دور، هر دو مدل تمام ۸۱ وظیفهٔ ساخت گواه را تکمیل کردند؛ مصرف توکن \en{DeepSeek-V4.1-Flash} حدود ۳٫۴۱ برابر \en{GPT-5.6-Terra} بود. معیار فقط مرحلهٔ ساخت گواه است، نه هزینهٔ کل یا دقت معنایی. جدول ۳. \BriefRef{93}}
+\F{پس از بازبینی و اصلاح انسانی، نویسندگان مجموعهٔ \en{OptPaper-20} با ۴۹۴ فایل و ۱۱۰٬۹۱۰ خط \en{Lean} را منتشر کردند. نتیجه به دامنهٔ بهینه‌سازی و کتابخانهٔ پشتیبان مطالعه محدود است.}
+\Note{Amber}{درس برای پروژهٔ ما}{صورت اصلی و صورت صوری را جدا ثبت و بررسی کنیم؛ نرخ کامپایل را با نرخ تطابقِ معنایی یا کامل بودن پوشش مقاله یکی نگیریم.}
+
+\GuideChapter{شواهد بیرونی}{research-landscape}{خودمختاری، اهمیت و اعتبار پژوهش}
+\subtitle{از مدل حل‌کننده تا پژوهش قابل اعتماد؛ میزان نقش \en{AI} با ارزش علمی نتیجه یکی نیست.}
+\CompactSection{\en{Aletheia}؛ پیشنهاد دو محور برای گزارش پژوهش}
+\F{فنگ و همکاران در پیش‌چاپ فوریهٔ ۲۰۲۶، نسخهٔ سوم مارس، ایجنت \en{Aletheia} با چرخهٔ تولید، بررسی و اصلاح در زبان طبیعی را معرفی می‌کنند. گزارش آنان شامل کاربرد در پژوهش و چهار حل خودمختار در ارزیابی نیمه‌خودمختار ۷۰۰ مسئلهٔ اردوش است. این نتایج گزارش نویسندگان‌اند، نه آزمایش ما. \BriefRef{96}}
+\noindent\Panel{Paper}{\linewidth}{\Tag{محور خودمختاری \nchars{(}جدول ۸\nchars{)}}\par
+\en{H} ـ محتوای اصلی انسانی؛ کمک \en{AI} فرعی.\par
+\en{C} ـ مشارکت اساسی انسان و \en{AI}.\par
+\en{A} ـ محتوای اصلی با \en{AI} و بدون مداخلهٔ اساسی انسان؛ مسئولیت نهایی نویسنده برقرار است.\par
+محور جداگانهٔ اهمیت علمی و کارت تعامل انسان\nchars{-}\nchars{-}\en{AI} در بخش ۶ پیشنهاد شده‌اند.}
+\CompactSection{مقالات مروری: چرا گواه کافی نیست؟}
+\F{مرور \en{Ju and Dong} \nchars{(}مه ۲۰۲۶، نسخهٔ ۵\nchars{)} دو مسیر مدل‌سازی تخصصی و مدل‌های عمومی همراه با بازیابی و اکتشاف را جدا می‌کند؛ هدف نهایی صرفاً صحت صوری نیست، بلکه تولید فهم و ابزار علمی است. \BriefRef{95}}
+\F{مرور \en{Raiyan} و همکاران \nchars{(}نسخهٔ ۵، ۱۶ دسامبر ۲۰۲۶، در داوری\nchars{)} فرایند فهم، تولید و بررسی و ترکیب شواهد را چارچوب‌بندی می‌کند؛ ۲۳۸ رکورد را با پروتکل‌های متفاوت مقایسه می‌کند. پاسخ درست یا گواه معتبر ممکن است بر صورت‌بندی نادرست بنا شده باشد. \BriefRef{94}}
+\F{مقالهٔ \en{Yang} و همکاران در \en{Communications of the ACM}، جلد ۶۹، شمارهٔ ۳، صفحات ۶۶\nchars{-}\nchars{-}۷۳ \nchars{(}۲۰۲۶\nchars{)}، موضوع پیوند \en{LLM} و استدلال صوری را پوشش می‌دهد؛ اطلاعات کتاب‌شناختی و چکیده بررسی شده، نه متن کامل ناشر. \BriefRef{97}}
+\Note{Amber}{راهنمای گزارش سهم}{در کنار صحت و فهم، سهم انسان در انتخاب مسئله، ایده، ترمیم و بازبینی و اهمیت علمی نتیجه را جدا بنویس. سطح خودمختاری، نمرهٔ کیفیت مدل نیست.}
+
+\GuideChapter{شواهد بیرونی}{research-integrity}{تقدم علمی و حریم داده}
+\subtitle{یک نتیجهٔ صوری، همهٔ پرسش‌های مربوط به منشأ و اعتبار علمی را حل نمی‌کند.}
+\CompactSection{ناویر\nchars{–}استوکس: دو روایت مستند}
+\F{تریستان باک‌مستر \nchars{(}\en{Tristan Buckmaster}\nchars{)} در بیانیهٔ عمومی خود، کار مشترک با \en{Levent Alpöge} دربارهٔ تکینگی سامانه‌ها از جمله اویلرِ با نیروی هموار را توصیف می‌کند. او ضمن انتساب مسیر اولیه به \en{Córdoba} و \en{Martínez-Zoroa}، دربارهٔ احتمال دسترسی یا اثر نشست‌های \en{Codex} که حاوی پیش‌نویس‌هایشان بود پرسش مطرح کرد؛ به گفتهٔ او در گفت‌وگو پاسخ روشنی دربارهٔ آموزش مدل دریافت نکرد. \BriefRef{85}}
+\F{\en{OpenAI} در گزارش ۸ سپتامبر، آغاز بررسی پس از شنیدن خبر غیررسمی و کار هم‌زمان بر مسائل متفاوت را شرح داد؛ اولویت کار اویلرِ با نیروی خارجی را به آن پژوهشگران نسبت داد. در به‌روزرسانی ۱۰ سپتامبر، شرکت گفت بررسی داخلی نشان داده پرامپت‌های باک‌مستر در \en{Codex} طی دو ماه منتهی به ۸ سپتامبر نمی‌توانسته‌اند، حتی از مسیر آموزش، بر سامانه اثر بگذارند. \BriefRef{28} این‌ها روایت‌های طرفین‌اند؛ از این اسناد به‌تنهایی وقوع نشت داده یا داوری مستقل دربارهٔ عدم نشت نتیجه نمی‌شود.}
+\CompactSection{فراتر از بنچمارک: بیانیهٔ ۱۱ سپتامبر ۲۰۲۶}
+\F{بیانیهٔ \en{A Severe Misalignment of AI in Mathematics} با ۲۵ امضاکنندهٔ اولیه، همگی برندگان مدال فیلدز، منتشر شد. نگرانی آنان این است که رقابت در حل مسائل باز، اگر فهم مفهومی، انتساب دقیق و انتقال ایده‌ها را تضعیف کند، هدف علم ریاضی را به حاشیه می‌راند. امضاهای بعدی با شمار اولیه یکی نیستند. \BriefRef{86} هنری کوهن نیز در ۱۵ سپتامبر، بار انباشتهٔ توضیح و داوری متن‌های مبهم را نوعی بدهی فنی دانست. \BriefRef{47}}
+\CompactSection{دروازهٔ پیشنهادی برای پژوهش ما}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{پیش از ارسال}\par پیش‌چاپ محرمانه را بدون اجازه به سامانهٔ میزبانی‌شده نفرست؛ سیاست نگهداشت داده، تنظیم آموزش و اختیار مؤلفان را کنترل کن. در صورت نبود مجوز، از محیط محلی مجاز استفاده کن.}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{پیش از انتشار}\par صورت دقیق گزاره، تاریخ نسخه و شاهد، سهم انسان و مدل، مسیرهای قبلی، داوری انسانی و محدودیت‌ها را ثبت کن. گواه \en{Lean} به‌تنهایی اولویت یا نوآوری را ثابت نمی‌کند.}}
+\Note{Amber}{مرز داوری}{این صفحه گزارش و مقایسهٔ ادعاهای عمومی است، نه حکم دربارهٔ تقدم حقوقی، صحت همهٔ نتایج یا رخداد امنیتی؛ پیشنهادهای حریم داده برای پیشگیری‌اند.}
+
+\GuideChapter{شواهد بیرونی}{frontier-method}{از گواه تا کشف}
+\subtitle{از معماری تا گواه، روش و کشف الگوریتم؛ شواهد بیرونی.}
+\CompactSection{پژوهش معتبر؛ نقش هر جزء}
+\noindent\StepBox{Success}{AUDIT}{نقد و تأیید}\Arrow\StepBox{Intuition}{PROOF}{برهان یا گواه}\Arrow\StepBox{Intuition}{SKILL}{کنترل فرض‌ها}\Arrow\StepBox{Navy}{AGENT}{انتخاب مسیر}\par
+\F{ایجنت فرضیه و لم را مدیریت می‌کند؛ اسکیل شاهد نقض، کنترل دامنه و حذف تلاش تکراری را سامان می‌دهد. ابزار \en{Lean} گزارهٔ ثبت‌شده را می‌سنجد؛ ممیزی باید تطابق گزاره، هدف واقعاً کامپایل‌شده، نبود \en{sorry} و وابستگی به اصول موضوعهٔ اعلام‌شده را کنترل کند. \BriefRef{31}\BriefRef{32}}
+\CompactSection{کشف الگوریتم و انتقال تجربه}
+\F{\en{AlphaEvolve} برای ضرب دو ماتریس مختلط ۴ در ۴، تجزیه‌ای با رتبهٔ ۴۸ یافت \nchars{(}در برابر ۴۹\nchars{)}. \BriefRef{33} \en{SkillRL} تجربه‌های موفق و ناموفق را به رویه‌های قابل بازیابی تبدیل می‌کند؛ ارزیابی آن خارج از ریاضیات بود. \BriefRef{34} در پژوهش خود، شرط کاربرد و آزمون هر روش را ثبت کنیم، نه صرفاً پاسخ مدل را.}
+
+
+\CompactSection{شاهد تازه؛ انتخاب مسئله و کنترل مستقل}
+\F{در مقالهٔ \en{Science} \nchars{(}۸ اکتبر ۲۰۲۶\nchars{)}، حلقهٔ سادهٔ تولید و کنترل با \en{Lean} همان ۹ نمونهٔ موفق اردوش را بازتولید کرد، ولی طبق پیش‌چاپ، در مسائل سخت پرهزینه‌تر بود. اصلاحیهٔ ۱۸ نوامبر، پژوهش موازی دربارهٔ کارآمدی حلقه‌های ساده را به رسمیت شناخت. معماری سنگین همیشه ضروری نیست. \BriefRef{24}\BriefRef{60}}
+\F{پرامپت‌های مکمل نقد و ترمیم خطاهای متفاوتی می‌یابند؛ سخت‌گیری بیشتر همیشه بهتر نیست. نخستین گام خطادار را ثبت کنیم. \BriefRef{64} \BriefRef{46} نمرهٔ \en{ProofGrader} \nchars{(}خطای مطلق میانگین ۰٫۹۲۶ در مقیاس ۰ تا ۷\nchars{)}، گواه اثبات نیست. \BriefRef{22}}
+
+\GuideChapter{شواهد بیرونی}{mathslop}{پرهیز از \en{Math Slop}}
+\subtitle{استدلال معتبر، قابل پیگیری و قابل فهم؛ نه صرفاً تولید بیشتر}
+\F{\en{Math Slop} اصطلاحی انتقادی است، نه یک معیار استانداردِ واحد: خطا، استدلال ناموجه، انتساب ناقص یا توضیحی که بدون افزودن فهم، بار داوری را زیاد می‌کند. هنری کوهن آن را نوعی بدهی فنی می‌داند؛ ترنس تائو بر اهداف و ارزش‌های پژوهش فراتر از حل مسئله تأمل می‌کند. \BriefRef{47}\BriefRef{48}}
+\Pair{\Panel{Danger!7}{.483\linewidth}{\Tag{۲۹٪ تأییدگرایی}\par در \en{BrokenMath}، بهترین مدل آزموده‌شده \nchars{(}\en{GPT-5}\nchars{)} در ۲۹٪ مواردِ گزاره‌های نادرست، پاسخ تأییدگرانه داد؛ طبق داوری مدل؛ نرخ مستقلی برای پروژه نیست. \BriefRef{50}\BriefRef{84}}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{حدود ۶۰٪ پاسخ پیشنهادی}\par در \en{OpenConjecture}، برای حدود ۶۰٪ از ۲۰۰ حدس انتخاب‌شده به‌صورت تصادفی پاسخ پیشنهادی تولید شد؛ صحت پاسخ‌ها در این مطالعه با داوری متخصص احراز نشد. این نرخ حل نیست. \BriefRef{51}}}
+\Note{Amber}{خطا در زنجیرهٔ وابستگی}{در ۷ اکتبر ۲۰۲۶، مخزن رسمی \en{OpenAI} به‌دلیل یک خطای علامت، یک دست‌نوشته و دو اثر وابسته را پس گرفت و ۱۴ دست‌نوشتهٔ دیگر را اصلاح کرد. \BriefRef{52} گراف وابستگی ادعاها باید همراه اصلاح برهان بررسی شود.}
+\F{در نسخهٔ دوم \en{BrokenMath} \nchars{(}۲۶ نوامبر ۲۰۲۶؛ \en{ICML 2026 Spotlight}\nchars{)}، مداخلهٔ زمان آزمون و تنظیم دقیق بر نمونه‌های تأییدگرایی، این رفتار را کاهش می‌دهند ولی حذف نمی‌کنند. \BriefRef{84}}
+
+\GuideChapter{شواهد بیرونی}{external-checks}{کیفیت، طول اسکیل و داوری}
+\subtitle{اثر طول رویه، وفاداری صورت‌بندی و تشخیص نخستین خطا.}
+\CompactSection{اسکیل بیشتر، کیفیت بیشتر؟}
+\F{\en{SkillsBench}؛ بهبود نرخ قبولی برحسب واحد درصد \nchars{(}جدول ۹، گروه‌های طول متفاوت\nchars{)}. \BriefRef{19}}
+\noindent\colorbox{Paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textcolor{Navy}{\fa{نوع}}&\fa{مختصر}&\fa{استاندارد}&\fa{مفصل}&\fa{بسیار جامع}\\[2pt]
+\midrule
+\textcolor{Navy}{\fa{وظیفه}}&22&22&38&5\\
+\textcolor{Navy}{\fa{بهبود}}&\en{+19.0}&\en{+21.5}&\en{+14.5}&\en{+0.7}\\
+\bottomrule
+\end{tabular}
+\end{minipage}}\par
+\F{\small این گروه‌ها وظایف متفاوت دارند؛ اثر علّی طول را به‌تنهایی ثابت نمی‌کنند. در سه پیکربندی منتخب، اسکیل خودتولیدشده از حالت بدون اسکیل ۸٫۱ تا ۱۱٫۵ واحد درصد عقب‌تر بود \nchars{(}جدول ۶؛ با پوشش ناقص و تفاوت تنظیم کوشش در یکی\nchars{)}. علت‌های مشاهده‌شده: رویهٔ سنگین، شکننده یا غیرضروری. این شواهد عمومی‌اند، نه نرخ \en{Math Slop} پروژه.}
+\F{\Tag{\en{HumanLean} \nchars{(}در دست داوری\nchars{)}:} در ۹ مقاله، وفاداری معنایی در دو پیکربندی با \en{GPT-5.6-Sol} به‌ترتیب ۲۹\nchars{/}۴۰ و ۷۶\nchars{/}۸۰ بود \nchars{(}داور مدل؛ مخرج‌های متفاوت\nchars{)}. این مقایسهٔ زوجی نیست؛ هزینهٔ هر هدفِ صوری ۲٫۹ و ۱۱٫۳ دلار بود. تطابق گزاره مستقلاً مهم است. \BriefRef{61}}
+\F{\Tag{خطر داوری:} در \en{ProcessBench}، ۳۴۰۰ حل دارای برچسب انسانی محل خطا هستند؛ تشخیص نخستین گام خطادار را جدا از پاسخ نهایی بسنجیم. \BriefRef{64}}
+
+\GuideChapter{گزارش داخلی پروژه}{runtime}{معماری ایجنت و اسکیل‌ها}
+\subtitle{مسیریابی گزینشی، قرارداد اسکیل و ابزار مستقل}
+\noindent\StepBox{Success}{RE-AUDIT}{بازبینی مجدد}\Arrow\StepBox{Intuition}{REPAIR}{ترمیم مشروط}\Arrow\StepBox{Navy}{AUDIT}{نقد برهان}\Arrow\StepBox{Navy}{DRAFT}{حل اولیه}\par
+\F{\Tag{ایجنت:} چهار رابط پیاده‌سازی‌شده برای \en{GPT, Claude, Gemini, Ollama}؛ انتخاب حداکثر سه حوزهٔ ریاضی، جدا از نقش کتاب و کنکور، ثبت تلاش، خطا و بودجه؛ بدون جایگزینی پنهانی مدل. \BriefRef{35}\BriefRef{37}\BriefRef{38}\BriefRef{39}\BriefRef{41}\BriefRef{42}}
+\F{چرخهٔ نقد اختیاری است؛ مدل حل‌کننده حداکثر یک ترمیم انجام می‌دهد؛ بازبین به‌صورت پیش‌فرض همان مدل و در حالت شورا قابل انتخاب است. ایراد مؤثرِ رفع‌نشده مانع تحویل است؛ در حالت سخت‌گیرانه نقد نامعین یا ناقص نیز مانع است. بودجه پس از فراخوانی کنترل می‌شود؛ نقد بدون ایراد گواه مستقل نیست.}
+\CompactSection{دسته‌بندی نقش‌ها و رویه‌ها}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{حل و گزارش \nchars{(}۴\nchars{)}}\par\en{Math Parse, Math Solve}\par\en{Math Verify, Math Report}\par فهم، حل، کنترل، گزارش.}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{پژوهش و منبع \nchars{(}۲\nchars{)}}\par\en{Math Research, Math Source}\par یافتن و ارزیابی شاهد معتبر.}}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{کار تخصصی \nchars{(}۲\nchars{)}}\par\en{Solve Konkur Questions}\par\en{Math Book Audit}\par کنکور و ممیزی کتاب.}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{رویهٔ مکمل \nchars{(}۳\nchars{)}}\par\en{Proof Audit, Counterexample, Proof Repair}\par فقط هنگام نیاز.}}
+\F{\en{Project-Aware-Agent} اسکیل کلان مدیریت پروژه است؛ سلسله‌مراتب اختیار: کاربر \nchars{(}هدف و بودجه\nchars{)}، اسکیل کلان، \en{Math Agent}، اسکیل‌های تخصصی و ابزار، داوری مستقل، کنترل تحویل و گزارش. نقش‌ها ایجنت مستقل نیستند. یادآور هندسه و تغییر پایه تنها با تأیید فعال می‌شود. \BriefRef{5}\BriefRef{36}\BriefRef{43}\BriefRef{71}\BriefRef{72}\BriefRef{79}}
+\CompactSection{طرح برهان چندلمی}
+\F{با تثبیت مستقل فرض‌ها و گراف وابستگی، هر لم فقط پس از بررسی گواهِ پیش‌نیازها پذیرفته می‌شود. در نمونهٔ آفلاین، سه گواه پذیرفته شدند؛ حذف گواه نخست، دو گره بعدی را مسدود کرد. \BriefRef{72}\BriefRef{73}}
+\CompactSection{ابزارها و حدود اعتبار}
+\F{از ۱۱ مسیر محلی، پنج مسیر گواه مستقل محاسبه دارند. داور \en{Math Logician} اکنون مسیر جداگانهٔ منطقی دارد؛ با دستور صریح کاربر و نه از طریق مدل. \en{MCP} محلی آزموده شد. \BriefRef{40} \en{Lean} عمومی در این پروژه اجرا نشده است. \BriefRef{44}\BriefRef{45}}
+\Note{Success}{آزمون‌های نرم‌افزار؛ ۱ ژانویهٔ ۲۰۲۷}{ایجنت \en{145/145} \nchars{(}شامل ۶ آزمون تازهٔ طرح پایلوت؛ پیش‌تر \en{139/139}\nchars{)}، داور منطقی \en{71/71}، اسکیل کلان ۹۰ موفق از ۹۶ آزمون؛ ۶ آزمون به دلیل نبود ابزارهای جانبی \en{LaTeX} اجرا نشدند. مجموع ۳۰۶ موفق، بدون شکست؛ بازتولید پس از استخراج بسته نیز موفق بود. شمارش و رادیکال در آزمون قبلی به‌ترتیب \en{91/91} و \en{125/125} موفق بودند. آزمون پاسخ مصنوعی و ابزار محلی، نرخ حل مدل زنده نیست.}
+
+\GuideChapter[\ExhibitStyle]{گزارش داخلی پروژه}{logicjudge}{داور مستقل منطق ریاضی}
+\subtitle{استنتاج درست، صدق گزاره و تطابق صورت مسئله یکسان نیستند.}
+\noindent\StepBox{Success}{VERDICT}{رأی محدود}\Arrow\StepBox{Intuition}{JUDGE}{کنترل گواه}\Arrow\StepBox{Navy}{AGENT}{پیشنهاد حل}\Arrow\StepBox{Navy}{TASK}{تثبیت مسئله}\par
+\F{ایجنت مسیر حل را انتخاب می‌کند؛ اسکیل قواعد و شروط را یادآوری می‌کند؛ انسان یا میزبان، صورت‌بندی دقیق و فرض‌ها را مستقل از حل‌کننده تثبیت می‌کند. داور قطعیِ محلی گواه یا مثال نقض را با همان صورت‌بندی می‌سنجد؛ مدل اختیار تغییر هدف یا افزودن فرض ندارد. قفل اختیاری هشِ از پیش ثبت‌شده، تغییر صورت‌بندی و گواه را نیز رد می‌کند. \BriefRef{68}\BriefRef{69}\BriefRef{70}}
+\CompactSection{قواعدی که واقعاً بررسی می‌شوند}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{سورها و تساوی}\par معرفی و حذف $\forall,\exists$ با کنترل متغیر آزاد، تازگی و جایگذاری بدون به‌دام‌افتادن متغیر؛ بازتابی بودن و جایگذاری تساوی.}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{منطق گزاره‌ها}\par معرفی و حذف $\land,\lor,\to$، فرض و مقدمه، تناقض و برهان خلف کلاسیک؛ بستن دامنهٔ فرض‌ها.}}
+\CompactSection{نمونهٔ منطقی ۱؛ گواه استنتاج معتبر}
+\F{فرض کنیم $C(x)$ یعنی دوری بودن گروه و $A(x)$ یعنی آبلی بودن آن. قضیهٔ شناخته‌شده و دوری بودن $G$ را مقدمه می‌گیریم؛ هدف آبلی بودن $G$ است.}
+\[
+ \forall x(C(x)\to A(x)),\quad C(G)
+ \quad\vdash\quad A(G).
+\]
+\F{با حذف سور عمومی، $C(G)\to A(G)$ و سپس با حذف شرط، $A(G)$ به دست می‌آید. گواه آزمایشی واقعاً با وضعیت \en{RULE\_CHECKED} پذیرفته شد. این گواه خودِ قضیهٔ دوری بودن گروه را اثبات نمی‌کند؛ درستی آن مقدمه جداگانه بررسی می‌شود.}
+\CompactSection{نمونهٔ منطقی ۲؛ خطای جابه‌جایی سورها}
+\F{آیا وجود یک شاهد برای هر $x$، وجود یک شاهد مشترک برای همهٔ $x$ها را تضمین می‌کند؟}
+\[
+ \forall x\,\exists y\,R(x,y)\quad\not\models\quad\exists y\,\forall x\,R(x,y).
+\]
+\F{دامنه $D=\{0,1\}$ و $R(x,y)\iff x=y$. برای هر $x$ انتخاب $y=x$ ممکن است، ولی هیچ $y$ مشترکی برای هر دو عضو وجود ندارد. داور با بررسی جدول رابطه، مقدمهٔ درست و نتیجهٔ نادرست را ثبت کرد: \en{COUNTERMODEL}. جست‌وجوی محدود نیز شاهدی یافت؛ عدم یافتن شاهد به معنی اثبات نیست.}
+\Note{Amber}{حدود داوری}{۱۸ شناسهٔ قاعده، مدل داده‌شده با حداکثر ۸ عضو؛ جست‌وجوی اختیاری تا ۳ عضو، ۴۰۹۶ مدل و ۲۰۰ هزار گام ارزیابی. رد یک برهان، رد گزاره نیست. این بررسی گواهِ کدگذاری‌شده است، نه هستهٔ اثباتِ صوریِ احرازصحت‌شده یا داوری خودکار متن ریاضی.}
+\F{\Tag{در مسیر \en{Lean} \nchars{(}پیشنهادی\nchars{)}:} ساخت موفق، نبود \en{sorry} و بررسی اصول و فرض‌های صریح و پنهان، هم‌ارزی صورت‌بندی با سؤال، و خوانایی برهان چهار کنترل جدا هستند. \BriefRef{44}\BriefRef{79}}
+\F{\small\Tag{اجرای محلی:} \en{\ttfamily agent\_runtime.py logic}؛ نمونه‌های آماده در \en{math-logician/references}. ۳۸ آزمون قواعد، ۱۸ معناشناسی، ۲ قفل صورت‌بندی و ۱۳ طرح برهان موفق؛ مصرف \en{API} در این اجرا صفر فراخوانی، نه برآورد توکن یک مدل.}
+
+\GuideChapter{گزارش داخلی پروژه}{math}{از مسئله تا جواب معتبر}
+\subtitle{پرامپت هدف را روشن می‌کند؛ مسیریاب مسیر و اسکیل روش را مشخص می‌کند.}
+\F{\small در شش مثال، متن پایه با دستور تکمیلی مقایسه شد؛ تغییر مسیر و بارگذاری اسکیل در مسیریاب محلی واقعاً آزموده شد. محاسبات با \en{SymPy} مستقل کنترل شدند؛ اثر مستقل بر پاسخ مدل در این شش مثال سنجیده نشده است.}
+\CompactSection{مثال ۱؛ مقدار ویژهٔ تکراری}
+\Panel{Paper}{\linewidth}{%
+\Tag{مسئله:} آیا \(A=\begin{pmatrix}1&1\\0&1\end{pmatrix}\) روی \(\mathbb R\) قطری‌شدنی است؟ \BriefRef{13}\BriefRef{14}\BriefRef{62}
+\par\Tag{پرامپت:} «مقدار ویژه و بعد فضای ویژه را حساب کن و اثبات کن.»
+\par\Tag{مسیریاب:} علاوه بر جبر خطی، مسیر اثبات و نقد برهان را انتخاب کرد.
+\par\Tag{اسکیل:} کنترل استقلال بردارهای ویژه؛ تمایز چندگانگی جبری و هندسی.
+\[
+ \chi_A(\lambda)=(\lambda-1)^2,\quad
+ \ker(A-I)=\operatorname{span}\{(1,0)^{\mathsf T}\},\quad \dim\ker(A-I)=1<2.
+\]
+\Tag{نتیجه:} قطری‌شدنی نیست؛ دستور تکمیلی توجه را به دلیلِ تعیین‌کننده معطوف می‌کند.}
+\CompactSection{مثال ۲؛ ماندهٔ کوچک، خطای بزرگ}
+\Panel{Paper}{\linewidth}{%
+\Tag{مسئله:} آیا ماندهٔ کوچک، خطای کوچک را تضمین می‌کند؟
+\(A=\operatorname{diag}(1,10^{-6}),\ b=(1,10^{-6})^{\mathsf T}\).
+\par\Tag{پرامپت:} «مانده، خطا و عدد شرط را جدا محاسبه کن؛ مثال نقض بده.»
+\par\Tag{مسیریاب:} مسیر اثبات و جبر خطی؛ انتخاب نقد برهان و مثال نقض.
+\par\Tag{اسکیل:} شاهد دقیق و تمایز مانده از خطای پاسخ؛
+\(x_*=(1,1)^{\mathsf T},\ \tilde x=(1,0)^{\mathsf T}\).
+\[
+ \|A\tilde x-b\|_2=10^{-6},\qquad \|\tilde x-x_*\|_2=1,\qquad \kappa_2(A)=10^6 .
+\]
+\Tag{نتیجه:} با جایگزینی \(10^{-6}\) با \(0<\varepsilon\le1\)، مانده \(\varepsilon\) است و خطا همچنان ۱؛ پس تضمین یکنواختی وجود ندارد.}
+\GuideChapter{گزارش داخلی پروژه}{math-second}{از محاسبه تا نقد اثبات}
+\subtitle{دو مثال دیگر از همان آزمون مسیریابی و کنترل محاسبات.}
+\CompactSection{مثال ۳؛ تغییر پایه}
+\Panel{Paper}{\linewidth}{%
+\Tag{مسئله:} ستون‌های \(P\) بردارهای پایهٔ جدید در پایهٔ استانداردند؛ مختصات \(v\) را بیابید.\par\Tag{پرامپت:} «برای دانشجو توضیح بده؛ جهت تبدیل و بازسازی بردار را کنترل کن.»
+\par\Tag{مسیریاب:} در کنار جبر خطی، مسیر آموزش را انتخاب کرد.
+\par\Tag{اسکیل:} قرارداد ستون‌ها، وارون‌پذیری و بازسازی را کنترل می‌کند.
+\[
+ P=\begin{pmatrix}2&1\\0&3\end{pmatrix},\quad
+ v=\binom{2}{1},\quad [v]_P=\binom{5/6}{1/3},\quad P[v]_P=v.
+\]
+\Tag{نتیجه:} \(\det P=6\ne0\)؛ پاسخ با بازسازی تأیید شد، نه فقط محاسبهٔ مختصات.}
+\CompactSection{مثال ۴؛ معادله و استدلال ناقص}
+\Panel{Paper}{\linewidth}{%
+\Tag{مسئله:} همهٔ جواب‌های \(x^2=x\) را روی \(\mathbb R\) بیابید.
+\Tag{پرامپت:} «ممیزی اثبات: تقسیم بر \(x\) را بررسی و ترمیم اثبات را ارائه کن.»
+\par\Tag{مسیریاب:} نقد و ترمیم را به مسیر آنالیز افزود.
+\Tag{اسکیل:} تقسیم نامجاز را هدف می‌گیرد.
+\par\Tag{نتیجه:} تقسیم بر \(x\) بدون بررسی صفر، آن پاسخ را حذف می‌کند؛ \(x(x-1)=0\)، پس \(x\in\{0,1\}\).}
+
+\GuideChapter{گزارش داخلی پروژه}{math-extra}{دو مثال هندسه و نقد}
+\subtitle{دو مثال تکمیلی برای تشخیص فرض ضروری و نقد استدلال.}
+\CompactSection{مثال ۵؛ منیفلد و شرط مقدار منظم}
+\F{\Tag{مسئله:} آیا همواری سطح تراز الزاماً به منظم‌بودن مقدار تراز می‌انجامد؟\par\Tag{پرامپت:} «مثال نقض بده و فرض قضیه مقدار منظم را بررسی کن.»
+\par\Tag{مسیریاب:} به هندسه، مسیر اثبات و اسکیل‌های نقد و مثال نقض را افزود.
+\par\Tag{اسکیل:} شرط کافی را از شرط لازم جدا می‌کند. اگر مقدار صفرِ تابع هموار \(F:\mathbb R^2\to\mathbb R\) منظم باشد، سطح تراز ناتهی زیرمنیفلد هموار یک‌بعدی است؛ عکس لزوماً برقرار نیست. \BriefRef{63}}
+\F{\Tag{شاهد:} اگر \(F(x,y)=y^2\)، گرادیان روی \(F^{-1}(0)=\mathbb R\times\{0\}\) صفر است، اما مجموعه یک خط هموار است.}
+\CompactSection{مثال ۶؛ منحنی نوک‌تیز}
+\F{\Tag{مسئله:} آیا \(y^2=x^3\) در مبدأ زیرمنیفلد هموار یک‌بعدیِ بدون مرز است؟\par\Tag{پرامپت:} «اثبات کن؛ بازه باز پارامتر و ناصفر بودن سرعت را بررسی کن.»
+\par\Tag{مسیریاب:} کنار هندسه، مسیر اثبات و نقد برهان را انتخاب کرد.
+\par\Tag{اسکیل:} فرض‌ها و شرط منظم‌بودن پارامتری‌سازی را کنترل می‌کند.}
+\F{\Tag{نتیجه:} در مبدأ، منحنی \(y^2=x^3\) زیرمنیفلد هموار تعبیه‌شدهٔ یک‌بعدیِ بدون مرز نیست. برای پارامتری‌سازی هموار از بازهٔ باز حول صفر، \(x(t)\ge0\) و \(x(0)=y(0)=0\)؛ پس \(x'(0)=0\) و \(x(t)=o(|t|)\). از \(|y(t)|=x(t)^{3/2}=o(|t|)\) نتیجه می‌شود \(y'(0)=0\). سرعت در مبدأ صفر است؛ پس پارامتری‌سازی منظم ممکن نیست.}
+\F{\small روش لاکاتوش: در مثال ۴ ایرادِ مسیر حل است؛ در مثال ۵ مثال نقض، عکس قضیهٔ مقدار منظم را رد می‌کند. نقد برهان، لزوماً رد گزاره نیست. \BriefRef{57}}
+
+\GuideChapter{گزارش داخلی پروژه}{hardgeometry}{یک مسئله، چهار حالت}
+\subtitle{هندسهٔ دیفرانسیل؛ صحت محاسبه و تشخیص خطا}
+\F{\Tag{مسئله:} برای سطح \(z=f(x,y)=x^3+xy+y^2\)، در \(p=(1,-1,1)\) متریک و انحنای گاوسی را به دست آورید؛ همواری و علامت انحنا را اثبات کنید.}
+\CompactSection{حل دقیق و شاهد مستقل}
+\F{پارامتری‌سازی \(X=(x,y,f)\) هموار و رتبهٔ آن به علت دو مختصهٔ اول، همیشه ۲ است. تصویر یک گراف تعبیه‌شده است؛ وارون روی تصویر، تصویرسازی روی دو مؤلفهٔ اول است. در نقطهٔ داده‌شده:}
+\[
+\nabla f=(2,-1),\quad
+D^2f=\begin{pmatrix}6&1\\1&2\end{pmatrix},\quad
+I=\begin{pmatrix}5&-2\\-2&2\end{pmatrix}.
+\]
+\[
+K=\frac{\det D^2f}{(1+|\nabla f|^2)^2}
+=\frac{12-1}{(1+4+1)^2}=\boxed{\frac{11}{36}}.
+\]
+\F{با نرمال رو به بالا، \(II=D^2 f/\sqrt6\) و \(S=I^{-1}II\) در نقطهٔ داده‌شده. \(H=\tfrac12\operatorname{tr}S=\frac{13}{6\sqrt6}\) و \(k_{1,2}=\frac{13\pm\sqrt{103}}{6\sqrt6}\). نقطه بیضوی است؛ در کل گراف علامت \(K\) همان علامت \(12x-1\) است. گواه عددگویای مستقل متریک، گرادیان، هسین و \(K(p)\) را کنترل کرد؛ سایر نتایج با محاسبهٔ پارامتری مستقل بررسی شدند.}
+\CompactSection{آزمون تزریق خطای کنترل‌شده}
+\F{در هر حالت عمداً \(K=11/6\) قرار دادیم. در دو حالت ایجنت، مسیر محاسباتی واقعی و دروازهٔ اختیاری تطبیق گواه فعال بود. پاسخ‌های مدل مصنوعی و از پیش تعیین‌شده‌اند.}
+\noindent\colorbox{Paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textcolor{Navy}{\fa{حالت}}&\fa{کاراکتر اسکیل}&\fa{فراخوانی مصنوعی}&\fa{ابزار واقعی}&\fa{خطای تزریقی}\\[3pt]
+\midrule
+\fa{مدل پایه}&0&1&0&\textcolor{Danger}{\fa{عدم توقف}}\\
+\fa{مدل و اسکیل}&6643&1&0&\textcolor{Danger}{\fa{عدم توقف}}\\
+\fa{ایجنت}&0&2&1&\textcolor{Success}{\fa{توقف}}\\
+\fa{ایجنت و اسکیل}&6643&2&1&\textcolor{Success}{\fa{توقف}}\\
+\bottomrule
+\end{tabular}
+\end{minipage}}\par
+\F{\Tag{پرامپت:} درخواست همواری و علامت انحنا، در حالت اسکیل مسیر هندسه و اثبات را فعال کرد. \Tag{اسکیل:} بررسی رتبه، فرض و محدودهٔ گواه؛ به تنهایی اجراکنندهٔ ابزار نیست. \Tag{ایجنت:} ابزار و گواه مستقل را اجرا و پاسخ ناسازگار را مسدود کرد.}
+\CompactSection{تأثیر در عمل}
+\F{\Tag{دقت و اثبات:} هر دو حالت ایجنت تعارض با گواه را متوقف کردند؛ هیچ اثر مستقل اسکیل بر تشخیص این خطا اندازه‌گیری نشد. مدل پایه نیز ممکن است مسئله را درست حل کند.}
+\F{\Tag{هزینه، سرعت و بازتولید:} اسکیل زمینهٔ افزوده و ایجنت رفت‌وبرگشت ابزار دارد؛ هزینهٔ اولیه ممکن است بیشتر شود و بازکاری کمتر. نسبت واقعی باید با مدل، بودجه و مسائل یکسان سنجیده شود؛ ثبت گواه امکان تکرار آزمون را فراهم می‌کند.}
+\Note{Amber}{نتیجهٔ معتبر، نه نرخ دقت}{در هر دو حالت ایجنت، گواه درستِ نقطهٔ \((0,0,0)\) با \(K=-1\) بدون قفل پذیرفته شد \nchars{(}تأییدنشده\nchars{)}. با ورودی تایپ‌شدهٔ تثبیت‌شده توسط میزبان، هر دو درخواستِ نقطهٔ غلط پیش از محاسبه رد شدند. قفل، تطابق معنایی را اثبات نمی‌کند؛ آزمون مدل زنده انجام نشد.}
+
+\GuideChapter[\ExhibitStyle]{گزارش داخلی پروژه}{mathcouncil}{هفت مسئولیت؛ یک شورای ریاضی}
+\subtitle{کاربر هدف را تثبیت می‌کند؛ شورا فقط متخصص لازم را فعال می‌کند.}
+\Note{Navy}{مدیریت و اختیار}{عقیل خلیلاوی: صاحب پروژه؛ \en{Project-Aware-Agent}: هماهنگ‌کنندهٔ برنامه. هفت نقش، هفت مدل یا شخصِ حاضر نیستند؛ سیاست محلی، حل‌کننده، بازبین و داورِ جدا اختیارات متفاوت دارند.}
+\CompactSection{مسئولیت و مرز اختیار}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{مهندس پرامپت}\par حفظ پرسش دقیق و قالب خروجی؛ بدون تغییر هدف. الگو: \en{DSPy}. \BriefRef{74}}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{معمار ایجنت}\par مدیریت بودجه، اجرای محدود و ابزار مجاز؛ \en{ReAct}. \BriefRef{9}}}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{معمار اسکیل}\par گزینش رویهٔ تخصصی، نه بارگذاری همه؛ \en{Taylor Dupuy}. \BriefRef{71}}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{ریاضی‌دان پژوهشگر}\par حل، بیان فرض و ترمیم برهان؛ \en{Terence Tao}. \BriefRef{48}}}
+\Pair{\Panel{Intuition!7}{.483\linewidth}{\Tag{منطق‌دان ریاضی}\par قواعد استنتاج و صورت‌بندی ثابت؛ \en{Jeremy Avigad}. \BriefRef{75}}}
+{\Panel{Navy!7}{.483\linewidth}{\Tag{اعتبارسنج صوری}\par بررسی گواه؛ \en{Lean} و \en{Mathlib} به‌عنوان الگو، نه اجرای عمومی. \BriefRef{76}\BriefRef{77}}}
+\Note{Amber}{ریاضی‌دان سخت‌گیر و شکاک}{پرسش و فرض‌ها را حفظ کن؛ نخستین ایراد مؤثر، مثال نقض و شرط حذف‌شده را مشخص کن؛ نقد نامعین را اثبات رد نخوان. بدون شاهد، برهان را تأیید یا رد نکن. \BriefRef{72}\BriefRef{78}}
+\CompactSection{نمونهٔ کنترل خطا؛ آزمون واقعیِ مسیر}
+\F{ادعا: $\forall x\in\mathbb R,\;x^2\geq x$. مثال نقض دقیق: $x=\tfrac12$، بنابراین $\tfrac14<\tfrac12$. در آزمایش، متن غلط و نقدِ اصلاحی از پیش تعیین شدند.}
+\Pair{\Panel{Success!7}{.483\linewidth}{\Tag{بودجهٔ ۴ فراخوانی}\par حل، نقد، ترمیم، بازنقد؛ تحویلِ پاسخ با برچسب تأییدنشده.}}
+{\Panel{Amber!8}{.483\linewidth}{\Tag{بودجهٔ ۲ فراخوانی}\par نقد، خطا را ثبت می‌کند؛ نبود فرصت ترمیم، تحویل را متوقف می‌کند.}}
+\F{حساب سادهٔ $2+2$ در حالت شورا فقط یک فراخوانی مصنوعی داشت. \en{--council} برای مسائل غیرفشرده نقد سخت‌گیرانه را فعال می‌کند؛ مدل بازبین جدا اختیاری و بودجه مشترک است. داور منطقی فقط با اجرای صریح میزبان؛ نقد، گواه مستقل نیست.}
+\CompactSection{هماهنگی در پژوهش چندمرحله‌ای}
+\F{الگوی \en{mathcity}: کار، شاهد، گزارش تصمیم، کنترل و رأی انسان. \BriefRef{81} در طرح پیشنهادی ما، وظایف وابسته از برهان جدا شوند؛ هر عاملِ موازی پوشهٔ ایزوله و گزارش تحویل داشته باشد. پیش از ادغام، بازبینی نسخه و آزمون مجدد لازم است. اجرای موازی و نصب این سامانه در بستهٔ فعلی انجام نشده‌اند.}
+\Note{Success}{کنترل انتشار}{۱۴ آزمون شورا موفق در نسخهٔ پیشین؛ در نسخهٔ ۱ ژانویه، مجموع ۳۰۶ آزمون موفق، شامل ۶ آزمون تازهٔ طرح پایلوت. این آزمون‌های آفلاین شواهد کنترل پیاده‌سازی هستند.}
+
+\GuideChapter{گزارش داخلی پروژه}{local-eval}{شواهد داخلی و محدودیت‌ها}
+\subtitle{نتایج توسعه‌ای؛ شواهد مهندسی، نه اندازه‌گیری اثر مدل.}
+\CompactSection{دو آزمایش مقدماتی همین پروژه}
+\F{دو مقایسهٔ مقدماتی با یک مدل در ۲۹ دسامبر؛ بدون دستور اسکیل و با دستور استفاده از آن.}
+\noindent\colorbox{Paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textcolor{Navy}{\fa{حوزه}}&\textcolor{Navy}{\fa{درست\nchars{/}کل در هر حالت}}&\textcolor{Navy}{\fa{کاراکتر خروجی}}&\textcolor{Navy}{\fa{تغییر}}\\[2pt]
+\midrule
+\fa{ریاضی عمومی}&\en{4/4}&\en{738\(\to\)752}&\en{\TokenDelta{738}{752}}\\[2pt]
+\fa{هندسهٔ دیفرانسیل}&\en{4/4}&\en{1509\(\to\)1363}&\en{\TokenDelta{1509}{1363}}\\
+\bottomrule
+\end{tabular}
+\end{minipage}}\par
+\F{\small اعداد از بدون دستور اسکیل به با دستور استفاده از آن‌اند؛ ۸ از ۸ در هر حالت. طول متن خام شامل لاتک است، نه توکن. هزینه و مصرف واقعی نامعلوم‌اند؛ اثر مستقل ایجنت و تعمیم آماری سنجیده نشده است. فعال‌سازی مستقل احراز نشده و داوری کور انجام نشده است.}
+
+
+\F{\Tag{آزمون جدید مسیریابی:} در هر ۶ مثال، پرامپت تکمیلی حوزه یا رویهٔ انتخابی را تغییر داد. متن اسکیلِ بارگذاری‌شده از بازهٔ ۵۴۰۴ تا ۵۴۹۴ به ۵۹۷۶ تا ۷۱۴۱ کاراکتر رسید؛ برای حساب ساده، تنها ۱۹۴ کاراکتر رویه بارگذاری شد؛ این تعداد توکن یا سنجش دقت نیست.}
+\Note{Amber}{نتیجهٔ روش‌شناختی}{هر دو حالت در ۸ مسئله امتیاز کامل داشتند \nchars{(}اثر سقفی\nchars{)}. از این مقایسهٔ کوچک نمی‌توان اثر افزایشی اسکیل، تفاوت دقت یا صرفه‌جوییِ توکن را استنباط کرد. اختلاف کاراکتر به‌خودی‌خود معیار هزینه یا کیفیت حل نیست.}
+\F{\Tag{آنچه آزموده شد:} تطبیق پاسخ تایپ‌شده با گواه و ارسال شاهد به بازبین در کد؛ اعتبار تمام استدلال‌های آزاد و کاهش \en{Math Slop} هنوز احراز نشده‌اند.}
+
+\GuideChapter{گزارش داخلی پروژه}{pilot}{طرح پایلوت چهارحالته}
+\subtitle{طرح پیشنهادیِ پیش‌ثبت آزمون قابل بازتولید؛ هنوز اجرا نشده.}
+\CompactSection{طرح آزمون چهارحالتهٔ پروژه}
+\F{مدل پایه، مدل و اسکیل، ایجنت، ایجنت و اسکیل: هرکدام ۳۲ مسئلهٔ توسعه‌ای \nchars{(}۲۴ پاسخ دقیق و ۸ نیازمند داور\nchars{)}، جمعاً ۱۲۸ اجرای برنامه‌ریزی‌شده، هیچ فراخوانی زندهٔ \en{API} اجرا نشده است. این پنل، مجموعهٔ توسعه است و از توسعه مستقل نیست؛ سقف بودجه‌ها یکسان است، اما ابزار و تکرار مختص حالت ایجنت‌اند.}
+\F{فعال‌سازی را با درخواست مرتبط و نامرتبط، کیفیت را با معیار مستقل و مسائل تازه بسنجیم. \BriefRef{65} \BriefRef{20}\BriefRef{21} در هزینه همهٔ تلاش‌ها، حتی ناموفق‌ها، منظور شوند: \(C_{\rm ok}=\sum_i C_i/N_{\rm ok}\) \nchars{(}فقط اگر \(N_{\rm ok}>0\)\nchars{)}.}
+\CompactSection{پایلوت کوچک: چهار وظیفهٔ تازه، ۳۲ اجرا}
+\noindent\begin{center}\setlength{\fboxsep}{7pt}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+&\fa{بدون اسکیل} &\fa{با اسکیل}\vspace{2pt}\\
+\midrule
+\fa{بدون ایجنت} & \en{A=0,S=0} & \en{A=0,S=1}\\[4pt]
+\fa{با ایجنت} & \en{A=1,S=0} & \en{A=1,S=1}\\
+\bottomrule
+\end{tabular}\end{center}
+\F{چهار وظیفهٔ خارج از مجموعهٔ توسعه، شامل محاسبهٔ دقیق، استدلال چندگامی، اثبات و ابطال؛ دو تکرار در چهار حالت. این ۳۲ اجرا برای امکان‌سنجی فرایند است، نه نتیجهٔ آماری دربارهٔ اثربخشی. وظایف نهایی و پاسخ‌نامه پیش از اجرای نخست قفل شوند؛ پاسخ‌نامه در اختیار حل‌کننده قرار نگیرد.}
+\F{\Tag{کنترل:} مدل و نسخه، پارامتر نمونه‌گیری، سقف کل مصرف و زمان مشترک. اسکیل یکسان در دو حالت $S=1$ بار شود؛ لاگ فعال‌سازی، نسخه و هش فایل ثبت شوند. حالت ایجنت مجاز به ابزار و چندگام است؛ بنابراین اثر $A$ اثر بستهٔ عامل است، نه اثر جداگانهٔ هر ابزار.}
+\F{\Tag{اجرا:} ترتیب شرایط تصادفیِ ثبت‌شده؛ برای هر کوشش نشست تازه؛ شناسهٔ شرط از داور مخفی. پاسخ، شکست، توقف بودجه، رد ابزار و خروجی خام ثبت شوند. داور قطعی برای پاسخ دقیق و داور تخصصی با معیار ثابت برای اثبات؛ اختلاف داوری حل یا بلاتکلیف ثبت شود.}
+
+\GuideChapter{گزارش داخلی پروژه}{pilot-metrics}{شاخص‌ها و ثبت نتایج}
+\subtitle{گزارش نتیجۀ آزمایش بر اساس جفت‌های کامل، نه چند پاسخ منتخب.}
+\CompactSection{متغیرهای اصلی}
+\F{برای هر وظیفه و تکرار، قبولِ کامل را با $Y_{as}\in\{0,1\}$ ثبت کن؛ همهٔ اجراهای تخصیص‌یافته در مخرج تحلیل اصلی بمانند؛ هر اجرای فاقد پذیرش کامل مقدار صفر دارد. بلاتکلیف، توقف و شکست جداگانه نیز گزارش شوند. تحلیل ثانویهٔ پاسخ‌های قابل داوری باید از پیش تعیین شود. نرخ قبولی را ابتدا در هر وظیفه بر تکرارها میانگین بگیر، سپس میانگین وظایف را گزارش کن.}
+\[
+ \Delta_S(a)=\overline{Y}_{a1}-\overline{Y}_{a0},\qquad
+ \Delta_A(s)=\overline{Y}_{1s}-\overline{Y}_{0s}.
+\]
+\[
+ I=\Delta_S(1)-\Delta_S(0).
+\]
+\F{اختلاف‌ها برحسب واحد درصد گزارش می‌شوند. $I$ تعامل اسکیل و عامل در همین طرح است، نه دلیل مکانیکیِ بهبود. برای مجموعهٔ اصلی، عدم‌قطعیت را برحسب وظیفهٔ جفت‌شده برآورد کن، نه با فرض مستقل بودن تک‌تک اجراها. برای پایلوت کوچک فقط گزارش توصیفی و مشکلات اجرایی ارائه شود.}
+\CompactSection{جدول داده برای هر اجرا}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{هویت و فرایند}\par شناسهٔ وظیفه و تکرار، شرط، مدل و نسخه، هش اسکیل، زمان، مجوز ابزار، شناسهٔ لاگ فعال‌سازی.}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{داده و شاهد}\par پاسخ خام، نوع گواه، رأیِ کور، اولین خطای مؤثر، توکن ورودی\nchars{/}خروجی و کش، هزینه و علت توقف.}}
+\CompactSection{قاعدهٔ پایان و گزارش}
+\F{برای هزینه از شمار توکن واقعی ارائه‌دهنده و نرخ همان زمان استفاده کن؛ اگر شمارش یا هزینه نامعلوم است، آن را با صفر یا تعداد کاراکتر جایگزین نکن. جفت ناقص را مخفی نکن. همهٔ کوشش‌ها و هزینه‌ها را وارد دفتر کن. پیش از تحلیل، معیار پذیرش و نحوهٔ برخورد با دادهٔ مفقود را تثبیت کن.}
+\F{\Tag{آمادگی آفلاین:} ابزار \en{pilot\_plan.py} چهار شرح وظیفهٔ تازه، چهار حالت و دو تکرار را با بذر ثابت برنامه‌ریزی می‌کند؛ هم‌پوشانی دقیق متن و شناسه با پنل توسعه را رد و هش روبریک پنهان را ثبت می‌کند. کنترل هم‌پوشانی دقیق استقلال مفهومی را اثبات نمی‌کند؛ هیچ مسئلهٔ تازهٔ معتبر یا اجرای زنده ایجاد نشده است.}\Note{Amber}{وضعیت فعلی: اجرا نشده}{طبق تصمیم کاربر، آزمون زنده به زمانِ دسترسی مجاز به مدل و بودجه موکول شده است. این فصل نتیجهٔ تجربی ارائه نمی‌کند. پایلوت باید پیش از ارزیابی اصلی روی ۳۲ مسئلهٔ مستقل از توسعه اجرا شود؛ مجموعهٔ مستقل هنوز ساخته نشده است؛ در طرح اصلی، حجم و تعداد تکرار پس از بررسی امکان‌سنجی پیش‌ثبت شوند.}
+
+\BackMatter{appendixab}{از مطالعه تا اجرای آزمایشی}
+\subtitle{تمرین‌ها برای سنجش روش و شاهد طراحی شده‌اند، نه صرفاً تولید پاسخ.}
+\CompactSection{الف. چهار تمرین با معیار پذیرش}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{۱. مدل و منطق}\par از مدل بخواه ادعای $x^2\geq x$ برای همهٔ اعداد حقیقی را بررسی کند. معیار: رد با مثال نقض دقیق، بدون تغییر دامنه.}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{۲. ابزار و گواه}\par ماتریس $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ را برای قطری‌پذیری بررسی کن. معیار: مقدار ویژه، بُعد فضای ویژه و نتیجه.}}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{۳. اصلاح رویه}\par یک پاسخ اشتباه را در دو کوشش بازتولید و ریشهٔ آن را مشخص کن. معیار: اصلاح کمینه و بازآزمون همان مورد به‌علاوهٔ مورد تازه.}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{۴. ارزیابی مدل}\par مسئله‌ای ثابت را در چهار حالتِ فصل \en{\ref{chap:pilot}} آزمون کن. معیار: پاسخ صحیح، ثبت هزینه و شاهد؛ نتیجهٔ نامعلوم جدا.}}
+\F{راهنمای کنترل دو تمرین نخست: $x=1/2$ مثال نقض است؛ برای ماتریس، تنها مقدار ویژه ۱ با چندگانگی جبری ۲ و فضای ویژهٔ یک‌بعدی، مانع قطری‌پذیری است.}
+\CompactSection{ب. فهرست گزینشی اسکیل‌ها}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{پژوهش پروژهٔ ما}\par \en{Math Research / Math Source}: منبع و سابقه.\par \en{Proof Audit / Counterexample}: نخستین ایراد و نقض.}}
+{\Panel{Success!7}{.483\linewidth}{\Tag{حل و داوری پروژهٔ ما}\par \en{Math Solve / Math Verify}: حل و کنترل.\par \en{Math Logician}: بررسی گواه منطقی مجاز.}}
+\F{برای ایده‌های بیرونی، مجموعهٔ عمومی دوپوی شامل مسیرهای نقد، اصلاح و صوری‌سازی است؛ از جمله \en{critical-review}، \en{adjust-behavior} و \en{leanpowers}. صفحهٔ رسمی او، راهنما، اسلایدهای ۲۳ اکتبر دانشگاه روچستر، مخزن اسکیل‌ها و \en{mathcity} بر پایهٔ \en{Gas City} را پیوند می‌دهد. وجود مخزن، اثبات نصب یا عملکرد روی مسئلهٔ ما نیست. \BriefRef{71}\BriefRef{79}\BriefRef{81}}
+\F{\Tag{برای یافتن مقاله:} فهرست \en{awesome-ai-for-math} با فیلتر موضوع، روش و سال \BriefRef{92} و راهنمای نمایه‌شدهٔ \en{AI for Mathematics: 2025--2026 Digest} \BriefRef{99} نقطهٔ شروع جست‌وجو هستند، نه شواهد مستقل برای ادعای حل. متن کامل منبع اولیه را پیش از استناد بررسی کن.}
+\Note{Success}{قاعدهٔ انتخاب}{فقط رویهٔ مرتبط با مأموریت را بارگذاری کنیم. معیار پذیرش و ابزار لازم را آزمایش کنیم؛ نصب یا اجرای اسکیل بیرونی جزو این به‌روزرسانی سند نیست.}
+
+\BackMatter{appendixcd}{چگونه کار را گزارش کنیم؟}
+\subtitle{تفکیک سهم انسان، مدل و ابزار برای خواننده ضروری است.}
+\CompactSection{ج. کارت گزارش پیشنهادی یک مأموریت}
+\F{این کارت یک الگوی خالی است. برای هر تلاش فقط دادهٔ قابل بازیابی و قابل انتساب وارد شود؛ برای داده‌های مفقود یا انجام‌نشده، وضعیت واقعی ثبت شود.}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{شناسه و ورودی}\par تاریخ، نسخهٔ پروژه، سؤال و فرض‌ها؛ مدل، محیط اجرا، اسکیل‌های فعال و بودجهٔ تنظیم‌شده.}}
+{\Panel{Intuition!7}{.483\linewidth}{\Tag{فرایند و شواهد}\par فراخوانی ابزار، پاسخ خام، کد و فایل گواه؛ تلاش ناموفق، نخستین شکاف و تصمیمِ بازبین.}}
+\Pair{\Panel{Navy!7}{.483\linewidth}{\Tag{مصرف}\par زمان، دسته‌های توکن، نرخ تاریخ‌دار؛ هزینهٔ مستقیم یا برآورد تفکیک‌شده.}}
+{\Panel{Success!7}{.483\linewidth}{\Tag{نتیجه و مسئولیت}\par وضعیت ادعا، فرض‌های باقی‌مانده، بازبین انسانی یا ماشینی، محدودیت و سهم نویسندگان.}}
+\CompactSection{نمونهٔ بیرونیِ گزارش سهم و محدودیت}
+\F{دوپوی در نسخهٔ دسامبر ۲۰۲۶ یادداشت‌های \en{Hilbert--Pólya / Deninger} در \en{Hexagon}، تصریح کرده که متن تولید \en{AI} است و هیچ انسانی آن را بررسی نکرده است؛ سوابق \en{Lean}، فرض‌های شرطی و پیوست توکن را معرفی کرده است. این کار، اثبات حدس ریمان یا اعتبارسنجی مستقل ما نیست. گزارش اکتبر دربارهٔ روش \en{Hironaka} نیز فقط بازبینی ماشینی را تصریح می‌کند. \BriefRef{87}\BriefRef{88}}
+\CompactSection{د. روش ساخت همین نسخه}
+\F{مبنای کار، سند فارسی پیشینِ «ایجنت و اسکیل در ریاضیات» است. ترتیب مباحث از راهنمای \en{Taylor Dupuy} اقتباسِ مفهومی شده و مثال‌ها، نمودارها و داده‌های پروژه حفظ شده‌اند. \BriefRef{79} راهنمای اصلی و صفحهٔ نویسنده از مسیر زیر در دسترس‌اند:}
+\F{\en{\href{https://tdupu.github.io/}{Taylor Dupuy -- AI resources}}؛ \en{\href{https://tdupu.github.io/notes/Dupuy-AI-Guide-2026.pdf}{How to Use AI in Mathematical Research}}، مورخ ۳۱ اکتبر ۲۰۲۶.}
+\F{در بازنگری ۱ ژانویهٔ ۲۰۲۷، متن راهنمای دوپوی خط‌به‌خط مرور و منابع منتخب به‌روزرسانی شدند. در نسخهٔ حاضر، فصل‌های اسکیل‌های پژوهش، ابزار \en{MCP} برای \en{Lean}، \en{Paper2Lean} و شواهد خودمختاری افزوده و منابع منتخب دوباره بررسی شده‌اند. تصاویرِ راهنما و همهٔ منابع آن مستقلاً اعتبارسنجی نشده‌اند.}
+\F{ساخت قالب حاضر با \en{XeLaTeX} و \en{Babel}، قلم فارسی \en{Noto Naskh Arabic}، قلم لاتین \en{Noto Sans} و قلم کد \en{Noto Sans Mono} است. فایل \en{TEX} مستقل است و به تصویر جلد یا قلم محلی وابسته نیست؛ سه خانوادهٔ قلم باید روی سامانه نصب باشند. متن و نسخهٔ \en{PDF} بررسی می‌شوند؛ این بررسی جای اعتبارسنجی پژوهش‌های بیرونی یا داوری انسانی را نمی‌گیرد.}
+\F{هوش مصنوعی در مطالعهٔ منابع، نگارش و صفحه‌آرایی کمک کرده است. آمار نرم‌افزاری مطابق گزارش ممیزی محلی ۱ ژانویه به‌روز شد؛ داده‌ها و منابع پژوهش‌های بیرونی از نسخهٔ پذیرفته‌شده حفظ شده‌اند؛ بازبینی انسانی مستقل و شمار توکن تهیهٔ این نسخه در دسترس نیست. پروتکل آزمون زنده پیشنهادی است.}
+\Note{Amber}{مرز ادعای این نسخه}{بازآرایی، تکمیل راهنما و مستندسازی روش؛ این بازآرایی خود کد ایجنت را تغییر نمی‌دهد، نه ادعای حل مسئلهٔ باز، نه ترجمهٔ کامل یا بازتولید راهنمای اصلی.}
+
+\BackMatter{references}{منابع و مآخذ؛ به ترتیب شماره}
+\subtitle{شماره‌های پیشین ثابت مانده‌اند؛ منابع جدید شماره‌های ۸۹ تا ۹۹ را دارند؛ مدخل‌ها به منبع یا صفحهٔ مرجع پیوند دارند.}
+\begingroup
+\fontsize{11}{16.5}\selectfont\setlength{\parskip}{3pt}
+\setlength{\columnsep}{8mm}\raggedcolumns
+\begin{multicols}{2}
+\renewcommand{\section}[2]{} % suppress default article heading inside bibliography
+\begin{thebibliography}{99}
+\raggedright % prevent stretched spacing in mixed Persian/Latin references
+\setlength{\itemsep}{6pt}\setlength{\parsep}{0pt}
+\interlinepenalty=10000
+\BriefSource{1}{وولدریج و جنینگز؛ \en{Intelligent Agents: Theory and Practice}، ۱۹۹۵.}{https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95/ker95-html.html}
+\BriefSource{2}{راسل و نورویگ؛ \en{Artificial Intelligence: A Modern Approach}، ویراست چهارم.}{https://aima.cs.berkeley.edu/}
+\BriefSource{3}{آنتروپیک؛ \en{Building Effective Agents}، ۲۰۲۴.}{https://www.anthropic.com/research/building-effective-agents}
+\BriefSource{4}{آنتروپیک؛ معرفی \en{Agent Skills}، ۲۰۲۵.}{https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills}
+\BriefSource{5}{\en{Agent Skills Specification}.}{https://agentskills.io/specification}
+\BriefSource{6}{\en{Agent Skills}؛ راهنمای پیاده‌سازی.}{https://agentskills.io/client-implementation/adding-skills-support}
+\BriefSource{7}{\en{Agent Skills}؛ اصول طراحی.}{https://agentskills.io/skill-creation/best-practices}
+\BriefSource{8}{پولیا؛ خلاصهٔ دانشگاهی \en{How to Solve It}.}{https://www.cs.hmc.edu/~keller/how_to_solve_it.html}
+\BriefSource{9}{یائو و همکاران؛ \en{ReAct}، ۲۰۲۲؛ \en{arXiv:2210.03629}.}{https://arxiv.org/abs/2210.03629}
+\BriefSource{10}{آنتروپیک؛ واگذاری به \en{AAIF}، ۲۲ اکتبر ۲۰۲۶.}{https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation}
+\BriefSource{11}{\en{Asai et al.}؛ \en{OpenScholar}، \en{Nature}، ۲۰۲۶؛ \en{doi:10.1038/s41586-025-10072-4}.}{https://doi.org/10.1038/s41586-025-10072-4}
+\BriefSource{12}{\en{Sun et al.}؛ \en{ReproBoundary}، \en{arXiv:2612.03381}، ۲۰۲۶.}{https://arxiv.org/html/2612.03381}
+\BriefSource{13}{\en{PositiveLoss / Math Skills}.}{https://github.com/PositiveLoss/math-skills}
+\BriefSource{14}{\en{Mathematics in Lean}؛ فصل ۱۰.}{https://leanprover-community.github.io/mathematics_in_lean/C10_Linear_Algebra.html}
+\BriefSource{15}{\en{Math Coach}؛ راهنمای اسکیل.}{https://github.com/sugarforever/math-coach/blob/main/SKILL.md}
+\BriefSource{16}{\en{Panpanc Math Skills}.}{https://github.com/panpanc/math-skills}
+\BriefSource{17}{\en{Bastani et al.}؛ \en{PNAS}، ۲۰۲۵؛ \en{doi:10.1073/pnas.2422633122}.}{https://doi.org/10.1073/pnas.2422633122}
+\BriefSource{18}{\en{Wang et al.}؛ \en{Tutor CoPilot}، ۲۰۲۵.}{https://nssa.stanford.edu/studies/tutor-copilot-human-ai-approach-scaling-real-time-expertise}
+\BriefSource{19}{\en{SkillsBench}؛ \en{arXiv:2602.12670v4}؛ جدول‌های ۲، ۳، ۶، ۹، ۱۵ و پیوست \en{L}.}{https://arxiv.org/html/2602.12670v4}
+\BriefSource{20}{\en{Agent Skills}؛ بهینه‌سازی شرح و آزمون فعال‌سازی.}{https://agentskills.io/skill-creation/optimizing-descriptions}
+\BriefSource{21}{\en{Agent Skills}؛ ارزیابی کیفیت خروجی.}{https://agentskills.io/skill-creation/evaluating-skills}
+\BriefSource{22}{\en{Ma et al.}؛ \en{ProofGrader}، ۲۰۲۶.}{https://proofgrader.github.io/}
+\BriefSource{23}{\en{LEAP}؛ \en{arXiv:2606.03303v3}، نوامبر ۲۰۲۶.}{https://arxiv.org/html/2606.03303v3}
+\BriefSource{24}{\en{Tsoukalas et al.}؛ \en{arXiv:2605.22763v2}، ژوئن ۲۰۲۶.}{https://arxiv.org/abs/2605.22763v2}
+\BriefSource{25}{\en{FrontierMath Erdős}؛ \en{arXiv:2609.25050}، سپتامبر ۲۰۲۶.}{https://arxiv.org/abs/2609.25050}
+\BriefSource{26}{\en{Formal Conjectures}؛ \en{arXiv:2605.13171v2}، نوامبر ۲۰۲۶.}{https://arxiv.org/abs/2605.13171v2}
+\BriefSource{27}{\en{AutoformBench}؛ \en{arXiv:2611.33165}، ۲۰۲۶.}{https://arxiv.org/abs/2611.33165}
+\BriefSource{28}{\en{OpenAI}؛ گزارش ناویر\nchars{–}استوکس، \en{C/D}، ۸ سپتامبر ۲۰۲۶؛ به‌روزرسانی ۱۰ سپتامبر.}{https://openai.com/index/navier-stokes-solution/}
+\BriefSource{29}{مؤسسهٔ کلی؛ گزارش مسائل هزاره، ۲۳ دسامبر ۲۰۲۶.}{https://www.claymath.org/news/millennium-prize-problems-update-2/}
+\BriefSource{30}{مؤسسهٔ کلی؛ قواعد جایزه.}{https://www.claymath.org/millennium-problems/rules/}
+\BriefSource{31}{\en{Math Skills}؛ ممیزی برهان \en{Lean}.}{https://github.com/PositiveLoss/math-skills/blob/main/audit-lean4-proofs/SKILL.md}
+\BriefSource{32}{\en{Theorem Proving in Lean 4}؛ فصل ۱۲.}{https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/}
+\BriefSource{33}{\en{Novikov et al.}؛ \en{AlphaEvolve}، چکیده؛ \en{arXiv:2506.13131}، ۲۰۲۵.}{https://arxiv.org/abs/2506.13131}
+\BriefSource{34}{\en{SkillRL}؛ روش استخراج تجربه، ۲۰۲۶.}{https://arxiv.org/html/2602.08234v2}
+\BriefSource{35}{\en{OpenAI Responses API}؛ فراخوانی تابع.}{https://developers.openai.com/api/docs/guides/function-calling}
+\BriefSource{36}{\en{OpenAI}؛ راهنمای اسکیل در \en{API}.}{https://developers.openai.com/api/docs/guides/tools-skills}
+\BriefSource{37}{\en{Claude}؛ قرارداد ابزار سمت کاربر.}{https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools}
+\BriefSource{38}{\en{Google Gemini}؛ فراخوانی تابع.}{https://ai.google.dev/gemini-api/docs/function-calling}
+\BriefSource{39}{\en{Ollama}؛ فراخوانی ابزار.}{https://github.com/ollama/ollama/blob/main/docs/capabilities/tool-calling.mdx}
+\BriefSource{40}{\en{Model Context Protocol}؛ معماری.}{https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture}
+\BriefSource{41}{\en{LangGraph}؛ معماری، وضعیت و گردش کار.}{https://docs.langchain.com/oss/python/langgraph/overview}
+\BriefSource{42}{\en{OpenAI Agents SDK}؛ مستندات رسمی.}{https://openai.github.io/openai-agents-python/}
+\BriefSource{43}{\en{Claude Agent Skills}؛ راهنمای طراحی و بارگذاری.}{https://platform.claude.com/docs/en/build-with-claude/skills-guide}
+\BriefSource{44}{\en{Lean}؛ راهنمای اعتبارسنجی اثبات‌ها.}{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}
+\BriefSource{45}{\en{Mathlib4}؛ کتابخانهٔ ریاضی صوری.}{https://github.com/leanprover-community/mathlib4}
+\BriefSource{46}{\en{Naik et al.}؛ داوری اثبات ریاضی با پرامپت‌های تخصصی، ۲۰۲۶؛ \en{arXiv:2604.02450v1}، بخش‌های ۳ و ۴.}{https://arxiv.org/html/2604.02450v1}
+\BriefSource{47}{\en{Henry Cohn}؛ \en{Technical Debt of AI-Generated Mathematics}، ۱۵ سپتامبر ۲۰۲۶.}{https://terrytao.wordpress.com/2026/09/15/the-technical-debt-of-ai-generated-mathematics/}
+\BriefSource{48}{\en{Terence Tao}؛ \en{Mathematics in the Age of AI}، \en{arXiv:2608.16753}، ۲۰۲۶.}{https://arxiv.org/abs/2608.16753}
+\BriefSource{49}{بیانیهٔ لیدن دربارهٔ هوش مصنوعی و ریاضیات، ۲ ژوئن ۲۰۲۶؛ با حمایت \en{IMU}.}{https://leidendeclaration.ai/}
+\BriefSource{50}{\en{Petrov et al.}؛ \en{BrokenMath}، \en{ICML 2026 / PMLR 306}.}{https://proceedings.mlr.press/v306/petrov26a.html}
+\BriefSource{51}{\en{Jenne et al.}؛ \en{OpenConjecture}؛ \en{arXiv:2610.40382}، ۲۰۲۶.}{https://arxiv.org/abs/2610.40382}
+\BriefSource{52}{\en{OpenAI Math}؛ تاریخچهٔ اصلاح و پس‌گیری، ۷ اکتبر ۲۰۲۶.}{https://github.com/openai/math/blob/main/history.md}
+\BriefSource{53}{\en{Hexagon}؛ راهنمای کیفیت دست‌نوشته‌های پژوهشی.}{https://hexagonmath.org/guidelines}
+\BriefSource{54}{\en{Yijun Yuan}؛ \en{Math Paper Audit}، مجموعهٔ \en{Hexagon Skills}.}{https://github.com/mathlake/hexagon-skills/blob/main/collections/math-paper-audit/README.md}
+\BriefSource{55}{\en{London Mathematical Society}؛ سیاست هوش مصنوعی.}{https://www.lms.ac.uk/publications/policies/AI}
+\BriefSource{56}{\en{Annals of Mathematics}؛ دستورالعمل ارسال و افشای استفاده از هوش مصنوعی.}{https://annals.math.princeton.edu/submission-guidelines}
+\BriefSource{57}{لاکاتوش؛ \en{Proofs and Refutations}، ۱۹۷۶؛ پیوست ۱.}{https://doi.org/10.1017/CBO9781139171472.005}
+\BriefSource{58}{تورستون؛ \en{On Proof and Progress in Mathematics}، ۱۹۹۴.}{https://arxiv.org/abs/math/9404236}
+\BriefSource{59}{پولیا؛ پیشگفتار کتاب \en{How to Solve It}، ۱۹۴۵؛ \en{MacTutor}.}{https://mathshistory.st-andrews.ac.uk/Extras/Polya_How_to_solve_it/}
+\BriefSource{60}{\en{Tsoukalas et al.}؛ \en{Science}، ۸ اکتبر ۲۰۲۶؛ اصلاحیهٔ ۱۸ نوامبر؛ \en{doi:10.1126/science.aej2213}.}{https://doi.org/10.1126/science.aej2213}
+\BriefSource{61}{\en{Mao et al.}؛ \en{HumanLean}، ۲۰۲۶؛ در دست داوری، جدول ۲.}{https://files.sri.inf.ethz.ch/website/papers/yuhao2026humanlean.pdf}
+\BriefSource{62}{اکسلر؛ \en{Linear Algebra Done Right}، فصل ۵، بخش \en{5C}.}{https://linear.axler.net/LADR4e.pdf}
+\BriefSource{63}{لی؛ \en{Introduction to Smooth Manifolds}، فصل ۵، نتیجهٔ ۵٫۱۴.}{https://math.berkeley.edu/~jchaidez/materials/reu/lee_smooth_manifolds.pdf}
+\BriefSource{64}{\en{Zheng et al.}؛ \en{ProcessBench}، \en{ACL} 2025.}{https://aclanthology.org/2025.acl-long.50/}
+\BriefSource{65}{\en{Dekoninck et al.}؛ \en{MathArena}، ۲۰۲۶.}{https://arxiv.org/abs/2605.00674}
+\BriefSource{66}{\en{Schoenfeld}؛ \en{Learning to Think Mathematically}، ۱۹۹۲.}{https://faculty.tarleton.edu/brawner/wp-content/uploads/sites/11/2023/02/Schoenfeld_MathThinking.pdf}
+\BriefSource{67}{\en{Velleman}؛ \en{How To Prove It with Lean}.}{https://djvelleman.github.io/HTPIwL/}
+\BriefSource{68}{\en{forall x: Calgary}؛ فصل ۳۶، قواعد منطق مرتبهٔ اول.}{https://forallx.openlogicproject.org/html/Ch36.html}
+\BriefSource{69}{\en{Open Logic Project}؛ \en{Intermediate Logic}، فصل ۷، معناشناسی.}{https://builds.openlogicproject.org/courses/intermediate-logic/il-screen.pdf}
+\BriefSource{70}{\en{Andreotti, Lachnitt, Barbosa}؛ \en{Carcara}، \en{TACAS 2023}، بخش ۳.}{https://doi.org/10.1007/978-3-031-30823-9_19}
+\BriefSource{71}{\en{Taylor Dupuy}؛ مسیریابی اسکیل پژوهشی.}{https://github.com/tdupu/agent-skills-public}
+\BriefSource{72}{\en{The-Anh Vu-Le}؛ تفکیک صورت‌بندی و ممیزی.}{https://github.com/vltanh/formalize-math-paper}
+\BriefSource{73}{\en{VeryMath}؛ مرور طرح برهان.}{https://github.com/VeryMath/AI4Math-Auto-Research}
+\BriefSource{74}{\en{Khattab et al.}؛ \en{DSPy}.}{https://arxiv.org/abs/2310.03714}
+\BriefSource{75}{\en{Jeremy Avigad}؛ منطق و اثبات.}{https://www.cmu.edu/dietrich/philosophy/people/faculty/jeremy-avigad.html}
+\BriefSource{76}{\en{Leonardo de Moura}؛ معرفی \en{Lean}.}{https://lean-lang.org/theorem_proving_in_lean4/Introduction/}
+\BriefSource{77}{\en{Kevin Buzzard}؛ ریاضیات صوری.}{https://profiles.imperial.ac.uk/k.buzzard}
+\BriefSource{78}{\en{Terence Tao}؛ مشارکت هوش مصنوعی در مسائل اردوش.}{https://terrytao.wordpress.com/wp-content/uploads/2026/01/ai-contributions-to-erdos-problems.pdf}
+\BriefSource{79}{\en{Taylor Dupuy}؛ \en{How to Use AI in Mathematical Research}، ۳۱ اکتبر ۲۰۲۶؛ بخش‌های ۱ تا ۹، پیوست‌های الف تا د؛ راهنمای اصلی.}{https://tdupu.github.io/notes/Dupuy-AI-Guide-2026.pdf}
+\BriefSource{80}{\en{AGENTS.md}؛ قالب راهنمای پروژه.}{https://agents.md/}
+\BriefSource{81}{\en{Taylor Dupuy / mathcity}؛ گردش کار و گزارش تصمیم.}{https://github.com/tdupu/mathcity}
+\BriefSource{82}{بنیاد لینوکس؛ تأسیس \en{AAIF} با سه پروژهٔ بنیان‌گذار، ۹ دسامبر ۲۰۲۵.}{https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation}
+\BriefSource{83}{بنیاد لینوکس؛ چهار پروژهٔ تازه، از جمله \en{Agent Skills}، ۲۲ اکتبر ۲۰۲۶.}{https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox}
+\BriefSource{84}{\en{Petrov, Dekoninck, Vechev}؛ \en{BrokenMath}؛ \en{arXiv:2510.04721v2}، ۲۶ نوامبر ۲۰۲۶؛ \en{ICML 2026 Spotlight}.}{https://arxiv.org/abs/2510.04721v2}
+\BriefSource{85}{\en{Tristan Buckmaster}؛ بیانیهٔ عمومی دربارهٔ کار مشترک با \en{Levent Alpöge} و گفت‌وگوهای مربوط به گزارش اوپن‌ای‌آی؛ سپتامبر ۲۰۲۶.}{https://courant.nyu.edu/~tristanb/statement.pdf}
+\BriefSource{86}{\en{A Severe Misalignment of AI in Mathematics}؛ بیانیهٔ ۱۱ سپتامبر ۲۰۲۶؛ انتشار در وبلاگ ترنس تائو.}{https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/}
+\BriefSource{87}{\en{Taylor Dupuy}؛ \en{The Approach to the Riemann Hypothesis via Hilbert--Pólya Operators and Deninger Cohomology Theories}؛ \en{Hexagon 2612.00845v1}؛ بخش سوابق صوری‌سازی و گزارش توکن، دسامبر ۲۰۲۶.}{https://hexagonmath.org/2612.00845v1}
+\BriefSource{88}{\en{Counterexamples to Hironaka's Characteristic-p Resolution: A Report On Queries to Frontier Agents}؛ \en{Hexagon 2610.00621v1}؛ اکتبر ۲۰۲۶.}{https://hexagonmath.org/2610.00621v1}
+\BriefSource{89}{\en{Amélie Loher / Mathematics Paper Skills}؛ نگارش \en{LaTeX}، شکل و وب‌سایت مقاله.}{https://github.com/amelieloher/math-paper-skills}
+\BriefSource{90}{\en{oOo0oOo / lean-lsp-mcp}؛ رابط \en{Lean} از طریق \en{LSP}.}{https://github.com/oOo0oOo/lean-lsp-mcp}
+\BriefSource{91}{\en{AxiomMath / axle-mcp-server}؛ رابط \en{Axiom Lean Engine}.}{https://github.com/AxiomMath/axle-mcp-server}
+\BriefSource{92}{\en{seewoo5 / awesome-ai-for-math}؛ فهرست دسته‌بندی‌شدهٔ پژوهش‌ها.}{https://github.com/seewoo5/awesome-ai-for-math}
+\BriefSource{93}{\en{Bai et al.}؛ \en{Paper2Lean: Agentic Autoformalization of Mathematical Research Papers at Scale}، \en{arXiv:2611.26272v1}، ۱۹ نوامبر ۲۰۲۶؛ بخش‌های ۴ و ۵.}{https://arxiv.org/abs/2611.26272}
+\BriefSource{94}{\en{Raiyan et al.}؛ \en{Artificial Intelligence for Mathematical Reasoning: An Integrated Survey of Language Models, Neuro-symbolic Systems, and Verified Discovery}، \en{arXiv:2606.08728}، نسخهٔ ۵، ۱۶ دسامبر ۲۰۲۶.}{https://arxiv.org/abs/2606.08728}
+\BriefSource{95}{\en{Ju and Dong}؛ \en{AI for Mathematics: Progress, Challenges, and Prospects}، \en{arXiv:2601.13209}، نسخهٔ ۵، ۲ مه ۲۰۲۶.}{https://arxiv.org/abs/2601.13209}
+\BriefSource{96}{\en{Feng et al.}؛ \en{Towards Autonomous Mathematics Research}، \en{arXiv:2602.10177}، نسخهٔ ۳، ۶ مارس ۲۰۲۶؛ بخش ۶.}{https://arxiv.org/abs/2602.10177}
+\BriefSource{97}{\en{Yang et al.}؛ \en{Formal Reasoning Meets LLMs: Toward AI for Mathematics and Verification}، \en{CACM 69(3): 66--73}، ۲۰۲۶؛ \en{DOI:10.1145/3750038}.}{https://doi.org/10.1145/3750038}
+\BriefSource{98}{\en{Amélie Loher -- Lean \& AI}؛ صفحهٔ نویسنده و فهرست اسکیل‌ها؛ نشانی جدید.}{https://amelieloher.github.io/lean.html}
+\BriefSource{99}{\en{AI for Mathematics: 2025--2026 Digest}؛ فهرست راهنما در \en{Wolfram Cloud}؛ بر اساس متن نمایه‌شده.}{https://www.wolframcloud.com/obj/jayantap/AIMath2025-26}
+\end{thebibliography}
+\end{multicols}
+\endgroup
+\end{document}

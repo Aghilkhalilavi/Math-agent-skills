@@ -1,0 +1,10 @@
+XB Niloofar 7.201 (2008), Behnam / Irmug. Unmodified four TTF faces.
+Source: https://fontlibrary.org/font/xb-niloofar
+Archive: https://fontlibrary.org/api/catalogue/xb-niloofar/download
+Downloaded 2026-12-21. SIL Open Font License 1.1; see OFL.txt and OFL-FAQ.txt.
+The original fonts are not sold separately and are included solely as build resources.
+Font copyright: Copyright © Irmug, 2008. All rights reserved.
+SHA256 8a61773ac5d21780b50a36d2763f529ef5d7cbabfd3fb4635c133736523f3b18 XB Niloofar.ttf
+SHA256 edc0888141a85eb25daf6a674d58ad0e2d5595be820eb62e1c71b8fa8f068e6e XB NiloofarBd.ttf
+SHA256 b5b332e0202272812bf52564e212062fb479f403ee9d9a11831e9ca7d917c9d9 XB NiloofarBdIt.ttf
+SHA256 726dc3b3bb593fb0930772a2c87dc05e2362c881f681e54ca7d409e9d2ab8968 XB NiloofarIt.ttf

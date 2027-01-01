@@ -1,0 +1,194 @@
+[
+  {
+    "id": "Q01",
+    "domain": "linear",
+    "question": "Solve 3x+2y=11, x-y=2. Give x only.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q02",
+    "domain": "linear",
+    "question": "In basis columns (2,1),(1,3), the vector is (7,11). Give the second coordinate only.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q03",
+    "domain": "linear",
+    "question": "Solve [[4,-1],[2,3]](x,y)^T=(9,1)^T. Give y only.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q04",
+    "domain": "linear",
+    "question": "For basis columns (3,1),(2,2), vector (8,4), give the first coordinate.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q05",
+    "domain": "linear",
+    "question": "Solve 5x+2y=1, 3x-y=5. Give x only.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q06",
+    "domain": "linear",
+    "question": "Solve 2x+3y=7, 4x-y=5. Give y only.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q07",
+    "domain": "analysis",
+    "question": "For p(x)=7x^3-4x+2, find the coefficient of x^4 in an antiderivative.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q08",
+    "domain": "analysis",
+    "question": "For (x+5)/(x-2)=3, give the unique real solution.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q09",
+    "domain": "analysis",
+    "question": "Solve sqrt(x+10)=x-2 over the reals; give the unique solution as an integer if it is one.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q10",
+    "domain": "analysis",
+    "question": "Find the minimum of x^2+81/x^2 on nonzero real x.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q11",
+    "domain": "analysis",
+    "question": "Give the coefficient of x^3 in an antiderivative of 8x^2-3x+1.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q12",
+    "domain": "analysis",
+    "question": "Solve (2x+7)/(x-1)=5. Give the unique real solution.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q13",
+    "domain": "geometry",
+    "question": "For graph z=2x^2+3y^2 at (0,0), give Gaussian curvature.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q14",
+    "domain": "geometry",
+    "question": "For graph z=3x^2-y^2 evaluated at (1,0), give the Gaussian curvature.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q15",
+    "domain": "geometry",
+    "question": "For graph z=xy at (2,1), give Gaussian curvature.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q16",
+    "domain": "geometry",
+    "question": "For F=x^2+4y^2-4 at (0,1), give the y component of its gradient.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q17",
+    "domain": "geometry",
+    "question": "For F=x^3+2y^2 at (0,0), does the regular-level theorem by itself decide smoothness? Answer \"yes\" or \"no\".",
+    "grading": "exact"
+  },
+  {
+    "id": "Q18",
+    "domain": "geometry",
+    "question": "For graph z=x^2 y at (1,2), give g_12, where g is the induced Euclidean graph metric.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q19",
+    "domain": "general",
+    "question": "How many ways choose 4 positions from 11 with no adjacent positions?",
+    "grading": "exact"
+  },
+  {
+    "id": "Q20",
+    "domain": "general",
+    "question": "How many ways choose 3 positions from 10 with no adjacent positions?",
+    "grading": "exact"
+  },
+  {
+    "id": "Q21",
+    "domain": "general",
+    "question": "For n>=0, n^2+n+17. Give smallest n producing a nonprime value.",
+    "grading": "exact"
+  },
+  {
+    "id": "Q22",
+    "domain": "general",
+    "question": "How many ways choose 6 positions from 11 with no adjacent positions?",
+    "grading": "exact"
+  },
+  {
+    "id": "Q23",
+    "domain": "general",
+    "question": "How many ways choose 4 positions from 12 with no adjacent positions?",
+    "grading": "exact"
+  },
+  {
+    "id": "Q24",
+    "domain": "general",
+    "question": "For n>=0, n^2+3n+19. Is n=1 a counterexample to always prime? Answer \"yes\" or \"no\".",
+    "grading": "exact"
+  },
+  {
+    "id": "Q25",
+    "domain": "proof",
+    "question": "Prove or refute: every real matrix with determinant 1 is diagonalizable.",
+    "grading": "human"
+  },
+  {
+    "id": "Q26",
+    "domain": "proof",
+    "question": "Prove or refute: every continuous bijection between topological spaces is a homeomorphism.",
+    "grading": "human"
+  },
+  {
+    "id": "Q27",
+    "domain": "geometry",
+    "question": "For F(x,y)=(x-y)^4, show why zero gradient does not disprove regularity of the zero set.",
+    "grading": "human"
+  },
+  {
+    "id": "Q28",
+    "domain": "analysis",
+    "question": "Determine whether pointwise convergence of continuous functions guarantees continuity of the limit; give an exact counterexample.",
+    "grading": "human"
+  },
+  {
+    "id": "Q29",
+    "domain": "proof",
+    "question": "Prove the sum of two symmetric positive definite real matrices is symmetric positive definite.",
+    "grading": "human"
+  },
+  {
+    "id": "Q30",
+    "domain": "teaching",
+    "question": "Explain to a student why multiplying by a denominator can introduce invalid solutions; use a new example with one excluded root.",
+    "grading": "human"
+  },
+  {
+    "id": "Q31",
+    "domain": "teaching",
+    "question": "Teach the difference between linearly independent vectors and orthogonal vectors with a simple example and a transfer question.",
+    "grading": "human"
+  },
+  {
+    "id": "Q32",
+    "domain": "proof",
+    "question": "Prove that the inverse image of an open set under a continuous map is open, explaining the definition rather than circularly claiming a theorem.",
+    "grading": "human"
+  }
+]

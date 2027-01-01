@@ -1,0 +1,69 @@
+# Project-local ChkTeX configuration for a Persian/English LaTeX guide.
+# This file does not disable warning classes. It teaches ChkTeX about
+# standard LaTeX defaults and the project's literal-code environments/macros.
+QuoteStyle = Logical
+TabSize = 2
+CmdLine { }
+
+Silent
+{
+  \rm \em \bf \it \sl \sf \sc \tt \selectfont
+  \rmfamily \sffamily \ttfamily \mdseries \bfseries
+  \slshape \scshape \relax
+  \vskip \pagebreak \nopagebreak
+  \textrm \textem \textbf \textit \textsl \textsf \textsc \texttt
+  \clearpage \ddots \dotfill \flushbottom \fussy \indent \linebreak
+  \onecolumn \pagebreak \pushtabs \poptabs \scriptsize \sloppy
+  \twocolumn \vdots \today \kill \newline \thicklines \thinlines
+  \columnsep \space \item \tiny \footnotesize \small \normalsize
+  \normal \large \Large \LARGE \huge \Huge \printindex
+  \newpage \listoffigures \listoftables \tableofcontents
+  \maketitle \makeindex \hline \hrule \vrule \centering
+  \bigskip \medskip \smallskip \noindent \expandafter
+  \makeatletter \makeatother \columnseprule
+  \textwidth \textheight \hsize \vsize
+  \if \fi \else \csname \endcsname
+  \z@ \p@ \@warning \typeout
+  \dots \ldots \input \endinput \nextline \leavevmode \cdots
+  \appendix \listfiles \and \quad
+  \hskip \vfill \vfil \hfill \hfil \topmargin \oddsidemargin
+  \frenchspacing \nonfrenchspacing \begingroup \endgroup \par
+  \vrefwarning \upshape \headheight \headsep \hoffset \voffset
+  \cdot \qquad \left \right \qedhere \xspace
+  \addlinespace \cr \fill \frontmatter
+  \toprule \midrule \bottomrule \raggedbottom \raggedleft \raggedright \frenchspacing
+  \mainmatter \endfirsthead \endhead
+}
+
+HyphDash { 1 3 }
+NumDash { 1 2 }
+WordDash { 3 }
+
+WipeArg
+{
+  \label:{} \ref:{} \eqref:{} \vref:{} \pageref:{} \index:{}
+  \cite:[][]{} \nocite:{} \input:{} \include:{} \includeonly:{}
+  \cmd:{} \cmdsmall:{} \file:{} \pkg:{} \Engine:{}
+  \texorpdfstring:{}{}
+}
+
+MathEnvir
+{
+  displaymath math eqnarray array equation
+  align alignat gather flalign multline
+}
+MathCmd { \ensuremath }
+TextCmd
+{
+  \text \intertext \shortintertext \mbox
+  \lr \cmd \cmdsmall \file \pkg \Engine
+}
+VerbEnvir
+{
+  verbatim comment listing verbatimtab rawhtml errexam picture texdraw
+  filecontents pgfpicture tikzpicture minted lstlisting IPA
+}
+Abbrev
+{
+  Dr. Prof. Fig. Eq. Sec. Ch. No. vs. e.g. i.e. etc.
+}

@@ -1,0 +1,105 @@
+% !TeX program = xelatex
+
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=13mm]{geometry}
+\usepackage{fontspec,xcolor,tikz}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{hyperref}
+\usepackage[mathdigits=default]{xepersian}
+\input{../assets/persian-font-profile.tex}
+\definecolor{Navy}{HTML}{18324B}
+\definecolor{Blue}{HTML}{2C6E9B}
+\definecolor{Teal}{HTML}{247A78}
+\definecolor{Gold}{HTML}{A87528}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Blue,
+pdftitle={نمونه هندسه ریمانی و گروه لی},pdfauthor={عقیل خلیلاوی}}
+\setlength{\parskip}{0.14em}
+\setlength{\parindent}{0.5em}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\begin{document}
+\begin{center}
+{\large\bfseries نمونه تایپ ریاضی با LaTeX}\\[0.4em]
+{\large انتگرال طول کمان، ماتریس دوران و گروه لی}
+\end{center}
+
+\section{دایره واحد و طول کمان}
+دایره واحد را با متریک القایی از صفحه اقلیدسی در نظر می‌گیریم:
+\[
+S^1=\{(x,y)\in\mathbb{R}^2:x^2+y^2=1\}.
+\]
+پارامتری‌سازی ربع اول دایره به صورت زیر است:
+\[
+\gamma(t)=(\cos t,\sin t),\qquad 0\leq t\leq\frac{\pi}{2}.
+\]
+متریک القایی روی این پارامتری‌سازی و بردار سرعت عبارت‌اند از:
+\[
+\gamma^*(dx^2+dy^2)=\bigl(\sin^2t+\cos^2t\bigr)\,dt^2=dt^2.
+\]
+
+بردار سرعت و اندازه آن برابرند با:
+\[
+\gamma'(t)=(-\sin t,\cos t),\qquad
+\|\gamma'(t)\|=\sqrt{\sin^2t+\cos^2t}=1.
+\]
+بنابراین طول کمان:
+\[
+L(\gamma)=\int_0^{\pi/2}\|\gamma'(t)\|\,dt
+=\int_0^{\pi/2}1\,dt=\frac{\pi}{2}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5,>=stealth]
+  \draw[->,gray!80] (-0.18,0)--(1.35,0) node[below right] {$x$};
+  \draw[->,gray!80] (0,-0.18)--(0,1.35) node[above left] {$y$};
+  \draw[densely dashed,gray] (0,0)--(1,0);
+  \draw[densely dashed,gray] (0,0)--(0,1);
+  \draw[very thick,Blue] (1,0) arc[start angle=0,end angle=90,radius=1];
+  \fill[Navy] (0,0) circle (0.025) node[below left] {$O$};
+  \fill[Teal] (1,0) circle (0.028) node[below right] {$A=(1,0)$};
+  \fill[Teal] (0,1) circle (0.028) node[above left] {$B=(0,1)$};
+  \node[Blue] at (0.78,0.78) {$S^1$};
+  \node[Gold] at (0.72,0.28) {$\gamma(t)$};
+\end{tikzpicture}
+\end{center}
+
+\section{گروه لی ماتریسی}
+ماتریس دوران صفحه:
+\[
+R(\theta)=
+\begin{pmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{pmatrix}.
+\]
+گروه دوران‌ها:
+\[
+SO(2)=\{A\in M_2(\mathbb{R}):A^\mathsf{T}A=I,\ \det A=1\}.
+\]
+ضرب گروهی با جمع زاویه‌ها سازگار است:
+\[
+R(\alpha)R(\beta)=R(\alpha+\beta).
+\]
+جبر لی متناظر، فضای مماس گروه در همانی و شامل ماتریس‌های پادمتقارن است:
+\[
+\mathfrak{so}(2)=T_I SO(2)
+=\{X\in M_2(\mathbb{R}):X^\mathsf{T}+X=0\}
+=\{aJ:a\in\mathbb{R}\},
+\quad
+J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+همچنین $R'(0)=J$؛ بنابراین $J$ مولد فضای مماس در همانی است. از آنجا که $J^2=-I$ داریم:
+\[
+\exp(\theta J)=I\cos\theta+J\sin\theta=R(\theta).
+\]
+نگاشت زیر نیز دایره واحد را با گروه $SO(2)$ شناسایی می‌کند:
+\[
+\Phi:S^1\to SO(2),\qquad
+\Phi(x,y)=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
+\]
+
+
+\par\footnotesize\noindent\textit{منبع:} مثال آموزشی مستقل بر پایه مباحث Lee (2018) و Hall (2015) است؛ نقل مستقیم از کتاب‌ها نیست.
+\end{document}

@@ -1,0 +1,32 @@
+{
+  "scope": "Integration and offline deterministic regression only",
+  "current": {
+    "agent": {
+      "passed": 139,
+      "total": 139
+    },
+    "logician": {
+      "proof": 38,
+      "finite_model": 18,
+      "task_lock": 2,
+      "blueprint": 13
+    },
+    "project_aware": {
+      "passed": 90,
+      "skipped": 6,
+      "total": 96
+    }
+  },
+  "extra_finite_cross_checks": {
+    "counting": "91/91",
+    "radical": "125/125"
+  },
+  "proof_rules": 18,
+  "live_api_calls": 0,
+  "live_model_accuracy": null,
+  "live_model_tokens": null,
+  "live_model_cost": null,
+  "lean_general": "NOT_RUN",
+  "review_independence": "SEQUENTIAL_SELF_REVIEW",
+  "note": "Tests are development fixtures, not a held-out model benchmark. Correct task and premise correspondence require further mathematical review."
+}

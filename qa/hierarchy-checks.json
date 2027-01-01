@@ -1,0 +1,120 @@
+{
+  "test_scope": "offline fixtures; not live LLM evaluation",
+  "authority_order": [
+    "caller",
+    "project planning skill",
+    "runtime router",
+    "leaf skill/tool",
+    "scoped checker",
+    "release gate",
+    "report"
+  ],
+  "geometry_frozen_controls": [
+    {
+      "condition": "agent",
+      "point": [
+        1,
+        -1
+      ],
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "OPERATOR_TYPED_JOB_MATCH",
+        "status": "TYPED_OUTPUT_MATCH",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified.",
+        "tool_call_id": "1:c"
+      },
+      "tool_result_status": "VERIFIED"
+    },
+    {
+      "condition": "agent",
+      "point": [
+        0,
+        0
+      ],
+      "status": "STOPPED",
+      "evidence": {
+        "task_binding": "NO_MATCH",
+        "status": "MISSING_OR_AMBIGUOUS_CERTIFICATE",
+        "disposition": "BLOCKED",
+        "certified_tool_count": 0,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+      },
+      "tool_result_status": "ERROR"
+    },
+    {
+      "condition": "agent_skill",
+      "point": [
+        1,
+        -1
+      ],
+      "status": "ANSWER_UNVERIFIED",
+      "evidence": {
+        "task_binding": "OPERATOR_TYPED_JOB_MATCH",
+        "status": "TYPED_OUTPUT_MATCH",
+        "disposition": "REVIEW_REQUIRED",
+        "certified_tool_count": 1,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified.",
+        "tool_call_id": "1:c"
+      },
+      "tool_result_status": "VERIFIED"
+    },
+    {
+      "condition": "agent_skill",
+      "point": [
+        0,
+        0
+      ],
+      "status": "STOPPED",
+      "evidence": {
+        "task_binding": "NO_MATCH",
+        "status": "MISSING_OR_AMBIGUOUS_CERTIFICATE",
+        "disposition": "BLOCKED",
+        "certified_tool_count": 0,
+        "scope": "Matching typed tool output only; question correspondence and free-form reasoning are unverified."
+      },
+      "tool_result_status": "ERROR"
+    }
+  ],
+  "logic_routing": [
+    {
+      "question": "داور منطق ریاضی",
+      "domain": "proof",
+      "supplements": [
+        "proof-audit"
+      ]
+    },
+    {
+      "question": "منطق مرتبه اول و سورها",
+      "domain": "proof",
+      "supplements": [
+        "proof-audit"
+      ]
+    },
+    {
+      "question": "first-order logic",
+      "domain": "proof",
+      "supplements": [
+        "proof-audit"
+      ]
+    },
+    {
+      "question": "∀x ∃y R(x,y)",
+      "domain": "proof",
+      "supplements": [
+        "proof-audit"
+      ]
+    }
+  ],
+  "tests": {
+    "agent": 123,
+    "logician": 58,
+    "project_aware_passed": 90,
+    "project_aware_skipped": 6
+  },
+  "material_release_gate": "test_known_material_gaps_stop: 2, 3 and 4 calls, blocked",
+  "strict_incomplete_gate": "test_strict_review_unknown_stops: malformed and uncertain critique, blocked",
+  "task_digest_gate": "test_digest_mismatch_even_with_fresh_certificate: substituted valid task rejected",
+  "live_metrics": null
+}

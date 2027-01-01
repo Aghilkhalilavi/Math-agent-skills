@@ -1,0 +1,219 @@
+{
+  "L1": {
+    "task_sha256": "48950b7e2ac62c2d056b643ce54be54217947b21c5a3cc4360dc418c29988ce9",
+    "proof": {
+      "rule": "imp_e",
+      "formula": [
+        "pred",
+        "Q",
+        [
+          "const",
+          "a"
+        ]
+      ],
+      "children": [
+        {
+          "rule": "forall_e",
+          "formula": [
+            "imp",
+            [
+              "pred",
+              "P",
+              [
+                "const",
+                "a"
+              ]
+            ],
+            [
+              "pred",
+              "Q",
+              [
+                "const",
+                "a"
+              ]
+            ]
+          ],
+          "children": [
+            {
+              "rule": "premise",
+              "formula": [
+                "forall",
+                "x",
+                [
+                  "imp",
+                  [
+                    "pred",
+                    "P",
+                    [
+                      "var",
+                      "x"
+                    ]
+                  ],
+                  [
+                    "pred",
+                    "Q",
+                    [
+                      "var",
+                      "x"
+                    ]
+                  ]
+                ]
+              ],
+              "children": []
+            }
+          ],
+          "term": [
+            "const",
+            "a"
+          ]
+        },
+        {
+          "rule": "premise",
+          "formula": [
+            "pred",
+            "P",
+            [
+              "const",
+              "a"
+            ]
+          ],
+          "children": []
+        }
+      ]
+    }
+  },
+  "L2": {
+    "task_sha256": "0b9d605605f68f1f4b1e62afeb13bf4839b493b6bb33417d063ce04194203a87",
+    "proof": {
+      "rule": "imp_e",
+      "formula": [
+        "pred",
+        "R",
+        [
+          "const",
+          "a"
+        ]
+      ],
+      "children": [
+        {
+          "rule": "forall_e",
+          "formula": [
+            "imp",
+            [
+              "pred",
+              "Q",
+              [
+                "const",
+                "a"
+              ]
+            ],
+            [
+              "pred",
+              "R",
+              [
+                "const",
+                "a"
+              ]
+            ]
+          ],
+          "children": [
+            {
+              "rule": "premise",
+              "formula": [
+                "forall",
+                "x",
+                [
+                  "imp",
+                  [
+                    "pred",
+                    "Q",
+                    [
+                      "var",
+                      "x"
+                    ]
+                  ],
+                  [
+                    "pred",
+                    "R",
+                    [
+                      "var",
+                      "x"
+                    ]
+                  ]
+                ]
+              ],
+              "children": []
+            }
+          ],
+          "term": [
+            "const",
+            "a"
+          ]
+        },
+        {
+          "rule": "premise",
+          "formula": [
+            "pred",
+            "Q",
+            [
+              "const",
+              "a"
+            ]
+          ],
+          "children": []
+        }
+      ]
+    }
+  },
+  "L3": {
+    "task_sha256": "acac28f7bb738803e2a62ecc7cf17099f6c40ac7a83c1345aac664f60a208167",
+    "proof": {
+      "rule": "and_i",
+      "formula": [
+        "and",
+        [
+          "pred",
+          "Q",
+          [
+            "const",
+            "a"
+          ]
+        ],
+        [
+          "pred",
+          "R",
+          [
+            "const",
+            "a"
+          ]
+        ]
+      ],
+      "children": [
+        {
+          "rule": "premise",
+          "formula": [
+            "pred",
+            "Q",
+            [
+              "const",
+              "a"
+            ]
+          ],
+          "children": []
+        },
+        {
+          "rule": "premise",
+          "formula": [
+            "pred",
+            "R",
+            [
+              "const",
+              "a"
+            ]
+          ],
+          "children": []
+        }
+      ]
+    }
+  }
+}

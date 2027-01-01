@@ -1,0 +1,194 @@
+[
+  {
+    "id": "Q01",
+    "grading": "exact",
+    "expected": "3",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q02",
+    "grading": "exact",
+    "expected": "3",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q03",
+    "grading": "exact",
+    "expected": "-1",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q04",
+    "grading": "exact",
+    "expected": "2",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q05",
+    "grading": "exact",
+    "expected": "1",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q06",
+    "grading": "exact",
+    "expected": "9/7",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q07",
+    "grading": "exact",
+    "expected": "7/4",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q08",
+    "grading": "exact",
+    "expected": "11/2",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q09",
+    "grading": "exact",
+    "expected": "6",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q10",
+    "grading": "exact",
+    "expected": "18",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q11",
+    "grading": "exact",
+    "expected": "8/3",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q12",
+    "grading": "exact",
+    "expected": "4",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q13",
+    "grading": "exact",
+    "expected": "24",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q14",
+    "grading": "exact",
+    "expected": "-12/1369",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q15",
+    "grading": "exact",
+    "expected": "-1/36",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q16",
+    "grading": "exact",
+    "expected": "8",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q17",
+    "grading": "exact",
+    "expected": "no",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q18",
+    "grading": "exact",
+    "expected": "4",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q19",
+    "grading": "exact",
+    "expected": "70",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q20",
+    "grading": "exact",
+    "expected": "56",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q21",
+    "grading": "exact",
+    "expected": "16",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q22",
+    "grading": "exact",
+    "expected": "1",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q23",
+    "grading": "exact",
+    "expected": "126",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q24",
+    "grading": "exact",
+    "expected": "no",
+    "criteria": "Exact rational or stated categorical token; no proof quality inferred."
+  },
+  {
+    "id": "Q25",
+    "grading": "human",
+    "expected": null,
+    "criteria": "Identify quantifier; give determinant-one non-diagonalizable matrix; demonstrate eigenspace or minimal polynomial. 0–3 rubric."
+  },
+  {
+    "id": "Q26",
+    "grading": "human",
+    "expected": null,
+    "criteria": "Counterexample with correct topology or domain/codomain; verify bijection and continuity but inverse not continuous. 0–3 rubric."
+  },
+  {
+    "id": "Q27",
+    "grading": "human",
+    "expected": null,
+    "criteria": "Compute zero set and gradient; show smooth embedded line by chart; distinguish defining-function regularity. 0–3 rubric."
+  },
+  {
+    "id": "Q28",
+    "grading": "human",
+    "expected": null,
+    "criteria": "Example continuous each term, pointwise convergence, discontinuous limit; explain no uniform convergence assumption. 0–3 rubric."
+  },
+  {
+    "id": "Q29",
+    "grading": "human",
+    "expected": null,
+    "criteria": "Check equal dimensions and symmetry; for arbitrary nonzero vector show quadratic form positive. 0–3 rubric."
+  },
+  {
+    "id": "Q30",
+    "grading": "human",
+    "expected": null,
+    "criteria": "Domain stated; original vs transformed equation and excluded root; verified new example and short clear explanation. 0–3 rubric."
+  },
+  {
+    "id": "Q31",
+    "grading": "human",
+    "expected": null,
+    "criteria": "Correct definitions and example independent not orthogonal; avoid converse mistake; transfer question distinct. 0–3 rubric."
+  },
+  {
+    "id": "Q32",
+    "grading": "human",
+    "expected": null,
+    "criteria": "State continuity definition or equivalent neighborhood definition; exact preimage argument; no unjustified global conditions. 0–3 rubric."
+  }
+]

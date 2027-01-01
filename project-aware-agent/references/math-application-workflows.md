@@ -1,0 +1,37 @@
+# Mathematical application workflows — choose by goal, verify by outcome
+
+Load only for substantive mathematical projects spanning teaching, assessment, discovery, computation, research writing, replication, visuals or reusable workflows. This adapter complements the project ledger and execution contract; it does not create an alternate authority. Distinguish an agent, an Agent Skills package, a solver, a rubric, a framework and a trained policy.
+
+| User objective | Agent decision | Reusable procedure | Acceptance observation |
+|---|---|---|---|
+| Learn a concept | Select level and next prerequisite | Prerequisite graph; hint-first if requested | Independently solved fresh exercise; if unmeasured, label learning unknown |
+| Design a course/test | Select topics, dependencies, task mix | Typed prerequisite DAG, answer key and distractor audit, held-out rubric | Verify every question/option, domain and edge; separate pedagogical order from theorem dependence |
+| Grade a proof | Locate first unsupported step; request clarification | Grade against explicit rubric and justified steps; preserve alternate correct proofs | Report correctness and rubric score separately; human adjudication for consequential or ambiguous scores |
+| Discover or model | Choose claim, objective, domain and search strategy | Exact witness/certificate, bounded counterexample search, numerical stability checks | Verify witness or bounds independently; negative finite search does not prove a universal claim |
+| Compute | Select exact, numerical, SMT, simulation or formal method | Typed inputs, validated domain, bounds, precision, solver/version and diagnostics | Recompute or cross-check; report status, assumptions, residual/error and scope |
+| Survey/write | Select source coverage and compare conflicting claims | Citation matrix: claim, exact primary locator, version, assumptions and access | Every factual claim supported; no invented bibliography, theorem attribution or novelty |
+| Reproduce research | Select data, procedure and environment; diagnose failure | Pin input hashes, versions, seeds/budget, commands; freeze metrics; rerun in a separate candidate | Recompute metrics from actual outputs; record method fidelity and numeric agreement separately |
+| Design mathematical visuals or LaTeX | Select representation, then build | Verify actual constraints, data and labels before rendering; compile twice and inspect all pages | Semantic and visual checks pass independently; use end-only bibliography when requested |
+| Reuse experience | Decide whether past method applies to new claim | Record compact, source-linked tested procedure, failure signature and applicability | Fresh held-out evaluation before activating revised skill; do not promote unsupported claims |
+
+Load math-research-assurance.md for proof, formalization, numerical certification and math-agent eval; math-teaching-assurance.md for teaching; evidence-and-content.md and research-protocol.md for sources; latex-specialist.md and build-protocol.md for documents. For graphics, verify mathematical constraints before pixels. For open problems use the bounded research attempt audit and stop conditions in math-research-assurance.md.
+
+## Evidence, evaluation and reusable experience
+
+- Choose a measurable acceptance gate before the task. Correct solution, learning without assistance, proof score, verified formal target, cost, and reproducibility are different outcomes. A compiled proof is not an audit of its statement; inspect actual target, hypotheses, placeholders and transitive axiom dependencies. For a graded proof, estimate disagreement with expert scores, not confidence from token likelihood.
+- Compare identical model/harness/tool access/budget except the tested skill, on fresh cases and repeated runs. Report numerator, denominator, failures/abstentions, token/time, input/output/cached pricing if known, and cost per correct answer when the denominator is positive. Do not claim universal token savings or treat local unit tests as an agent benchmark. Test relevant and irrelevant trigger prompts independently of output quality. Do not load entire skill libraries.
+- Record lessons in the authorized project ledger as scoped facts: claim/problem family, preconditions, tested method, counterexample or failure signature, evidence locator, version and next fresh regression. Distill concise lessons, not raw private transcripts. Do not automatically rewrite/install a skill, persist global personal memory or treat unverified model output as reusable evidence. Use the user's explicit authorization to update; review and test new procedures.
+- For replication never fill missing values by invention or silently use target results. Distinguish an unavailable environment, a faithful but unsuccessful run, a matching result from a different method, and an independently reproduced result. For consequential assessment consult human reviewers. Never claim access to all papers or whole books when only an abstract/section was reviewed.
+
+## External evidence and design examples (reviewed 2026-12-29)
+
+Use as scoped examples, not mandatory dependencies or independently reproduced benchmarks.
+- [Tutor CoPilot](https://nssa.stanford.edu/studies/tutor-copilot-human-ai-approach-scaling-real-time-expertise), findings: +4 percentage points topic mastery with AI-supported human tutors. [Bastani et al.](https://doi.org/10.1073/pnas.2422633122): unguarded GPT access hurt subsequent unassisted performance; distinguish assisted accuracy and learning.
+- [ProofGrader](https://proofgrader.github.io/), performance: mean absolute error 0.926 against expert grades on 0–7 scale. Rubrics help assessment, not formal validity.
+- [Lean validation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/): inspect axiom dependencies, not merely successful elaboration.
+- [OpenScholar](https://doi.org/10.1038/s41586-025-10072-4), article and [UW study report](https://www.washington.edu/news/2026/02/04/in-a-study-ai-model-openscholar-synthesizes-scientific-research-and-cites-sources-as-accurately-as-human-experts/): retrieval and citation synthesis, no universal completeness guarantee.
+- [AlphaEvolve](https://arxiv.org/html/2506.13131), table 3: rank 48 tensor decomposition for 4×4 complex matrix multiplication, not isolated skill effect or runtime speed claim.
+- [ReproBoundary](https://arxiv.org/html/2612.03381), results: 101/423 trial execution successes for AI-paper reproduction; no inference to general math tasks.
+- [SkillsBench v4](https://arxiv.org/html/2602.12670v4), tables 2, 3, 15: paired curated-skills study, variable token cost; [Agent Skills eval](https://agentskills.io/skill-creation/evaluating-skills) and [trigger eval](https://agentskills.io/skill-creation/optimizing-descriptions).
+- [SkillRL](https://github.com/aiming-lab/SkillRL), key features: learning abstractions from successes and failures; evaluated outside mathematics and changes trained policy. Do not call it evidence that adding SKILL.md learns automatically.
+- [PositiveLoss/math-skills](https://github.com/PositiveLoss/math-skills), README: library of narrow workflows and helpers; [Panpanc](https://github.com/panpanc/math-skills), dependency graphs/course design; [Math Coach](https://github.com/sugarforever/math-coach), teaching. Repo descriptions are design documentation, not measured efficacy. Do not run external code by default.

@@ -1,0 +1,27 @@
+digraph Workflow {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.45", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#F4F7FA", color="#456477", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.08"];
+  edge [color="#54788C", arrowsize=0.7];
+  U [label="User request + immutable sources", fillcolor="#EAF1F8"];
+  S1 [label="Stage 1\nSupervisor / Researcher", fillcolor="#E5F2F1"];
+  B [label="Baseline\nGit / SHA-256"];
+  L [label="Local corpus adapter\nUploads / Project / Library"];
+  Q [label="Research brief + multilingual queries"];
+  X [label="External adapters\nBooks / articles / publishers / official sites / lecture notes"];
+  N [label="Normalize + deduplicate\nVerify metadata / access state"];
+  E [label="Evidence store\nSearch log / source register / claim map"];
+  J [label="Risk class + approved Job Ticket"];
+  W [label="Stage 2\nBuilder in isolated workspace", fillcolor="#F8F1E4"];
+  P [label="Minimal patch + diff"];
+  C [label="Clean build + regression + PDF QA"];
+  S3 [label="Stage 3\nRead-only Reviewer", fillcolor="#EAF1F8"];
+  I [label="Reviewer independence\nExternal reviewer / Separate agent / Sequential self-review"];
+  G [shape=diamond, label="Critical gates pass?", fillcolor="#FFF7E8"];
+  A [label="Human approval + checkpoint", fillcolor="#E5F2E8"];
+  D [label="Deliver source + PDF + evidence", fillcolor="#E5F2E8"];
+  R [label="Repair ticket + rollback candidate", fillcolor="#FBECEC"];
+  U -> S1 -> B -> L -> Q -> X -> N -> E -> J -> W -> P -> C -> S3 -> I -> G;
+  G -> A [label="Yes"]; A -> D;
+  G -> D [label="Warnings only"];
+  G -> R [label="No"]; R -> W;
+}
