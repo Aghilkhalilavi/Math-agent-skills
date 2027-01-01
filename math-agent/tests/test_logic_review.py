@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -33,6 +34,30 @@ class LogicIntegration(unittest.TestCase):
         code,r=self.run_logic('--task',LOGIC/'missing.json')
         self.assertEqual(code,1)
         self.assertEqual(r['status'],'INVALID_INPUT')
+
+    def test_missing_required_argument_is_invalid_input(self):
+        for args, missing in (
+            ((), '--task'),
+            (('blueprint', 'check', '--blueprint', LOGIC/'blueprint-example.json',
+              '--certificates', LOGIC/'blueprint-certificates.json'), '--expected-blueprint-sha256'),
+        ):
+            with self.subTest(missing=missing):
+                code, result = self.run_logic(*args)
+                self.assertEqual(code, 1)
+                self.assertEqual(result['status'], 'INVALID_INPUT')
+                self.assertIn(missing, result['finding'])
+
+    def test_persian_path_error_survives_ascii_stdout(self):
+        task = LOGIC / 'پرونده-ناموجود.json'
+        proc = subprocess.run(
+            [sys.executable, '-B', str(ROOT/'agent_runtime.py'), 'logic', '--task', str(task)],
+            env={**os.environ, 'PYTHONIOENCODING': 'ascii'},
+            capture_output=True, encoding='ascii', timeout=20,
+        )
+        self.assertEqual(proc.returncode, 1)
+        result = json.loads(proc.stdout)
+        self.assertEqual(result['status'], 'INVALID_INPUT')
+        self.assertIn(task.name, result['finding'])
 
     def test_blueprint_operator_path(self):
         code,plan=self.run_logic('blueprint','plan','--blueprint',LOGIC/'blueprint-example.json')

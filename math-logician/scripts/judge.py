@@ -25,6 +25,14 @@ class Rejected(ValueError):
     """Invalid or unsupported certificate."""
 
 
+class JsonArgumentParser(argparse.ArgumentParser):
+    """Report invalid requests in the same JSON format as invalid task data."""
+
+    def error(self, message):
+        print(json.dumps({"status": "INVALID_INPUT", "finding": message[:500]}))
+        self.exit(1)
+
+
 def require(condition, message):
     if not condition:
         raise Rejected(message)
@@ -354,7 +362,7 @@ def assess(task, certificate=None, *, countermodel=None, search_domain=None, exp
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = JsonArgumentParser(description=__doc__)
     parser.add_argument("--task", required=True, help="trusted encoded task JSON")
     parser.add_argument("--certificate", help="untrusted candidate certificate JSON")
     group = parser.add_mutually_exclusive_group()

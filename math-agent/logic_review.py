@@ -6,6 +6,7 @@ the checker scope. No model is called, no arbitrary code is executed.
 """
 from pathlib import Path
 import json
+import os
 import subprocess
 import sys
 
@@ -23,8 +24,9 @@ def main(argv=None):
     try:
         # Fixed, local project code only. Arguments are parsed by the checker;
         # use no shell, no model-generated commands, and a bounded timeout.
-        proc = subprocess.run([sys.executable, "-B", str(checker), *args],
-                              capture_output=True, timeout=15, text=True, check=False)
+        proc = subprocess.run([sys.executable, "-B", "-X", "utf8", str(checker), *args],
+                              capture_output=True, timeout=15, encoding="utf-8", check=False,
+                              env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         if proc.returncode not in (0,1,2,3) or len(proc.stdout)>262144:
             raise ValueError("unexpected checker output")
         if "--help" in args or "-h" in args:
@@ -33,7 +35,7 @@ def main(argv=None):
         data=json.loads(proc.stdout)
         if not isinstance(data,dict):
             raise ValueError("invalid checker response")
-        print(json.dumps(data,ensure_ascii=False,indent=2))
+        print(json.dumps(data, indent=2))
         return proc.returncode
     except (OSError,ValueError,subprocess.TimeoutExpired):
         print(json.dumps({"status":"NOT_AVAILABLE","finding":"Checker failed or timed out; no logical verdict."}))

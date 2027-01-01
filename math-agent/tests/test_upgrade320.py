@@ -81,6 +81,12 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(len(experience_failures(f,'basis')),0)
 
 class ProcedureTests(unittest.TestCase):
+    def test_persian_vowels_preserve_proof_routing(self):
+        plain = select('ترمیم برهان ناقص و رد قضیه با مثال نقض')
+        marked = select('ترمیمِ برهانِ ناقص و ردِ قضیه با مثالِ نقض')
+        self.assertEqual(marked, plain)
+        self.assertEqual(marked.supplements, ('proof-audit', 'counterexample', 'proof-repair'))
+
     def test_scope_and_normalization(self):
         s=select('اصلاح اثبات ناقص و مثال نقض در منیفلد')
         self.assertEqual(s.supplements,('proof-audit','counterexample','proof-repair'))

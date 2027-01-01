@@ -25,13 +25,16 @@ ORDER=('book','exam','geometry','linear','analysis','proof','teaching')
 ROLE_FILES={'parse':'math-parse','solve':'math-solve','verify':'math-verify','research':'math-research','source':'math-source','report':'math-report','exam':'solve-konkur-questions','book':'math-book-audit'}
 SUPPLEMENT_FILES={'proof-audit':'math-proof-audit','counterexample':'math-counterexample','proof-repair':'math-proof-repair'}
 AUDIT_TERMS=('audit proof','review proof','check proof','proof verification','verify proof','invalid proof','proof error','بررسی اثبات','ممیزی اثبات','بازبینی اثبات','صحت اثبات','خطای اثبات','اثبات اشتباه')
-REPAIR_TERMS=('repair proof','fix proof','incomplete proof','proof gap','ترمیم اثبات','اصلاح اثبات','اثبات ناقص','شکاف اثبات')
+REPAIR_TERMS=('repair proof','fix proof','incomplete proof','proof gap','ترمیم اثبات','اصلاح اثبات','اثبات ناقص','شکاف اثبات','ترمیم برهان','اصلاح برهان','برهان ناقص','شکاف برهان')
+ARABIC_VOWEL_MARKS=re.compile(r'[\u064b-\u0652\u0670]')
 REFUTE_TERMS=('counterexample','counterexamples','refute','disprove','false theorem','مثال نقض','رد گزاره','رد قضیه','نقض قضیه')
 MAX_CONTEXT=12000
 MAX_DOMAINS=3
 def normalize(s):
     if not isinstance(s,str):raise ValueError('prompt must be text')
-    return ' '.join(unicodedata.normalize('NFKC',s).casefold().translate(str.maketrans({'ي':'ی','ك':'ک','\u200c':' ','\u200d':' ','\u0640':' ','-':' ','–':' '})).split())
+    normalized=unicodedata.normalize('NFKC',s).casefold()
+    normalized=ARABIC_VOWEL_MARKS.sub('',normalized)
+    return ' '.join(normalized.translate(str.maketrans({'ي':'ی','ك':'ک','\u200c':' ','\u200d':' ','\u0640':' ','-':' ','–':' '})).split())
 def matches(p,term):
     t=normalize(term)
     suffix=r'(?:ها(?:ی|یم|یت|یش)?|های|شان|مان|تان|ش|ی)?' if re.search(r'[؀-ۿ]',t) else ''

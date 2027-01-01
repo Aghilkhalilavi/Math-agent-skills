@@ -1,21 +1,52 @@
-# Math Agent & Project-Aware-Agent
+# Math Agent Skill Council — بستهٔ Noto
 **تهیه‌کننده: عقیل خلیلاوی**
 
-بستهٔ یکپارچهٔ کد، اسکیل، PDF و TEX؛ نسخه‌های قبلی در فضای پروژه برای بازگشت حفظ شده‌اند.
+پروژه‌ای برای حل مسئله‌های ریاضی با ورودی ساختاریافته، انتخاب اسکیل و بررسی مستقل گواه. برای شروع از حل آفلاین یا داور منطق استفاده کنید. اجرای مدل زنده به تنظیم جداگانه و مجوز هزینه نیاز دارد.
 
-- math-agent/: چهار رابط مدل، ابزارهای تایپ‌شده، مسیریابی ترکیبی، کنترل گواه، نقد برهان، معیار آزمون و مثال هندسهٔ سخت.
-- project-aware-agent/: اسکیل شخصی و رویه‌های پژوهش، آموزش، کنکور و LaTeX.
-- document/: نسخهٔ ۲۷ صفحه‌ای Noto (PDF و TEX)، قلم‌های Noto و مجوز؛ تصویر جلدِ تاریخی نیز محفوظ است. قلم‌های XB Niloofar فقط در قالب آموزشی نگه‌داری می‌شوند.
-- qa/: نتایج واقعی آزمون‌های محلی و محدودیت‌ها.
-- SHA256SUMS: یکپارچگی محتوا.
+## شروع سریع
 
-از پوشهٔ math-agent:
+با Python 3.10 یا جدیدتر، از ریشهٔ مخزن محیط مجزا بسازید و وابستگی‌ها را نصب کنید:
+
 ```bash
-python math_agent.py examples/13-graph-curvature.json
-python examples/hard_geometry_comparison.py
-python -m unittest discover -s tests -v
-python benchmark.py --plan
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r math-agent/requirements.txt -r project-aware-agent/requirements-core.txt
 ```
+
+در PowerShell برای فعال‌سازی محیط، `.\.venv\Scripts\Activate.ps1` را اجرا کنید. پس از نصب، این نمونه‌ها آفلاین اجرا می‌شوند:
+
+```bash
+python -X utf8 math-agent/math_agent.py math-agent/examples/13-graph-curvature.json
+python -X utf8 math-agent/agent_runtime.py council-plan "برهان سه‌لمی را بررسی کن"
+python -X utf8 math-agent/agent_runtime.py logic --task math-logician/references/example.json --certificate math-logician/references/example-proof.json --expected-task-sha256 fc881fc08405b20b2f0811c49aca0866aa8aafe51eff71204abc05edc8f5e8ab
+```
+
+| خروجی | معنی |
+|---|---|
+| `VERIFIED` و `CERTIFICATE_VALID` | محاسبهٔ انحنای نمونه مقدار `-4` دارد و گواه برای ورودی تایپ‌شده معتبر است. |
+| `PLAN_ONLY` | حوزه، اسکیل‌ها و نقش‌های پیشنهادی شورا نمایش داده شدند. |
+| `RULE_CHECKED` | داور گام‌های گواه را تحت مقدمات ثبت‌شده پذیرفت. |
+| `INVALID_INPUT` | فایل، آرگومان یا هش ورودی نامعتبر است. جزئیات را در `finding` بخوانید. |
+
+## راهنمای پوشه‌ها
+
+- [Math Agent](math-agent/README.md) برای ورودی‌های پشتیبانی‌شده، رابط‌های مدل و نمونه‌های محاسباتی.
+- [Project-Aware-Agent](project-aware-agent/SKILL.md) برای رویه‌های پژوهش، آموزش، کنکور و LaTeX.
+- [قواعد ریاضی و منطق](MATH-RULES.md) برای نقش اسکیل‌ها، ۱۸ قاعدهٔ داور و مرز اعتبار گواه.
+- [فرمت گواه و مدل نقض](math-logician/references/format.md) و [طرح چندلمی](math-logician/references/blueprint-format.md) برای ورودی‌های داور مستقل.
+- [سند Noto](document/agent-vs-skill-math.pdf)، [گزارش‌های QA](qa/) و [فهرست هش فایل‌ها](SHA256SUMS).
+
+## اجرای آزمون‌ها
+
+از ریشهٔ مخزن در Bash یا WSL:
+
+```bash
+(cd math-agent && python -X utf8 -m unittest discover -s tests -q)
+(cd math-logician && python -X utf8 -m unittest discover -s scripts -q)
+(cd project-aware-agent && python -X utf8 -m unittest discover -s tests -q)
+```
+
+در اجرای محلی اخیر، ایجنت ۱۴۴ موفق و ۵ اجرا‌نشده، داور ۷۱ موفق، و اسکیل کلان در WSL ۸۸ موفق و ۸ اجرا‌نشده داشتند. آزمون‌های اختیاری به ابزارهای محیط وابسته‌اند. آزمون گواه ایجنت برای هر چهار رابط مدل با پاسخ شبیه‌سازی‌شده اجرا می‌شود.
 
 گزینهٔ `--require-binding` در حالت ایجنت، پاسخ تایپ‌شدهٔ ناسازگار یا بدون گواه را متوقف می‌کند؛ تطابق گواه، اثبات صحت متن یا تطابق صورت مسئله نیست. برای فراخوانی مدل زنده نیاز به تنظیم مدل، اتصال و اجازهٔ هزینه است. مقایسهٔ هندسه از تزریق خطای کنترل‌شده استفاده می‌کند، نه خروجی واقعی چهار مدل. توکن و هزینهٔ واقعی، نرخ صحت مدل و Lean عمومی سنجیده نشده‌اند.
 
@@ -34,10 +65,7 @@ python benchmark.py --plan
 کد خروج ۲ هم می‌تواند مثال نقض و هم نتیجهٔ نامعین باشد؛ JSON را بخوانید.
 قواعد/شاهد فقط صورت‌بندی دقیق و فرض‌های اعلام‌شده را می‌سنجند. نبود مدل
 نقض، اثبات نیست. این مسیر از رابط‌های مدل و ابزارهای محاسباتی جدا است؛
-فراخوانی API یا Lean عمومی انجام نشده است. منطق در PDF مستند شده و
-گزارش QA مستقل از متن اصلی است. آزمون‌های نسخهٔ پیشین: ۱۳۹ ایجنت، ۷۱ داور، ۹۰ اسکیل
-(از ۹۶؛ ۶ اختیاری اجرا نشد). گزارش اجرای جدید در QA جاری آمده است. گزارش محاسباتی قبلی حفظ شده و اعدادِ وابسته
-به مسیریابی دوباره محاسبه شده‌اند.
+منطق در PDF مستند شده و گزارش‌های QA جزئیات اجراهای پیشین را نگه می‌دارند.
 
 
 ## اولویت اختیار و دروازهٔ تحویل
@@ -77,6 +105,16 @@ lean -DwarningAsError=true math-agent/examples/NotoBlueprint.lean
 پیام `does not depend on any axioms` را چاپ کرد. قضیهٔ نهایی
 هر سه فرض نمونه را به‌صورت آرگومان صریح می‌گیرد. داور JSON نیز با هش
 تثبیت‌شدهٔ طرح، نتیجهٔ `BLUEPRINT_RULE_CHECKED` را برای هر سه لم ثبت کرد.
+
+برای بررسی همین فایل از رابط JSON، پس از ساخت [Lean REPL](https://github.com/leanprover-community/repl/tree/v4.19.0)
+هم‌نسخه با Lean، دستور زیر را از پوشهٔ مخزن REPL اجرا کنید:
+
+```bash
+lake env python3 /path/to/Noto/math-agent/examples/check_noto_blueprint_repl.py --repl .lake/build/bin/repl
+```
+
+نسخهٔ 4.19.0 در WSL وضعیت `LEAN_REPL_CHECKED` و فهرست چهار گزارهٔ
+بدون وابستگی به اصول موضوعه را برگرداند.
 
 
 ## شورای تخصصی ریاضی

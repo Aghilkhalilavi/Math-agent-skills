@@ -6,7 +6,6 @@ A successful result is conditional derivability under the declared premises,
 not natural-language correspondence, premise truth or a formally verified kernel.
 """
 from __future__ import annotations
-import argparse
 from graphlib import TopologicalSorter, CycleError
 import hashlib
 import json
@@ -140,7 +139,7 @@ def check(blueprint, certificates, expected_blueprint_sha256):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
+    p = judge.JsonArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
     for command in ("plan", "check"):
         parser = sub.add_parser(command)

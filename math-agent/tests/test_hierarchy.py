@@ -5,10 +5,40 @@ from unittest.mock import patch
 from agent_runtime import run, dispatch, Budget, sha
 from proof_review import parse_review
 from skill_router import select
-from test_runtime import fixture, response, JOB
+from test_runtime import fixture, response, JOB, PROVIDERS
 from test_upgrade320 import reply, CLEAR, ISSUE
 
 class Hierarchy(unittest.TestCase):
+    @patch('providers.http_post', side_effect=AssertionError('live calls are disabled in this test'))
+    def test_certified_agent_release_across_offline_providers(self, live_transport):
+        expected = dispatch({'job_json': json.dumps(JOB)})['answer']
+        for name in PROVIDERS:
+            for altered in (False, True):
+                with self.subTest(provider=name, altered=altered):
+                    answer = {'incorrect': True} if altered else expected
+                    binding_id = '1:ollama-0' if name == 'ollama' else '1:c'
+                    provider, requests = fixture(
+                        name, response(name),
+                        reply(name, json.dumps({'tool_call_id': binding_id, 'answer': answer})),
+                    )
+                    result = run(provider, 'مختصات بردار را نسبت به پایهٔ جدید حساب کن',
+                                 trusted_job=JOB)
+                    self.assertEqual(result['execution_kind'], 'FIXTURE_TRANSPORT')
+                    self.assertTrue(result['skill_loaded'])
+                    self.assertIn('linear', result['selected_domains'])
+                    self.assertEqual(len(requests), 2)
+                    self.assertEqual(result['tools'][0]['result']['independent_certificate']['status'],
+                                     'CERTIFICATE_VALID')
+                    if altered:
+                        self.assertEqual(result['status'], 'STOPPED')
+                        self.assertIsNone(result['answer'])
+                        self.assertEqual(result['final_evidence']['status'], 'TYPED_ANSWER_CONFLICT')
+                    else:
+                        self.assertEqual(result['status'], 'ANSWER_UNVERIFIED')
+                        self.assertEqual(result['final_evidence']['task_binding'],
+                                         'OPERATOR_TYPED_JOB_MATCH')
+        live_transport.assert_not_called()
+
     def test_frozen_job_rejects_wrong_input_before_dispatch(self):
         wrong={**JOB,'vector':[0,0]}
         for condition in ('agent','agent_skill'):
