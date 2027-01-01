@@ -1,0 +1,56 @@
+[
+  {
+    "status": "completed",
+    "output": [
+      {
+        "type": "function_call",
+        "call_id": "c",
+        "name": "solve_math",
+        "arguments": "{\"job_json\": \"{\\\"kind\\\": \\\"change_basis\\\", \\\"basis\\\": [[1, 0], [1, 1]], \\\"vector\\\": [3, 2]}\"}"
+      }
+    ],
+    "usage": {
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "total_tokens": 15
+    }
+  },
+  {
+    "status": "completed",
+    "output": [
+      {
+        "type": "message",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "{\"tool_call_id\": \"1:c\", \"answer\": {\"coordinates\": [\"1\", \"2\"], \"basis_convention\": \"columns\"}}"
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "total_tokens": 15
+    }
+  },
+  {
+    "status": "completed",
+    "output": [
+      {
+        "type": "message",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "{\"verdict\": \"NO_ISSUE_FOUND\", \"findings\": []}"
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "total_tokens": 15
+    }
+  }
+]

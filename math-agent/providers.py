@@ -56,6 +56,17 @@ class Usage:
     details:dict
     def record(self):return {'input_tokens':self.input_tokens,'output_tokens':self.output_tokens,'total_tokens':self.total_tokens,'details':self.details,'actual_billed_cost_usd':None}
 
+def consistent_total(i,o,t,*,allow_derived=False,reported=False):
+    """Treat contradictory or invalid reported metering as unknown; never undercount."""
+    if t is not None:
+        if ((i is not None and t<i) or (o is not None and t<o)
+                or (i is not None and o is not None and t<i+o)):
+            return None
+        return t
+    if allow_derived and not reported and i is not None and o is not None:
+        return i+o
+    return None
+
 def usage_of(provider,raw):
     if provider=='openai':
         u=raw.get('usage') or {}; i=count(u.get('input_tokens'));o=count(u.get('output_tokens'));t=count(u.get('total_tokens'));d={'cached_input_tokens':count((u.get('input_tokens_details') or {}).get('cached_tokens'))}
@@ -64,10 +75,10 @@ def usage_of(provider,raw):
     elif provider=='gemini':
         u=raw.get('usageMetadata') or {};i=count(u.get('promptTokenCount'));o=count(u.get('candidatesTokenCount'));t=count(u.get('totalTokenCount'));d={'thought_tokens':count(u.get('thoughtsTokenCount')),'cached_input_tokens':count(u.get('cachedContentTokenCount'))}
         # totalTokenCount includes extra categories; do not infer missing totals.
-        return Usage(i,o,t,d)
+        return Usage(i,o,consistent_total(i,o,t,reported='totalTokenCount' in u),d)
     else:
         i=count(raw.get('prompt_eval_count'));o=count(raw.get('eval_count'));t=None;d={'cached_input_tokens':count(raw.get('prompt_eval_cached_count')),'total_duration_ns':count(raw.get('total_duration'))}
-    return Usage(i,o,t if t is not None else (i+o if i is not None and o is not None else None),d)
+    return Usage(i,o,consistent_total(i,o,t,allow_derived=True,reported=provider=='openai' and 'total_tokens' in u),d)
 @dataclass(frozen=True)
 class Call:
     id:str

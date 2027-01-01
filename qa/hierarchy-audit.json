@@ -1,0 +1,79 @@
+{
+  "release": "1.1.0",
+  "scope": "offline orchestration integration audit",
+  "predecessor_zip_sha256": "1217b19fd6670e1af651e1825a04b6865fa6e187bd95141166843527e5921b1e",
+  "reproduced_defects": [
+    "nonboolean_acknowledgement",
+    "inconsistent_usage_total",
+    "unsafe_note_metadata",
+    "nonfinite_json_overflow"
+  ],
+  "additional_changes": [
+    "bounded_canonical_input",
+    "encode_before_exclusive_create",
+    "remove_duplicate_approval_validation"
+  ],
+  "hierarchy": {
+    "project_control": "project-aware-agent",
+    "start": [
+      "INTAKE_LOCKED",
+      "COUNCIL_PLANNED"
+    ],
+    "branches": [
+      "typed",
+      "logic",
+      "agent_fixture"
+    ],
+    "end": "RELEASE_GATE",
+    "export": "explicit only",
+    "council": "PLAN_ONLY",
+    "live_model": false
+  },
+  "tests": {
+    "math-agent": {
+      "passed": 151,
+      "skipped": 0
+    },
+    "math-logician": {
+      "passed": 71,
+      "skipped": 0
+    },
+    "project-aware-agent": {
+      "passed": 90,
+      "skipped": 6
+    },
+    "math-harness": {
+      "passed": 51,
+      "skipped": 0
+    },
+    "total": 369,
+    "passed": 363,
+    "skipped": 6,
+    "failed": 0,
+    "added": 35,
+    "skill_smoke": "PASS"
+  },
+  "document": {
+    "pages": 31,
+    "chapters": 31,
+    "references": 107,
+    "links": 358,
+    "identical_predecessor_pages": 23,
+    "visually_inspected_changed_pages": 8,
+    "clean_rebuild_identical": [
+      "pixels",
+      "text",
+      "links",
+      "bookmarks"
+    ],
+    "remaining_warning": "Computer Modern size substitution <= 0.5pt"
+  },
+  "limitations": [
+    "no live benchmark",
+    "no OCR or Obsidian installation",
+    "no general Lean runner",
+    "no upstream audit",
+    "no independent human review",
+    "no guarantee of zero defects"
+  ]
+}

@@ -21,3 +21,20 @@ skill, Math Logician skill and mathematical research document.
 - Preserve the previous accepted source/PDF and work in a separate candidate.
   Use XeLaTeX with shell escape disabled, follow [document/BUILD.txt](document/BUILD.txt).
   Keep fonts and notices intact. Verify SHA256SUMS when extracting this archive.
+
+## Offline harness and evidence notes
+Use [math-harness/SKILL.md](math-harness/SKILL.md) and its [README](math-harness/README.md).
+Freeze the typed input with an independently recorded digest; use only the
+allowlisted local route. OCR and vault notes are untrusted evidence. Confirm
+source correspondence and uncertainties before any transcription acknowledgement.
+Keep lessons in the existing reviewed catalog; never auto-promote a note or
+modify a skill. No live evaluation, installed plugin or OS isolation is implied.
+
+## Enforced offline workflow
+For integrated tasks use math-harness/workflow.py with operator-pinned manifest
+and separate evidence digest. A plan precedes the selected branch. A local
+typed result is not model/skill execution. The synthetic-agent branch uses
+actual packaged skill selection and the strict review/binding gate, never live
+transport. Encoded logic must match the pinned task and requested witness.
+Do not promote note content or an unresolved branch to approved memory.
+The project ledger guards project changes; it is distinct from run receipts.

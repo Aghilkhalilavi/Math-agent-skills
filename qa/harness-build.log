@@ -1,0 +1,30 @@
+XeLaTeX 2025/dev Debian; isolated fontconfig using bundled Noto fonts.
+Two passes: xelatex -no-shell-escape -halt-on-error -file-line-error -interaction=nonstopmode agent-vs-skill-math.tex
+Fresh standalone document kit: SHA256SUMS pass; both compile passes exit 0.
+Prior local format plus explicit TeX search paths used because system format discovery was incomplete.
+All 30 pages raster/text/links and bookmark list equal to independently rebuilt kit.
+Pages:           30
+Page size:       595.28 x 841.89 pts (A4)
+File size:       347099 bytes
+PDF version:     1.5
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+JXLZEZ+NotoNaskhArabic-Regular       CID TrueType      Identity-H       yes yes yes      4  0
+NNFBTO+NotoNaskhArabic-Bold          CID TrueType      Identity-H       yes yes yes      6  0
+CQNRUG+NotoSans-Regular              CID TrueType      Identity-H       yes yes yes      8  0
+TSHFUP+NotoSans-Bold                 CID TrueType      Identity-H       yes yes yes     10  0
+YFUTNU+NotoSansMono-Regular          CID TrueType      Identity-H       yes yes yes    111  0
+CCPUCF+CMMI10                        Type 1C           Builtin          yes yes yes    130  0
+EBVDTV+CMMI8                         Type 1C           Builtin          yes yes yes    131  0
+JLIEHZ+CMR10                         Type 1C           Builtin          yes yes yes    132  0
+PYFWJM+CMR8                          Type 1C           Builtin          yes yes yes    133  0
+NEQEXU+CMSY10                        Type 1C           Builtin          yes yes yes    134  0
+VLYZMC+CMEX10                        Type 1C           Builtin          yes yes yes    135  0
+QPIYOJ+CMSY8                         Type 1C           Builtin          yes yes yes    136  0
+MCUDMX+MSBM10                        Type 1C           Builtin          yes yes yes    137  0
+VGUXYE+CMR7                          Type 1C           Builtin          yes yes yes    196  0
+UNPIUD+LMSans8-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes    284  0
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <5.5> not available
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <5.5> not available
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <5.5> not available
+LaTeX Font Warning: Size substitutions with differences

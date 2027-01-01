@@ -1,7 +1,15 @@
-# Math Agent Skill Council — بستهٔ Noto
+# Math Agent Skill Council — Noto و Harness 1.1.0
 **تهیه‌کننده: عقیل خلیلاوی**
 
-پروژه‌ای برای حل مسئله‌های ریاضی با ورودی ساختاریافته، انتخاب اسکیل و بررسی مستقل گواه. برای شروع از حل آفلاین یا داور منطق استفاده کنید. اجرای مدل زنده به تنظیم جداگانه و مجوز هزینه نیاز دارد.
+پروژه‌ای برای حل مسئله‌های ریاضی با ورودی ساختاریافته، انتخاب اسکیل و بررسی مستقل گواه. Harness یک اجرای آفلاین را از تثبیت ورودی تا ثبت وضعیت گواه هماهنگ می‌کند.
+
+| اگر می‌خواهید… | از اینجا شروع کنید |
+|---|---|
+| یک مسئلهٔ ریاضی حل کنید | [راهنمای Math Agent](math-agent/README.md) و [اسکیل محاسبهٔ نمادین](math-agent/skills/math-sympy/SKILL.md) |
+| گواه، مدل نقض یا زنجیرهٔ لم‌ها را بررسی کنید | [Math Logician](math-logician/SKILL.md) و [قواعد ریاضی](MATH-RULES.md) |
+| برهان را در Lean بسازید یا ترمیم کنید | [Lean Proof رسمی](math-agent/skills/lean-proof/SKILL.md) و [نمونهٔ سه‌لمی](math-agent/examples/NotoBlueprint.lean) |
+| اجرای آفلاین را با ورودی تثبیت‌شده ثبت کنید | [راهنمای Harness](math-harness/README.md) و [اسکیل Harness](math-harness/SKILL.md) |
+| یک پروژهٔ پژوهشی یا آموزشی را مدیریت کنید | [Project-Aware-Agent](project-aware-agent/SKILL.md) |
 
 ## شروع سریع
 
@@ -28,13 +36,27 @@ python -X utf8 math-agent/agent_runtime.py logic --task math-logician/references
 | `RULE_CHECKED` | داور گام‌های گواه را تحت مقدمات ثبت‌شده پذیرفت. |
 | `INVALID_INPUT` | فایل، آرگومان یا هش ورودی نامعتبر است. جزئیات را در `finding` بخوانید. |
 
-## راهنمای پوشه‌ها
+## یک اجرای کامل با Harness
 
-- [Math Agent](math-agent/README.md) برای ورودی‌های پشتیبانی‌شده، رابط‌های مدل و نمونه‌های محاسباتی.
-- [Project-Aware-Agent](project-aware-agent/SKILL.md) برای رویه‌های پژوهش، آموزش، کنکور و LaTeX.
-- [قواعد ریاضی و منطق](MATH-RULES.md) برای نقش اسکیل‌ها، ۱۸ قاعدهٔ داور و مرز اعتبار گواه.
-- [فرمت گواه و مدل نقض](math-logician/references/format.md) و [طرح چندلمی](math-logician/references/blueprint-format.md) برای ورودی‌های داور مستقل.
-- [سند Noto](document/agent-vs-skill-math.pdf)، [گزارش‌های QA](qa/) و [فهرست هش فایل‌ها](SHA256SUMS).
+از ریشهٔ مخزن، نمونهٔ تغییر پایه را با هش ثابتِ ورودی همراه بسته اجرا کنید:
+
+```bash
+python -X utf8 math-harness/workflow.py math-harness/examples/workflow-typed.json --expected-sha256 c4d346ddbba36aa88423a9f079cc0a78a93389faecc7d03377ce18879767665c
+```
+
+خروجی مورد انتظار `TYPED_CERTIFICATE_ONLY` و مختصات `[1, 2]` است.
+برای ورودی خودتان، ابتدا صورت و دادهٔ تایپ‌شده را بررسی و هش را مستقل ثبت کنید.
+برای شاخهٔ منطق یا اجرای ایجنت با پاسخ‌های شبیه‌سازی‌شده از
+[نمونه‌های سه شاخه](math-harness/README.md) استفاده کنید. الگوهای
+[Vault](math-harness/vault/README.md) برای ثبت شواهد‌اند و
+[راهنمای MathLive](math-harness/skills/mathlive-intake/SKILL.md) نحوهٔ بررسی رونویسی را توضیح می‌دهد.
+
+## اسکیل‌های اختیاری برای Lean و حل نمادین
+
+- [Lean Proof رسمی](math-agent/skills/lean-proof/SKILL.md) را هنگام ساخت یا ترمیم برهان Lean بخوانید. این نسخه از [مخزن Lean](https://github.com/leanprover/skills/tree/7d3da0282e7b724b07620e45cf212f2e05e19334/skills/lean-proof) با [مجوز Apache-2.0](math-agent/skills/lean-proof/LICENSE) در بسته قرار دارد. برای تحویل، نمونه را با فرمان Lean پایین صفحه بررسی کنید و گزارش وابستگی به اصول موضوعه را بخوانید.
+- [Math SymPy](math-agent/skills/math-sympy/SKILL.md) رویهٔ کوتاه Noto برای ثبت فرض‌ها، حل دقیق و کنترل مستقل است. از ریشهٔ مخزن، `python -X utf8 math-agent/math_agent.py math-agent/examples/11-linear-system.json` دستگاه نمونه را اجرا می‌کند. برای انتگرال، ورودی را به `math-agent/examples/10-integral.json` تغییر دهید و وضعیت گواه را در JSON بررسی کنید.
+
+میزبان این دو رویه را برای درخواست مرتبط به‌صورت صریح بارگذاری می‌کند.
 
 ## اجرای آزمون‌ها
 
@@ -43,10 +65,11 @@ python -X utf8 math-agent/agent_runtime.py logic --task math-logician/references
 ```bash
 (cd math-agent && python -X utf8 -m unittest discover -s tests -q)
 (cd math-logician && python -X utf8 -m unittest discover -s scripts -q)
+(cd math-harness && python -X utf8 -m unittest discover -s tests -q)
 (cd project-aware-agent && python -X utf8 -m unittest discover -s tests -q)
 ```
 
-در اجرای محلی اخیر، ایجنت ۱۴۴ موفق و ۵ اجرا‌نشده، داور ۷۱ موفق، و اسکیل کلان در WSL ۸۸ موفق و ۸ اجرا‌نشده داشتند. آزمون‌های اختیاری به ابزارهای محیط وابسته‌اند. آزمون گواه ایجنت برای هر چهار رابط مدل با پاسخ شبیه‌سازی‌شده اجرا می‌شود.
+نتایج نسخهٔ Harness و آزمون‌های حدود اعتبار را در [گزارش ممیزی](qa/hierarchy-audit.md) ببینید. آزمون گواه هر چهار رابط مدل با پاسخ شبیه‌سازی‌شده اجرا می‌شود. آزمون‌های اختیاری به ابزارهای محیط وابسته‌اند.
 
 گزینهٔ `--require-binding` در حالت ایجنت، پاسخ تایپ‌شدهٔ ناسازگار یا بدون گواه را متوقف می‌کند؛ تطابق گواه، اثبات صحت متن یا تطابق صورت مسئله نیست. برای فراخوانی مدل زنده نیاز به تنظیم مدل، اتصال و اجازهٔ هزینه است. مقایسهٔ هندسه از تزریق خطای کنترل‌شده استفاده می‌کند، نه خروجی واقعی چهار مدل. توکن و هزینهٔ واقعی، نرخ صحت مدل و Lean عمومی سنجیده نشده‌اند.
 
@@ -128,20 +151,13 @@ lake env python3 /path/to/Noto/math-agent/examples/check_noto_blueprint_repl.py 
 داوری صوری با مسیر جداگانهٔ logic و blueprint در اختیار میزبان باقی می‌ماند.
 نتایج آزمایش مصنوعی و طرح در qa/council-results.json و qa/council-design.md.
 
-## نسخهٔ سبک و به‌روز — ۱ ژانویهٔ ۲۰۲۷
-
-- فصل‌های ۲۷گانه و ۹۹ منبع سند با نسخهٔ پژوهشی پذیرفته‌شدهٔ جدید همگام شده‌اند؛ ادعاهای بیرونی و شواهد محلی همچنان جدا هستند.
-- فقط یک نسخه از چهار فایل اصلی XB Niloofar و مجوزها در `project-aware-agent/assets/templates/math-education-template/fonts/` قرار دارد. این قلم‌ها متعلق به قالب آموزشی‌اند؛ سند پژوهشی جدید از خانواده‌های Noto استفاده می‌کند.
-- برای دریافت بستهٔ مستقل سند Noto به همراه قلم‌ها، از ریشهٔ بسته دستور `python scripts/export_document.py document-kit.zip` را اجرا کنید. فایل خروجی نباید از قبل وجود داشته باشد. قالب کتاب چون قلم‌ها را در مسیر اصلی خود دارد همچنان مستقل است.
-- اسکیل کلان: نمایهٔ اصلی فشرده‌تر؛ دستورالعمل‌های تخصصی قبلی در `references/domain-routing.md` حفظ و راهنماهای سه آداپتور پژوهش در `references/research-adapters.md` یکپارچه شده‌اند. نشانی‌های قبلی به عنوان اشاره‌گر سازگاری حفظ شده‌اند.
-- گزارش‌های قدیمی QA، از جمله `document-audit.md`، تاریخچهٔ نسخهٔ قبلی‌اند، نه ممیزی همین PDF جدید. گزارش جاری: `qa/release-2027-01-01.md`.
-
 ### مرز ماژول‌ها
 
 | ماژول | نقش اختصاصی |
 |---|---|
 | Math Agent / benchmark.py | اجرای کنترل‌شدهٔ مدل و ابزار؛ ثبت کوشش‌ها و داوری دقیق خروجی، فقط با اجازهٔ صریح برای اجرای زنده |
 | Math Agent / proof_review.py | نقد مدل و اصلاح محدود؛ اعتبارسنجی قالب و محتوا، نه هستهٔ اثبات |
+| Math Harness | تثبیت ورودی، انتخاب شاخهٔ آفلاین و ثبت وضعیت گواه |
 | Math Logician | داوری قطعی گواهِ کدگذاری‌شده و مدل متناهی، مستقل از مسیر تولید پاسخ |
 | Project-Aware-Agent / audit_math_evidence.py | ممیزی ساختاری قرارداد شواهد، وابستگی و شناسه‌ها در دفتر پروژه؛ نه داوری متن برهان |
 | Project-Aware-Agent / evaluate_paired_runs.py | تجمیع نتایج زوجی از پیش ثبت‌شده، نه اجرا یا احراز اصالت داده |
@@ -153,11 +169,8 @@ lake env python3 /path/to/Noto/math-agent/examples/check_noto_blueprint_repl.py 
 
 `python benchmark.py --plan` صرفاً برنامهٔ توسعهٔ ۱۲۸ سلولی را نشان می‌دهد. `pilot_plan.py` برای برنامهٔ مستقل چهار وظیفه × چهار وضعیت × دو تکرار طراحی شده و فقط برنامه تولید می‌کند. مسائل/روبریک مستقل هنوز باید توسط ارزیاب تهیه شوند. اجرا و درجه‌بندی پایلوت و اتصال زنده خارج از این انتشار است.
 
+## سند و شواهد انتشار
 
-## بستهٔ کامل با قالب Noto — ۱ ژانویهٔ ۲۰۲۷
-
-- سند `document/agent-vs-skill-math.pdf` و سورس هم‌نام `.tex` دقیقاً نسخهٔ پذیرفته‌شدهٔ Noto با **۲۷ صفحه، ۲۷ فصل و ۹۹ منبع** هستند.
-- `document/fonts/` شامل هشت فایل قلم Noto اصلی و مجوز OFL است؛ برای ساخت سند، خانواده‌ها را طبق BUILD.txt در دسترس XeLaTeX بگذارید. فایل جلد پیشین صرفاً تاریخی است. قلم‌های متمایز XB Niloofar برای قالب آموزشی حذف نشده‌اند.
-- `MATH-RULES.md` نمایهٔ قواعد ریاضی، ۱۸ شناسهٔ قاعدهٔ منطقی و همهٔ ۱۴ اسکیل است؛ `AGENTS.md` راهنمای کوتاه ورود برای ایجنت‌های میزبان است. تمامی کد، رویه‌ها و تست‌های نسخهٔ پذیرفته‌شده باقی مانده‌اند.
-- سابقهٔ ممیزی سند و بسته در QA محفوظ است؛ ممیزی تلفیق جاری: `qa/integrated-release-2027-01-01.md`.
-- آزمون زنده و هزینهٔ API: انجام نشده. طرح ۱۲۸ سلولی توسعه و طرح ۳۲ سلولی پایلوت، صرفاً طرح هستند.
+- [PDF نسخهٔ Noto](document/agent-vs-skill-math.pdf) ۳۱ صفحه و ۱۰۷ منبع دارد. برای ساخت یا صدور بستهٔ مستقل همراه قلم‌ها، [راهنمای XeLaTeX](document/BUILD.txt) را ببینید.
+- [ممیزی Harness 1.1.0](qa/hierarchy-audit.md)، [منابع معماری Harness](math-harness/SOURCES.md) و [هش فایل‌ها](SHA256SUMS) جزئیات بازتولید را می‌دهند.
+- [راهنمای میزبان](AGENTS.md) مسیر انتخاب اسکیل را مشخص می‌کند. [QA نسخهٔ پایهٔ Noto](qa/integrated-release-2027-01-01.md) سابقهٔ نسخهٔ ۲۷ صفحه‌ای را نگه می‌دارد.

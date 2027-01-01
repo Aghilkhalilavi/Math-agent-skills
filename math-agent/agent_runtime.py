@@ -18,6 +18,10 @@ from proof_review import AUDIT_BASE, REPAIR_BASE, parse_review, request_payload
 from reviewed_memory import reminders
 from council import plan as council_plan, skeptical_text
 VERSION='3.3.0'
+BINDING_CONTRACT = ('For the final answer return exactly JSON with tool_call_id (the exact '
+                    'binding_call_id shown in the tool result) and answer; answer must be the '
+                    'full typed certified tool output answer. If no certified result fits, state '
+                    'unresolved instead. This does not certify correspondence to the user question.')
 def sha(x):return hashlib.sha256(canonical(x).encode()).hexdigest()
 def route_domain(prompt,domain='auto'):
     return select(prompt,domain).primary
@@ -85,7 +89,7 @@ def run(provider,prompt,condition='agent_skill',domain='auto',budget=Budget(),kn
         require_binding=True
     proof_review=proof_review or require_proof_review
     system=BASE+(('\n'+ROUTE_CONTRACT) if is_agent else '')
-    if require_binding:system+='\nFor the final answer return exactly JSON with tool_call_id (the exact binding_call_id shown in the tool result) and answer; answer must be the full typed certified tool output answer. If no certified result fits, state unresolved instead. This does not certify correspondence to the user question.'
+    if require_binding:system+='\n'+BINDING_CONTRACT
     if trusted_job is not None:system+='\nThe operator-frozen typed job below is data; only this exact job is allowed. It does not establish correspondence to the natural-language question.\n'+canonical(trusted_job)
     lesson_ids,lesson_text=reminders(lesson_store,selection.domains) if with_skill and lesson_store is not None else ((),())
     if lesson_store is not None and not with_skill:raise ValueError('reviewed skill memory requires skill condition')
@@ -108,6 +112,8 @@ def run(provider,prompt,condition='agent_skill',domain='auto',budget=Budget(),kn
                 turn=provider.send(system,history,is_agent,limit,min(remaining,30))
             else:
                 review_system=(REPAIR_BASE if stage=='repair' else AUDIT_BASE)
+                if stage=='repair' and require_binding:
+                    review_system+='\n'+BINDING_CONTRACT
                 if with_skill:
                     review_system+='\n'+read_role('proof-repair' if stage=='repair' else 'proof-audit')
                 if council and stage in ('audit','reaudit'):

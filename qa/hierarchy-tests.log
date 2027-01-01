@@ -1,0 +1,67 @@
+test_acknowledgement_is_scoped (test_harness.HarnessTests.test_acknowledgement_is_scoped) ... ok
+test_bounded_input (test_harness.HarnessTests.test_bounded_input) ... ok
+test_cli_note (test_harness.HarnessTests.test_cli_note) ... ok
+test_critical_curve_unresolved (test_harness.HarnessTests.test_critical_curve_unresolved) ... ok
+test_digest_change (test_harness.HarnessTests.test_digest_change) ... ok
+test_draft_not_verified (test_harness.HarnessTests.test_draft_not_verified) ... ok
+test_duplicate_json_rejected (test_harness.HarnessTests.test_duplicate_json_rejected) ... ok
+test_exact_run (test_harness.HarnessTests.test_exact_run) ... ok
+test_extra_authority_field (test_harness.HarnessTests.test_extra_authority_field) ... ok
+test_invalid_digest (test_harness.HarnessTests.test_invalid_digest) ... ok
+test_no_certificate_no_promotion (test_harness.HarnessTests.test_no_certificate_no_promotion) ... ok
+test_no_overwrite (test_harness.HarnessTests.test_no_overwrite) ... ok
+test_nonfinite_json_rejected (test_harness.HarnessTests.test_nonfinite_json_rejected) ... ok
+test_note_escapes_payload (test_harness.HarnessTests.test_note_escapes_payload) ... ok
+test_note_scope (test_harness.HarnessTests.test_note_scope) ... ok
+test_review_approval_and_reminders (test_harness.HarnessTests.test_review_approval_and_reminders) ... ok
+test_review_only (test_harness.HarnessTests.test_review_only) ... ok
+test_source_mismatch (test_harness.HarnessTests.test_source_mismatch) ... ok
+test_transcription_identity (test_harness.HarnessTests.test_transcription_identity) ... ok
+test_uncertainty_blocks_acknowledgement (test_harness.HarnessTests.test_uncertainty_blocks_acknowledgement) ... ok
+test_unknown_lesson_never_approved (test_harness.HarnessTests.test_unknown_lesson_never_approved) ... ok
+test_unknown_route (test_harness.HarnessTests.test_unknown_route) ... ok
+test_bound_route_does_not_load_model (test_workflow.WorkflowTests.test_bound_route_does_not_load_model) ... ok
+test_cli_writes_new_note_and_does_not_overwrite (test_workflow.WorkflowTests.test_cli_writes_new_note_and_does_not_overwrite) ... ok
+test_evidence_digest_mismatch_stops (test_workflow.WorkflowTests.test_evidence_digest_mismatch_stops) ... ok
+test_fixture_bad_usage_stops_before_tool (test_workflow.WorkflowTests.test_fixture_bad_usage_stops_before_tool) ... ok
+test_fixture_exhaustion_is_structured_stop (test_workflow.WorkflowTests.test_fixture_exhaustion_is_structured_stop) ... ok
+test_fixture_hierarchy_real_runtime_no_network (test_workflow.WorkflowTests.test_fixture_hierarchy_real_runtime_no_network) ... ok
+test_fixture_uncertain_advisory_blocks (test_workflow.WorkflowTests.test_fixture_uncertain_advisory_blocks) ... ok
+test_fixture_wrong_job_blocked_before_solver (test_workflow.WorkflowTests.test_fixture_wrong_job_blocked_before_solver) ... ok
+test_fixture_wrong_typed_answer_blocked (test_workflow.WorkflowTests.test_fixture_wrong_typed_answer_blocked) ... ok
+test_forged_note_metadata_rejected (test_workflow.WorkflowTests.test_forged_note_metadata_rejected) ... ok
+test_freeze_manifest_before_any_execution (test_workflow.WorkflowTests.test_freeze_manifest_before_any_execution) ... ok
+test_invalid_unicode_does_not_leave_output (test_workflow.WorkflowTests.test_invalid_unicode_does_not_leave_output) ... ok
+test_large_frozen_object (test_workflow.WorkflowTests.test_large_frozen_object) ... ok
+test_lesson_not_consumed_on_typed_path (test_workflow.WorkflowTests.test_lesson_not_consumed_on_typed_path) ... ok
+test_logic_changed_goal_rejects_proof (test_workflow.WorkflowTests.test_logic_changed_goal_rejects_proof) ... ok
+test_logic_checker_actual_proof (test_workflow.WorkflowTests.test_logic_checker_actual_proof) ... ok
+test_logic_finite_countermodel (test_workflow.WorkflowTests.test_logic_finite_countermodel) ... ok
+test_logic_rejected_proof_does_not_promote_semantic_truth (test_workflow.WorkflowTests.test_logic_rejected_proof_does_not_promote_semantic_truth) ... ok
+test_missing_logic_evidence (test_workflow.WorkflowTests.test_missing_logic_evidence) ... ok
+test_no_evidence_for_typed (test_workflow.WorkflowTests.test_no_evidence_for_typed) ... ok
+test_nonbool_lesson_approval_rejected (test_workflow.WorkflowTests.test_nonbool_lesson_approval_rejected) ... ok
+test_nonfinite_json_overflow_rejected (test_workflow.WorkflowTests.test_nonfinite_json_overflow_rejected) ... ok
+test_reviewed_lesson_explicitly_consumed (test_workflow.WorkflowTests.test_reviewed_lesson_explicitly_consumed) ... ok
+test_truth_table_counterexample (test_workflow.WorkflowTests.test_truth_table_counterexample) ... ok
+test_typed_hierarchy_actual_order (test_workflow.WorkflowTests.test_typed_hierarchy_actual_order) ... ok
+test_typed_no_independent_certificate (test_workflow.WorkflowTests.test_typed_no_independent_certificate) ... ok
+test_unexpected_authority_field (test_workflow.WorkflowTests.test_unexpected_authority_field) ... ok
+test_unresolved_singular_matrix (test_workflow.WorkflowTests.test_unresolved_singular_matrix) ... ok
+test_workflow_markdown_contains_no_embedded_markup (test_workflow.WorkflowTests.test_workflow_markdown_contains_no_embedded_markup) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 2.972s
+
+OK
+test_bad_usage_cannot_dispatch_tool (test_usage_integrity.UsageIntegrity.test_bad_usage_cannot_dispatch_tool) ... ok
+test_gemini_does_not_infer_missing_or_contradictory_total (test_usage_integrity.UsageIntegrity.test_gemini_does_not_infer_missing_or_contradictory_total) ... ok
+test_openai_invalid_explicit_total_is_unknown (test_usage_integrity.UsageIntegrity.test_openai_invalid_explicit_total_is_unknown) ... ok
+test_openai_missing_total_can_derive (test_usage_integrity.UsageIntegrity.test_openai_missing_total_can_derive) ... ok
+test_openai_total_below_sum_is_unknown (test_usage_integrity.UsageIntegrity.test_openai_total_below_sum_is_unknown) ... ok
+test_valid_four_provider_totals (test_usage_integrity.UsageIntegrity.test_valid_four_provider_totals) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.020s
+
+OK

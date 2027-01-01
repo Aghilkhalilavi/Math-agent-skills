@@ -4,11 +4,33 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
+
+from examples import check_noto_blueprint_repl
 
 ROOT=Path(__file__).resolve().parent.parent
 LOGIC=ROOT.parent/'math-logician'/'references'
 
 class LogicIntegration(unittest.TestCase):
+    def test_repl_rejects_warning_or_malformed_response(self):
+        diagnostics = [
+            {"severity": "info", "data": f"'NotoBlueprint.{name}' does not depend on any axioms"}
+            for name in ("L1", "L2", "L3", "blueprint")
+        ]
+        for output in (
+            "not JSON",
+            json.dumps({"env": 0, "messages": [None]}),
+            json.dumps({"env": 0, "messages": [
+                *diagnostics, {"severity": "warning", "data": "unexpected warning"},
+            ]}),
+        ):
+            with self.subTest(output=output), patch.object(sys, "argv", ["check", "--repl", "repl"]):
+                with patch.object(check_noto_blueprint_repl.subprocess, "run",
+                                  return_value=subprocess.CompletedProcess([], 0, stdout=output)):
+                    with patch("sys.stderr"), self.assertRaises(SystemExit) as exc:
+                        check_noto_blueprint_repl.main()
+                    self.assertEqual(exc.exception.code, 1)
+
     def run_logic(self,*args):
         p=subprocess.run([sys.executable,'-B',str(ROOT/'agent_runtime.py'),'logic',*map(str,args)],
                          capture_output=True,text=True,timeout=20)

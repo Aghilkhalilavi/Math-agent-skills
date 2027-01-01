@@ -1,7 +1,7 @@
 Agent vs Skill in Mathematics — Noto edition, 1 January 2027
 
-The PDF and TEX are the exact accepted 27-page, 99-reference Noto-layout
-edition. A4 article, XeLaTeX, Babel explicit RTL Persian blocks, 11pt.
+The PDF and TEX extend the accepted Noto-layout edition with four
+Harness, Obsidian, MathLive and hierarchy-audit chapters and eight new references (107 total). A4 article, XeLaTeX, Babel explicit RTL Persian blocks, 11pt.
 Install or otherwise make available the included original Noto Naskh Arabic,
 Noto Sans and Noto Sans Mono font families (fonts/); OFL notice and source
 information are in the same directory. No cover image is required: the old

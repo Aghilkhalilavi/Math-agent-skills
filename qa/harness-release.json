@@ -1,0 +1,62 @@
+{
+  "version": "math-council-harness-obsidian-2027-01-01",
+  "date": "2027-01-01",
+  "review_mode": "SEQUENTIAL_SELF_REVIEW",
+  "baseline": "math-council-noto-complete-2027-01-01",
+  "baseline_unchanged_files": 269,
+  "baseline_file_count": 276,
+  "baseline_changed_before_checksum": [
+    "AGENTS.md",
+    "MATH-RULES.md",
+    "README.md",
+    "document/BUILD.txt",
+    "document/agent-vs-skill-math.pdf",
+    "document/agent-vs-skill-math.tex"
+  ],
+  "baseline_removed": [],
+  "document": {
+    "pages": 30,
+    "numbered_sections": 30,
+    "references": 107,
+    "links": 355,
+    "fresh_rebuild_equal_pages": 30,
+    "source_sha256": "57464623d5be8d715d5484dea73f9aa0a5d4abb5649bf247940820adce715897",
+    "pdf_sha256": "a2f80546c270866f77da99db0c3786c3fe4a140c4fa3a0a06e704c57438cdb94",
+    "visual_review": "all pages reviewed in contact sheets; changed pages inspected individually, prior-identical pages compared raster; final changed bibliography and appendix inspected individually",
+    "tex_warning": "Computer Modern size substitutions up to 0.5pt; no overfull or missing glyph or unresolved references in final log"
+  },
+  "skills": 18,
+  "formal_rule_ids": 18,
+  "tests": {
+    "math-agent": {
+      "passed": 145,
+      "skipped": 0
+    },
+    "math-logician": {
+      "passed": 71,
+      "skipped": 0
+    },
+    "project-aware-agent": {
+      "passed": 90,
+      "skipped": 6
+    },
+    "math-harness": {
+      "passed": 22,
+      "skipped": 0
+    },
+    "total_passed": 328,
+    "total_skipped": 6,
+    "total_failed": 0,
+    "skill_smoke": "PASS"
+  },
+  "tests_scope": "Offline unit tests and static/fixture comparisons, operator-review boundary only",
+  "not_run": [
+    "live model evaluation",
+    "upstream Rust microkernel deployment",
+    "Obsidian/MathLive install or OCR",
+    "general Lean execution",
+    "independent human peer review"
+  ],
+  "source_status": "Selected public README/help passages, previous 99 references preserved, no claim of upstream code audit",
+  "new_harness": "Local bounded typed solver adapter, source-bound transcription records, fresh evidence Markdown and restricted reviewed-memory gate"
+}

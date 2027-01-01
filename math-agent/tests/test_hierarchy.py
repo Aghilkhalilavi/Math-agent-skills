@@ -9,6 +9,21 @@ from test_runtime import fixture, response, JOB, PROVIDERS
 from test_upgrade320 import reply, CLEAR, ISSUE
 
 class Hierarchy(unittest.TestCase):
+    def test_repair_keeps_required_binding_format(self):
+        expected = dispatch({'job_json': json.dumps(JOB)})['answer']
+        revised = json.dumps({'tool_call_id': '1:c', 'answer': expected})
+        provider, requests = fixture(
+            'openai', response('openai'), reply('openai', 'Invalid draft'),
+            reply('openai', json.dumps(ISSUE)), reply('openai', revised),
+            reply('openai', json.dumps(CLEAR)),
+        )
+        result = run(provider, 'change basis', trusted_job=JOB,
+                     require_proof_review=True, budget=Budget(max_calls=5))
+        self.assertIn('return exactly JSON with tool_call_id', requests[3]['instructions'])
+        self.assertEqual(result['review_gate'], 'PASSED_ADVISORY')
+        self.assertEqual(result['final_evidence']['task_binding'], 'OPERATOR_TYPED_JOB_MATCH')
+        self.assertEqual(result['answer'], revised)
+
     @patch('providers.http_post', side_effect=AssertionError('live calls are disabled in this test'))
     def test_certified_agent_release_across_offline_providers(self, live_transport):
         expected = dispatch({'job_json': json.dumps(JOB)})['answer']

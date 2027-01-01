@@ -1,0 +1,27 @@
+test_acknowledgement_is_scoped (test_harness.HarnessTests.test_acknowledgement_is_scoped) ... ok
+test_bounded_input (test_harness.HarnessTests.test_bounded_input) ... ok
+test_cli_note (test_harness.HarnessTests.test_cli_note) ... ok
+test_critical_curve_unresolved (test_harness.HarnessTests.test_critical_curve_unresolved) ... ok
+test_digest_change (test_harness.HarnessTests.test_digest_change) ... ok
+test_draft_not_verified (test_harness.HarnessTests.test_draft_not_verified) ... ok
+test_duplicate_json_rejected (test_harness.HarnessTests.test_duplicate_json_rejected) ... ok
+test_exact_run (test_harness.HarnessTests.test_exact_run) ... ok
+test_extra_authority_field (test_harness.HarnessTests.test_extra_authority_field) ... ok
+test_invalid_digest (test_harness.HarnessTests.test_invalid_digest) ... ok
+test_no_certificate_no_promotion (test_harness.HarnessTests.test_no_certificate_no_promotion) ... ok
+test_no_overwrite (test_harness.HarnessTests.test_no_overwrite) ... ok
+test_nonfinite_json_rejected (test_harness.HarnessTests.test_nonfinite_json_rejected) ... ok
+test_note_escapes_payload (test_harness.HarnessTests.test_note_escapes_payload) ... ok
+test_note_scope (test_harness.HarnessTests.test_note_scope) ... ok
+test_review_approval_and_reminders (test_harness.HarnessTests.test_review_approval_and_reminders) ... ok
+test_review_only (test_harness.HarnessTests.test_review_only) ... ok
+test_source_mismatch (test_harness.HarnessTests.test_source_mismatch) ... ok
+test_transcription_identity (test_harness.HarnessTests.test_transcription_identity) ... ok
+test_uncertainty_blocks_acknowledgement (test_harness.HarnessTests.test_uncertainty_blocks_acknowledgement) ... ok
+test_unknown_lesson_never_approved (test_harness.HarnessTests.test_unknown_lesson_never_approved) ... ok
+test_unknown_route (test_harness.HarnessTests.test_unknown_route) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.108s
+
+OK
