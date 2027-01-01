@@ -61,6 +61,23 @@ qa/similar-projects.md؛ شواهد آزمون‌های تازه: qa/hierarchy-c
 و نتیجهٔ آزمون در qa/blueprint-results.json است. این مسیر آفلاین از حل‌کننده
 جداست و صحت فرض‌ها یا صورت‌بندی متن طبیعی را تضمین نمی‌کند.
 
+### اجرای نمونهٔ سه‌لمی در Lean
+
+فایل [NotoBlueprint.lean](math-agent/examples/NotoBlueprint.lean) همان
+فرض‌ها و وابستگی‌های نمونهٔ JSON را پیاده می‌کند. لم نخست `Q a` را به دست
+می‌آورد، لم دوم از آن `R a` را نتیجه می‌گیرد و لم سوم `Q a ∧ R a` را می‌سازد.
+از ریشهٔ بسته، با Lean 4 در دسترس، اجرا کنید:
+
+```bash
+lean -DwarningAsError=true math-agent/examples/NotoBlueprint.lean
+```
+
+در WSL با Lean 4.19.0 این فرمان با کد خروج صفر اجرا شد.
+`#print axioms` برای `L1`، `L2`، `L3` و قضیهٔ نهایی `blueprint`
+پیام `does not depend on any axioms` را چاپ کرد. قضیهٔ نهایی
+هر سه فرض نمونه را به‌صورت آرگومان صریح می‌گیرد. داور JSON نیز با هش
+تثبیت‌شدهٔ طرح، نتیجهٔ `BLUEPRINT_RULE_CHECKED` را برای هر سه لم ثبت کرد.
+
 
 ## شورای تخصصی ریاضی
 
